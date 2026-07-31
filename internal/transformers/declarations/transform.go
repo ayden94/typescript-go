@@ -1110,6 +1110,34 @@ func (tx *DeclarationTransformer) transformMethodDeclaration(input *ast.MethodDe
 	} else if ast.IsPrivateIdentifier(input.Name()) {
 		return nil
 	} else {
+		if decoratedMember := tx.resolver.CreateDecoratedMethodDeclaration(tx.EmitContext(), input.AsNode(), tx.enclosingDeclaration, declarationEmitNodeBuilderFlags, declarationEmitInternalNodeBuilderFlags, tx.tracker); decoratedMember != nil {
+			if ast.IsMethodDeclaration(decoratedMember) {
+				decorated := decoratedMember.AsMethodDeclaration()
+				return tx.Factory().UpdateMethodDeclaration(
+					input,
+					tx.ensureModifiers(input.AsNode()),
+					nil,
+					input.Name(),
+					input.PostfixToken,
+					decorated.TypeParameters,
+					decorated.Parameters,
+					decorated.Type,
+					nil,
+					nil,
+				)
+			}
+			if ast.IsPropertyDeclaration(decoratedMember) {
+				result := tx.Factory().NewPropertyDeclaration(
+					tx.ensureModifiers(input.AsNode()),
+					input.Name(),
+					input.PostfixToken,
+					decoratedMember.AsPropertyDeclaration().Type,
+					nil,
+				)
+				tx.preserveJsDoc(result, input.AsNode())
+				return result
+			}
+		}
 		return tx.Factory().UpdateMethodDeclaration(
 			input,
 			tx.ensureModifiers(input.AsNode()),

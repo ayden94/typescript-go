@@ -1,0 +1,282 @@
+//// [tests/cases/compiler/standardMethodDecoratorCallableObjectFacets.ts] ////
+
+=== standardMethodDecoratorCallableObjectFacets.ts ===
+export type TaggedIntersection = ((value: string) => boolean) & {
+>TaggedIntersection : Symbol(TaggedIntersection, Decl(standardMethodDecoratorCallableObjectFacets.ts, 0, 0))
+>value : Symbol(value, Decl(standardMethodDecoratorCallableObjectFacets.ts, 0, 35))
+
+  readonly tag: "decorated";
+>tag : Symbol(tag, Decl(standardMethodDecoratorCallableObjectFacets.ts, 0, 65))
+
+};
+
+export interface TaggedCallableObject {
+>TaggedCallableObject : Symbol(TaggedCallableObject, Decl(standardMethodDecoratorCallableObjectFacets.ts, 2, 2))
+
+  (value: Date): "object";
+>value : Symbol(value, Decl(standardMethodDecoratorCallableObjectFacets.ts, 5, 3))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+  readonly tag: "object";
+>tag : Symbol(TaggedCallableObject.tag, Decl(standardMethodDecoratorCallableObjectFacets.ts, 5, 26))
+}
+
+export interface ConstructibleIndexedCallable {
+>ConstructibleIndexedCallable : Symbol(ConstructibleIndexedCallable, Decl(standardMethodDecoratorCallableObjectFacets.ts, 7, 1))
+
+  (value: string): boolean;
+>value : Symbol(value, Decl(standardMethodDecoratorCallableObjectFacets.ts, 10, 3))
+
+  new (value: number): Date;
+>value : Symbol(value, Decl(standardMethodDecoratorCallableObjectFacets.ts, 11, 7))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+  readonly [key: string]: "string" | "number";
+>key : Symbol(key, Decl(standardMethodDecoratorCallableObjectFacets.ts, 12, 12))
+
+  readonly [index: number]: "number";
+>index : Symbol(index, Decl(standardMethodDecoratorCallableObjectFacets.ts, 13, 12))
+}
+
+type StringBooleanMethod = (value: string) => boolean;
+>StringBooleanMethod : Symbol(StringBooleanMethod, Decl(standardMethodDecoratorCallableObjectFacets.ts, 14, 1))
+>value : Symbol(value, Decl(standardMethodDecoratorCallableObjectFacets.ts, 16, 28))
+
+type DateObjectMethod = (value: Date) => "object";
+>DateObjectMethod : Symbol(DateObjectMethod, Decl(standardMethodDecoratorCallableObjectFacets.ts, 16, 54))
+>value : Symbol(value, Decl(standardMethodDecoratorCallableObjectFacets.ts, 17, 25))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+function taggedIntersectionDecorator<This>(
+>taggedIntersectionDecorator : Symbol(taggedIntersectionDecorator, Decl(standardMethodDecoratorCallableObjectFacets.ts, 17, 50))
+>This : Symbol(This, Decl(standardMethodDecoratorCallableObjectFacets.ts, 19, 37))
+
+  value: StringBooleanMethod,
+>value : Symbol(value, Decl(standardMethodDecoratorCallableObjectFacets.ts, 19, 43))
+>StringBooleanMethod : Symbol(StringBooleanMethod, Decl(standardMethodDecoratorCallableObjectFacets.ts, 14, 1))
+
+  context: ClassMethodDecoratorContext<This, StringBooleanMethod>,
+>context : Symbol(context, Decl(standardMethodDecoratorCallableObjectFacets.ts, 20, 29))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorCallableObjectFacets.ts, 19, 37))
+>StringBooleanMethod : Symbol(StringBooleanMethod, Decl(standardMethodDecoratorCallableObjectFacets.ts, 14, 1))
+
+): TaggedIntersection {
+>TaggedIntersection : Symbol(TaggedIntersection, Decl(standardMethodDecoratorCallableObjectFacets.ts, 0, 0))
+
+  return Object.assign(
+>Object.assign : Symbol(ObjectConstructor.assign, Decl(lib.es2015.core.d.ts, --, --), Decl(lib.es2015.core.d.ts, --, --), Decl(lib.es2015.core.d.ts, --, --), Decl(lib.es2015.core.d.ts, --, --))
+>Object : Symbol(Object, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --))
+>assign : Symbol(ObjectConstructor.assign, Decl(lib.es2015.core.d.ts, --, --), Decl(lib.es2015.core.d.ts, --, --), Decl(lib.es2015.core.d.ts, --, --), Decl(lib.es2015.core.d.ts, --, --))
+
+    (input: string): boolean => input.length > 0,
+>input : Symbol(input, Decl(standardMethodDecoratorCallableObjectFacets.ts, 24, 5))
+>input.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>input : Symbol(input, Decl(standardMethodDecoratorCallableObjectFacets.ts, 24, 5))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+
+    { tag: "decorated" } as const,
+>tag : Symbol(tag, Decl(standardMethodDecoratorCallableObjectFacets.ts, 25, 5))
+>const : Symbol(const)
+
+  );
+}
+
+function taggedCallableObjectDecorator<This>(
+>taggedCallableObjectDecorator : Symbol(taggedCallableObjectDecorator, Decl(standardMethodDecoratorCallableObjectFacets.ts, 27, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorCallableObjectFacets.ts, 29, 39))
+
+  value: DateObjectMethod,
+>value : Symbol(value, Decl(standardMethodDecoratorCallableObjectFacets.ts, 29, 45))
+>DateObjectMethod : Symbol(DateObjectMethod, Decl(standardMethodDecoratorCallableObjectFacets.ts, 16, 54))
+
+  context: ClassMethodDecoratorContext<This, DateObjectMethod>,
+>context : Symbol(context, Decl(standardMethodDecoratorCallableObjectFacets.ts, 30, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorCallableObjectFacets.ts, 29, 39))
+>DateObjectMethod : Symbol(DateObjectMethod, Decl(standardMethodDecoratorCallableObjectFacets.ts, 16, 54))
+
+): TaggedCallableObject {
+>TaggedCallableObject : Symbol(TaggedCallableObject, Decl(standardMethodDecoratorCallableObjectFacets.ts, 2, 2))
+
+  return Object.assign(
+>Object.assign : Symbol(ObjectConstructor.assign, Decl(lib.es2015.core.d.ts, --, --), Decl(lib.es2015.core.d.ts, --, --), Decl(lib.es2015.core.d.ts, --, --), Decl(lib.es2015.core.d.ts, --, --))
+>Object : Symbol(Object, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --))
+>assign : Symbol(ObjectConstructor.assign, Decl(lib.es2015.core.d.ts, --, --), Decl(lib.es2015.core.d.ts, --, --), Decl(lib.es2015.core.d.ts, --, --), Decl(lib.es2015.core.d.ts, --, --))
+
+    (input: Date): "object" => "object",
+>input : Symbol(input, Decl(standardMethodDecoratorCallableObjectFacets.ts, 34, 5))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+    { tag: "object" } as const,
+>tag : Symbol(tag, Decl(standardMethodDecoratorCallableObjectFacets.ts, 35, 5))
+>const : Symbol(const)
+
+  );
+}
+
+declare function constructibleIndexedDecorator<This>(
+>constructibleIndexedDecorator : Symbol(constructibleIndexedDecorator, Decl(standardMethodDecoratorCallableObjectFacets.ts, 37, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorCallableObjectFacets.ts, 39, 47))
+
+  value: StringBooleanMethod,
+>value : Symbol(value, Decl(standardMethodDecoratorCallableObjectFacets.ts, 39, 53))
+>StringBooleanMethod : Symbol(StringBooleanMethod, Decl(standardMethodDecoratorCallableObjectFacets.ts, 14, 1))
+
+  context: ClassMethodDecoratorContext<This, StringBooleanMethod>,
+>context : Symbol(context, Decl(standardMethodDecoratorCallableObjectFacets.ts, 40, 29))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorCallableObjectFacets.ts, 39, 47))
+>StringBooleanMethod : Symbol(StringBooleanMethod, Decl(standardMethodDecoratorCallableObjectFacets.ts, 14, 1))
+
+): ConstructibleIndexedCallable;
+>ConstructibleIndexedCallable : Symbol(ConstructibleIndexedCallable, Decl(standardMethodDecoratorCallableObjectFacets.ts, 7, 1))
+
+export class StandardMethodDecoratorCallableObjectFacets {
+>StandardMethodDecoratorCallableObjectFacets : Symbol(StandardMethodDecoratorCallableObjectFacets, Decl(standardMethodDecoratorCallableObjectFacets.ts, 42, 32))
+
+  @taggedIntersectionDecorator
+>taggedIntersectionDecorator : Symbol(taggedIntersectionDecorator, Decl(standardMethodDecoratorCallableObjectFacets.ts, 17, 50))
+
+  intersection(value: string): boolean {
+>intersection : Symbol(StandardMethodDecoratorCallableObjectFacets.intersection, Decl(standardMethodDecoratorCallableObjectFacets.ts, 44, 58))
+>value : Symbol(value, Decl(standardMethodDecoratorCallableObjectFacets.ts, 46, 15))
+
+    return value.length > 0;
+>value.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorCallableObjectFacets.ts, 46, 15))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+  }
+
+  @taggedCallableObjectDecorator
+>taggedCallableObjectDecorator : Symbol(taggedCallableObjectDecorator, Decl(standardMethodDecoratorCallableObjectFacets.ts, 27, 1))
+
+  callableObject(value: Date): "object" {
+>callableObject : Symbol(StandardMethodDecoratorCallableObjectFacets.callableObject, Decl(standardMethodDecoratorCallableObjectFacets.ts, 48, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorCallableObjectFacets.ts, 51, 17))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+    return "object";
+  }
+
+  @constructibleIndexedDecorator
+>constructibleIndexedDecorator : Symbol(constructibleIndexedDecorator, Decl(standardMethodDecoratorCallableObjectFacets.ts, 37, 1))
+
+  constructibleIndexed(value: string): boolean {
+>constructibleIndexed : Symbol(StandardMethodDecoratorCallableObjectFacets.constructibleIndexed, Decl(standardMethodDecoratorCallableObjectFacets.ts, 53, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorCallableObjectFacets.ts, 56, 23))
+
+    return value.length > 0;
+>value.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorCallableObjectFacets.ts, 56, 23))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+  }
+}
+
+const instance = new StandardMethodDecoratorCallableObjectFacets();
+>instance : Symbol(instance, Decl(standardMethodDecoratorCallableObjectFacets.ts, 61, 5))
+>StandardMethodDecoratorCallableObjectFacets : Symbol(StandardMethodDecoratorCallableObjectFacets, Decl(standardMethodDecoratorCallableObjectFacets.ts, 42, 32))
+
+export const intersectionResult: boolean = instance.intersection("value");
+>intersectionResult : Symbol(intersectionResult, Decl(standardMethodDecoratorCallableObjectFacets.ts, 63, 12))
+>instance.intersection : Symbol(StandardMethodDecoratorCallableObjectFacets.intersection, Decl(standardMethodDecoratorCallableObjectFacets.ts, 44, 58))
+>instance : Symbol(instance, Decl(standardMethodDecoratorCallableObjectFacets.ts, 61, 5))
+>intersection : Symbol(StandardMethodDecoratorCallableObjectFacets.intersection, Decl(standardMethodDecoratorCallableObjectFacets.ts, 44, 58))
+
+export const intersectionTag: "decorated" = instance.intersection.tag;
+>intersectionTag : Symbol(intersectionTag, Decl(standardMethodDecoratorCallableObjectFacets.ts, 64, 12))
+>instance.intersection.tag : Symbol(tag, Decl(standardMethodDecoratorCallableObjectFacets.ts, 0, 65))
+>instance.intersection : Symbol(StandardMethodDecoratorCallableObjectFacets.intersection, Decl(standardMethodDecoratorCallableObjectFacets.ts, 44, 58))
+>instance : Symbol(instance, Decl(standardMethodDecoratorCallableObjectFacets.ts, 61, 5))
+>intersection : Symbol(StandardMethodDecoratorCallableObjectFacets.intersection, Decl(standardMethodDecoratorCallableObjectFacets.ts, 44, 58))
+>tag : Symbol(tag, Decl(standardMethodDecoratorCallableObjectFacets.ts, 0, 65))
+
+export const intersectionCallable = instance.intersection;
+>intersectionCallable : Symbol(intersectionCallable, Decl(standardMethodDecoratorCallableObjectFacets.ts, 65, 12))
+>instance.intersection : Symbol(StandardMethodDecoratorCallableObjectFacets.intersection, Decl(standardMethodDecoratorCallableObjectFacets.ts, 44, 58))
+>instance : Symbol(instance, Decl(standardMethodDecoratorCallableObjectFacets.ts, 61, 5))
+>intersection : Symbol(StandardMethodDecoratorCallableObjectFacets.intersection, Decl(standardMethodDecoratorCallableObjectFacets.ts, 44, 58))
+
+export const extractedIntersectionResult: boolean = intersectionCallable("value");
+>extractedIntersectionResult : Symbol(extractedIntersectionResult, Decl(standardMethodDecoratorCallableObjectFacets.ts, 66, 12))
+>intersectionCallable : Symbol(intersectionCallable, Decl(standardMethodDecoratorCallableObjectFacets.ts, 65, 12))
+
+export const extractedIntersectionTag: "decorated" = intersectionCallable.tag;
+>extractedIntersectionTag : Symbol(extractedIntersectionTag, Decl(standardMethodDecoratorCallableObjectFacets.ts, 67, 12))
+>intersectionCallable.tag : Symbol(tag, Decl(standardMethodDecoratorCallableObjectFacets.ts, 0, 65))
+>intersectionCallable : Symbol(intersectionCallable, Decl(standardMethodDecoratorCallableObjectFacets.ts, 65, 12))
+>tag : Symbol(tag, Decl(standardMethodDecoratorCallableObjectFacets.ts, 0, 65))
+
+export const callableObjectResult: "object" = instance.callableObject(new Date());
+>callableObjectResult : Symbol(callableObjectResult, Decl(standardMethodDecoratorCallableObjectFacets.ts, 69, 12))
+>instance.callableObject : Symbol(StandardMethodDecoratorCallableObjectFacets.callableObject, Decl(standardMethodDecoratorCallableObjectFacets.ts, 48, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorCallableObjectFacets.ts, 61, 5))
+>callableObject : Symbol(StandardMethodDecoratorCallableObjectFacets.callableObject, Decl(standardMethodDecoratorCallableObjectFacets.ts, 48, 3))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+export const callableObjectTag: "object" = instance.callableObject.tag;
+>callableObjectTag : Symbol(callableObjectTag, Decl(standardMethodDecoratorCallableObjectFacets.ts, 70, 12))
+>instance.callableObject.tag : Symbol(TaggedCallableObject.tag, Decl(standardMethodDecoratorCallableObjectFacets.ts, 5, 26))
+>instance.callableObject : Symbol(StandardMethodDecoratorCallableObjectFacets.callableObject, Decl(standardMethodDecoratorCallableObjectFacets.ts, 48, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorCallableObjectFacets.ts, 61, 5))
+>callableObject : Symbol(StandardMethodDecoratorCallableObjectFacets.callableObject, Decl(standardMethodDecoratorCallableObjectFacets.ts, 48, 3))
+>tag : Symbol(TaggedCallableObject.tag, Decl(standardMethodDecoratorCallableObjectFacets.ts, 5, 26))
+
+export const callableObjectCallable = instance.callableObject;
+>callableObjectCallable : Symbol(callableObjectCallable, Decl(standardMethodDecoratorCallableObjectFacets.ts, 71, 12))
+>instance.callableObject : Symbol(StandardMethodDecoratorCallableObjectFacets.callableObject, Decl(standardMethodDecoratorCallableObjectFacets.ts, 48, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorCallableObjectFacets.ts, 61, 5))
+>callableObject : Symbol(StandardMethodDecoratorCallableObjectFacets.callableObject, Decl(standardMethodDecoratorCallableObjectFacets.ts, 48, 3))
+
+export const extractedCallableObjectResult: "object" = callableObjectCallable(new Date());
+>extractedCallableObjectResult : Symbol(extractedCallableObjectResult, Decl(standardMethodDecoratorCallableObjectFacets.ts, 72, 12))
+>callableObjectCallable : Symbol(callableObjectCallable, Decl(standardMethodDecoratorCallableObjectFacets.ts, 71, 12))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+export const extractedCallableObjectTag: "object" = callableObjectCallable.tag;
+>extractedCallableObjectTag : Symbol(extractedCallableObjectTag, Decl(standardMethodDecoratorCallableObjectFacets.ts, 73, 12))
+>callableObjectCallable.tag : Symbol(TaggedCallableObject.tag, Decl(standardMethodDecoratorCallableObjectFacets.ts, 5, 26))
+>callableObjectCallable : Symbol(callableObjectCallable, Decl(standardMethodDecoratorCallableObjectFacets.ts, 71, 12))
+>tag : Symbol(TaggedCallableObject.tag, Decl(standardMethodDecoratorCallableObjectFacets.ts, 5, 26))
+
+export const constructibleIndexedResult: boolean = instance.constructibleIndexed("value");
+>constructibleIndexedResult : Symbol(constructibleIndexedResult, Decl(standardMethodDecoratorCallableObjectFacets.ts, 75, 12))
+>instance.constructibleIndexed : Symbol(StandardMethodDecoratorCallableObjectFacets.constructibleIndexed, Decl(standardMethodDecoratorCallableObjectFacets.ts, 53, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorCallableObjectFacets.ts, 61, 5))
+>constructibleIndexed : Symbol(StandardMethodDecoratorCallableObjectFacets.constructibleIndexed, Decl(standardMethodDecoratorCallableObjectFacets.ts, 53, 3))
+
+export const constructibleIndexedCallable: ConstructibleIndexedCallable = instance.constructibleIndexed;
+>constructibleIndexedCallable : Symbol(constructibleIndexedCallable, Decl(standardMethodDecoratorCallableObjectFacets.ts, 76, 12))
+>ConstructibleIndexedCallable : Symbol(ConstructibleIndexedCallable, Decl(standardMethodDecoratorCallableObjectFacets.ts, 7, 1))
+>instance.constructibleIndexed : Symbol(StandardMethodDecoratorCallableObjectFacets.constructibleIndexed, Decl(standardMethodDecoratorCallableObjectFacets.ts, 53, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorCallableObjectFacets.ts, 61, 5))
+>constructibleIndexed : Symbol(StandardMethodDecoratorCallableObjectFacets.constructibleIndexed, Decl(standardMethodDecoratorCallableObjectFacets.ts, 53, 3))
+
+export const extractedConstructibleIndexedResult: boolean = constructibleIndexedCallable("value");
+>extractedConstructibleIndexedResult : Symbol(extractedConstructibleIndexedResult, Decl(standardMethodDecoratorCallableObjectFacets.ts, 77, 12))
+>constructibleIndexedCallable : Symbol(constructibleIndexedCallable, Decl(standardMethodDecoratorCallableObjectFacets.ts, 76, 12))
+
+export const constructibleIndexedInstance: Date = new instance.constructibleIndexed(1);
+>constructibleIndexedInstance : Symbol(constructibleIndexedInstance, Decl(standardMethodDecoratorCallableObjectFacets.ts, 78, 12))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+>instance.constructibleIndexed : Symbol(StandardMethodDecoratorCallableObjectFacets.constructibleIndexed, Decl(standardMethodDecoratorCallableObjectFacets.ts, 53, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorCallableObjectFacets.ts, 61, 5))
+>constructibleIndexed : Symbol(StandardMethodDecoratorCallableObjectFacets.constructibleIndexed, Decl(standardMethodDecoratorCallableObjectFacets.ts, 53, 3))
+
+export const extractedConstructibleIndexedInstance: Date = new constructibleIndexedCallable(1);
+>extractedConstructibleIndexedInstance : Symbol(extractedConstructibleIndexedInstance, Decl(standardMethodDecoratorCallableObjectFacets.ts, 79, 12))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+>constructibleIndexedCallable : Symbol(constructibleIndexedCallable, Decl(standardMethodDecoratorCallableObjectFacets.ts, 76, 12))
+
+export const constructibleIndexedStringIndex: "string" | "number" = instance.constructibleIndexed["value"];
+>constructibleIndexedStringIndex : Symbol(constructibleIndexedStringIndex, Decl(standardMethodDecoratorCallableObjectFacets.ts, 80, 12))
+>instance.constructibleIndexed : Symbol(StandardMethodDecoratorCallableObjectFacets.constructibleIndexed, Decl(standardMethodDecoratorCallableObjectFacets.ts, 53, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorCallableObjectFacets.ts, 61, 5))
+>constructibleIndexed : Symbol(StandardMethodDecoratorCallableObjectFacets.constructibleIndexed, Decl(standardMethodDecoratorCallableObjectFacets.ts, 53, 3))
+
+export const constructibleIndexedNumberIndex: "number" = instance.constructibleIndexed[1];
+>constructibleIndexedNumberIndex : Symbol(constructibleIndexedNumberIndex, Decl(standardMethodDecoratorCallableObjectFacets.ts, 81, 12))
+>instance.constructibleIndexed : Symbol(StandardMethodDecoratorCallableObjectFacets.constructibleIndexed, Decl(standardMethodDecoratorCallableObjectFacets.ts, 53, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorCallableObjectFacets.ts, 61, 5))
+>constructibleIndexed : Symbol(StandardMethodDecoratorCallableObjectFacets.constructibleIndexed, Decl(standardMethodDecoratorCallableObjectFacets.ts, 53, 3))
+

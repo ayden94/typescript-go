@@ -1,0 +1,287 @@
+//// [tests/cases/compiler/standardMethodDecoratorCallableObjectFacets.ts] ////
+
+=== standardMethodDecoratorCallableObjectFacets.ts ===
+export type TaggedIntersection = ((value: string) => boolean) & {
+>TaggedIntersection : TaggedIntersection
+>value : string
+
+  readonly tag: "decorated";
+>tag : "decorated"
+
+};
+
+export interface TaggedCallableObject {
+  (value: Date): "object";
+>value : Date
+
+  readonly tag: "object";
+>tag : "object"
+}
+
+export interface ConstructibleIndexedCallable {
+  (value: string): boolean;
+>value : string
+
+  new (value: number): Date;
+>value : number
+
+  readonly [key: string]: "string" | "number";
+>key : string
+
+  readonly [index: number]: "number";
+>index : number
+}
+
+type StringBooleanMethod = (value: string) => boolean;
+>StringBooleanMethod : StringBooleanMethod
+>value : string
+
+type DateObjectMethod = (value: Date) => "object";
+>DateObjectMethod : DateObjectMethod
+>value : Date
+
+function taggedIntersectionDecorator<This>(
+>taggedIntersectionDecorator : <This>(value: StringBooleanMethod, context: ClassMethodDecoratorContext<This, StringBooleanMethod>) => TaggedIntersection
+
+  value: StringBooleanMethod,
+>value : StringBooleanMethod
+
+  context: ClassMethodDecoratorContext<This, StringBooleanMethod>,
+>context : ClassMethodDecoratorContext<This, StringBooleanMethod>
+
+): TaggedIntersection {
+  return Object.assign(
+>Object.assign(    (input: string): boolean => input.length > 0,    { tag: "decorated" } as const,  ) : ((input: string) => boolean) & { readonly tag: "decorated"; }
+>Object.assign : { <T extends {}, U>(target: T, source: U): T & U; <T extends {}, U, V>(target: T, source1: U, source2: V): T & U & V; <T extends {}, U, V, W>(target: T, source1: U, source2: V, source3: W): T & U & V & W; (target: object, ...sources: any[]): any; }
+>Object : ObjectConstructor
+>assign : { <T extends {}, U>(target: T, source: U): T & U; <T extends {}, U, V>(target: T, source1: U, source2: V): T & U & V; <T extends {}, U, V, W>(target: T, source1: U, source2: V, source3: W): T & U & V & W; (target: object, ...sources: any[]): any; }
+
+    (input: string): boolean => input.length > 0,
+>(input: string): boolean => input.length > 0 : (input: string) => boolean
+>input : string
+>input.length > 0 : boolean
+>input.length : number
+>input : string
+>length : number
+>0 : 0
+
+    { tag: "decorated" } as const,
+>{ tag: "decorated" } as const : { readonly tag: "decorated"; }
+>{ tag: "decorated" } : { readonly tag: "decorated"; }
+>tag : "decorated"
+>"decorated" : "decorated"
+
+  );
+}
+
+function taggedCallableObjectDecorator<This>(
+>taggedCallableObjectDecorator : <This>(value: DateObjectMethod, context: ClassMethodDecoratorContext<This, DateObjectMethod>) => TaggedCallableObject
+
+  value: DateObjectMethod,
+>value : DateObjectMethod
+
+  context: ClassMethodDecoratorContext<This, DateObjectMethod>,
+>context : ClassMethodDecoratorContext<This, DateObjectMethod>
+
+): TaggedCallableObject {
+  return Object.assign(
+>Object.assign(    (input: Date): "object" => "object",    { tag: "object" } as const,  ) : ((input: Date) => "object") & { readonly tag: "object"; }
+>Object.assign : { <T extends {}, U>(target: T, source: U): T & U; <T extends {}, U, V>(target: T, source1: U, source2: V): T & U & V; <T extends {}, U, V, W>(target: T, source1: U, source2: V, source3: W): T & U & V & W; (target: object, ...sources: any[]): any; }
+>Object : ObjectConstructor
+>assign : { <T extends {}, U>(target: T, source: U): T & U; <T extends {}, U, V>(target: T, source1: U, source2: V): T & U & V; <T extends {}, U, V, W>(target: T, source1: U, source2: V, source3: W): T & U & V & W; (target: object, ...sources: any[]): any; }
+
+    (input: Date): "object" => "object",
+>(input: Date): "object" => "object" : (input: Date) => "object"
+>input : Date
+>"object" : "object"
+
+    { tag: "object" } as const,
+>{ tag: "object" } as const : { readonly tag: "object"; }
+>{ tag: "object" } : { readonly tag: "object"; }
+>tag : "object"
+>"object" : "object"
+
+  );
+}
+
+declare function constructibleIndexedDecorator<This>(
+>constructibleIndexedDecorator : <This>(value: StringBooleanMethod, context: ClassMethodDecoratorContext<This, StringBooleanMethod>) => ConstructibleIndexedCallable
+
+  value: StringBooleanMethod,
+>value : StringBooleanMethod
+
+  context: ClassMethodDecoratorContext<This, StringBooleanMethod>,
+>context : ClassMethodDecoratorContext<This, StringBooleanMethod>
+
+): ConstructibleIndexedCallable;
+
+export class StandardMethodDecoratorCallableObjectFacets {
+>StandardMethodDecoratorCallableObjectFacets : StandardMethodDecoratorCallableObjectFacets
+
+  @taggedIntersectionDecorator
+>taggedIntersectionDecorator : <This>(value: StringBooleanMethod, context: ClassMethodDecoratorContext<This, StringBooleanMethod>) => TaggedIntersection
+
+  intersection(value: string): boolean {
+>intersection : TaggedIntersection
+>value : string
+
+    return value.length > 0;
+>value.length > 0 : boolean
+>value.length : number
+>value : string
+>length : number
+>0 : 0
+  }
+
+  @taggedCallableObjectDecorator
+>taggedCallableObjectDecorator : <This>(value: DateObjectMethod, context: ClassMethodDecoratorContext<This, DateObjectMethod>) => TaggedCallableObject
+
+  callableObject(value: Date): "object" {
+>callableObject : TaggedCallableObject
+>value : Date
+
+    return "object";
+>"object" : "object"
+  }
+
+  @constructibleIndexedDecorator
+>constructibleIndexedDecorator : <This>(value: StringBooleanMethod, context: ClassMethodDecoratorContext<This, StringBooleanMethod>) => ConstructibleIndexedCallable
+
+  constructibleIndexed(value: string): boolean {
+>constructibleIndexed : ConstructibleIndexedCallable
+>value : string
+
+    return value.length > 0;
+>value.length > 0 : boolean
+>value.length : number
+>value : string
+>length : number
+>0 : 0
+  }
+}
+
+const instance = new StandardMethodDecoratorCallableObjectFacets();
+>instance : StandardMethodDecoratorCallableObjectFacets
+>new StandardMethodDecoratorCallableObjectFacets() : StandardMethodDecoratorCallableObjectFacets
+>StandardMethodDecoratorCallableObjectFacets : typeof StandardMethodDecoratorCallableObjectFacets
+
+export const intersectionResult: boolean = instance.intersection("value");
+>intersectionResult : boolean
+>instance.intersection("value") : boolean
+>instance.intersection : TaggedIntersection
+>instance : StandardMethodDecoratorCallableObjectFacets
+>intersection : TaggedIntersection
+>"value" : "value"
+
+export const intersectionTag: "decorated" = instance.intersection.tag;
+>intersectionTag : "decorated"
+>instance.intersection.tag : "decorated"
+>instance.intersection : TaggedIntersection
+>instance : StandardMethodDecoratorCallableObjectFacets
+>intersection : TaggedIntersection
+>tag : "decorated"
+
+export const intersectionCallable = instance.intersection;
+>intersectionCallable : TaggedIntersection
+>instance.intersection : TaggedIntersection
+>instance : StandardMethodDecoratorCallableObjectFacets
+>intersection : TaggedIntersection
+
+export const extractedIntersectionResult: boolean = intersectionCallable("value");
+>extractedIntersectionResult : boolean
+>intersectionCallable("value") : boolean
+>intersectionCallable : TaggedIntersection
+>"value" : "value"
+
+export const extractedIntersectionTag: "decorated" = intersectionCallable.tag;
+>extractedIntersectionTag : "decorated"
+>intersectionCallable.tag : "decorated"
+>intersectionCallable : TaggedIntersection
+>tag : "decorated"
+
+export const callableObjectResult: "object" = instance.callableObject(new Date());
+>callableObjectResult : "object"
+>instance.callableObject(new Date()) : "object"
+>instance.callableObject : TaggedCallableObject
+>instance : StandardMethodDecoratorCallableObjectFacets
+>callableObject : TaggedCallableObject
+>new Date() : Date
+>Date : DateConstructor
+
+export const callableObjectTag: "object" = instance.callableObject.tag;
+>callableObjectTag : "object"
+>instance.callableObject.tag : "object"
+>instance.callableObject : TaggedCallableObject
+>instance : StandardMethodDecoratorCallableObjectFacets
+>callableObject : TaggedCallableObject
+>tag : "object"
+
+export const callableObjectCallable = instance.callableObject;
+>callableObjectCallable : TaggedCallableObject
+>instance.callableObject : TaggedCallableObject
+>instance : StandardMethodDecoratorCallableObjectFacets
+>callableObject : TaggedCallableObject
+
+export const extractedCallableObjectResult: "object" = callableObjectCallable(new Date());
+>extractedCallableObjectResult : "object"
+>callableObjectCallable(new Date()) : "object"
+>callableObjectCallable : TaggedCallableObject
+>new Date() : Date
+>Date : DateConstructor
+
+export const extractedCallableObjectTag: "object" = callableObjectCallable.tag;
+>extractedCallableObjectTag : "object"
+>callableObjectCallable.tag : "object"
+>callableObjectCallable : TaggedCallableObject
+>tag : "object"
+
+export const constructibleIndexedResult: boolean = instance.constructibleIndexed("value");
+>constructibleIndexedResult : boolean
+>instance.constructibleIndexed("value") : boolean
+>instance.constructibleIndexed : ConstructibleIndexedCallable
+>instance : StandardMethodDecoratorCallableObjectFacets
+>constructibleIndexed : ConstructibleIndexedCallable
+>"value" : "value"
+
+export const constructibleIndexedCallable: ConstructibleIndexedCallable = instance.constructibleIndexed;
+>constructibleIndexedCallable : ConstructibleIndexedCallable
+>instance.constructibleIndexed : ConstructibleIndexedCallable
+>instance : StandardMethodDecoratorCallableObjectFacets
+>constructibleIndexed : ConstructibleIndexedCallable
+
+export const extractedConstructibleIndexedResult: boolean = constructibleIndexedCallable("value");
+>extractedConstructibleIndexedResult : boolean
+>constructibleIndexedCallable("value") : boolean
+>constructibleIndexedCallable : ConstructibleIndexedCallable
+>"value" : "value"
+
+export const constructibleIndexedInstance: Date = new instance.constructibleIndexed(1);
+>constructibleIndexedInstance : Date
+>new instance.constructibleIndexed(1) : Date
+>instance.constructibleIndexed : ConstructibleIndexedCallable
+>instance : StandardMethodDecoratorCallableObjectFacets
+>constructibleIndexed : ConstructibleIndexedCallable
+>1 : 1
+
+export const extractedConstructibleIndexedInstance: Date = new constructibleIndexedCallable(1);
+>extractedConstructibleIndexedInstance : Date
+>new constructibleIndexedCallable(1) : Date
+>constructibleIndexedCallable : ConstructibleIndexedCallable
+>1 : 1
+
+export const constructibleIndexedStringIndex: "string" | "number" = instance.constructibleIndexed["value"];
+>constructibleIndexedStringIndex : "number" | "string"
+>instance.constructibleIndexed["value"] : "number" | "string"
+>instance.constructibleIndexed : ConstructibleIndexedCallable
+>instance : StandardMethodDecoratorCallableObjectFacets
+>constructibleIndexed : ConstructibleIndexedCallable
+>"value" : "value"
+
+export const constructibleIndexedNumberIndex: "number" = instance.constructibleIndexed[1];
+>constructibleIndexedNumberIndex : "number"
+>instance.constructibleIndexed[1] : "number"
+>instance.constructibleIndexed : ConstructibleIndexedCallable
+>instance : StandardMethodDecoratorCallableObjectFacets
+>constructibleIndexed : ConstructibleIndexedCallable
+>1 : 1
+
