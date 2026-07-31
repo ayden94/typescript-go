@@ -1,0 +1,410 @@
+//// [tests/cases/compiler/standardMethodDecoratorExcludedCallableReturns.ts] ////
+
+=== standardMethodDecoratorExcludedCallableReturns.ts ===
+type OriginalCallable = (value: number) => number;
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 0, 0))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 0, 25))
+
+type ReplacementCallable = (value: string) => boolean;
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 0, 50))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 1, 28))
+
+interface MultiCallSignatureReplacement {
+>MultiCallSignatureReplacement : Symbol(MultiCallSignatureReplacement, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 1, 54))
+
+  (value: string): boolean;
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 4, 3))
+
+  (value: Date): string;
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 5, 3))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+}
+
+function replacementDecorator<This>(
+>replacementDecorator : Symbol(replacementDecorator, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 6, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 8, 30))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 8, 36))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 9, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 8, 30))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 0, 0))
+
+): ReplacementCallable {
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 0, 50))
+
+  return (value) => context.static || context.private || value.length > 0;
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 12, 10))
+>context.static : Symbol(ClassMethodDecoratorContext.static, Decl(lib.decorators.d.ts, --, --))
+>context : Symbol(context, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 9, 26))
+>static : Symbol(ClassMethodDecoratorContext.static, Decl(lib.decorators.d.ts, --, --))
+>context.private : Symbol(ClassMethodDecoratorContext.private, Decl(lib.decorators.d.ts, --, --))
+>context : Symbol(context, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 9, 26))
+>private : Symbol(ClassMethodDecoratorContext.private, Decl(lib.decorators.d.ts, --, --))
+>value.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 12, 10))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+}
+
+function unionReplacementDecorator<This>(
+>unionReplacementDecorator : Symbol(unionReplacementDecorator, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 13, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 15, 35))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 15, 41))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 16, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 15, 35))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 0, 0))
+
+): ReplacementCallable | void {
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 0, 50))
+
+  return context.name ? (value) => value.length > 0 : undefined;
+>context.name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>context : Symbol(context, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 16, 26))
+>name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 19, 25))
+>value.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 19, 25))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>undefined : Symbol(undefined)
+}
+
+function multiCallSignatureDecorator<This>(
+>multiCallSignatureDecorator : Symbol(multiCallSignatureDecorator, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 20, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 22, 37))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 22, 43))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 23, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 22, 37))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 0, 0))
+
+): MultiCallSignatureReplacement {
+>MultiCallSignatureReplacement : Symbol(MultiCallSignatureReplacement, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 1, 54))
+
+  function replacement(value: string): boolean;
+>replacement : Symbol(replacement, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 25, 34), Decl(standardMethodDecoratorExcludedCallableReturns.ts, 26, 47), Decl(standardMethodDecoratorExcludedCallableReturns.ts, 27, 44))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 26, 23))
+
+  function replacement(value: Date): string;
+>replacement : Symbol(replacement, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 25, 34), Decl(standardMethodDecoratorExcludedCallableReturns.ts, 26, 47), Decl(standardMethodDecoratorExcludedCallableReturns.ts, 27, 44))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 27, 23))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+  function replacement(value: string | Date): boolean | string {
+>replacement : Symbol(replacement, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 25, 34), Decl(standardMethodDecoratorExcludedCallableReturns.ts, 26, 47), Decl(standardMethodDecoratorExcludedCallableReturns.ts, 27, 44))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 28, 23))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+    return typeof value === "string" ? value.length > 0 : value.toISOString();
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 28, 23))
+>value.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 28, 23))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>value.toISOString : Symbol(Date.toISOString, Decl(lib.es5.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 28, 23))
+>toISOString : Symbol(Date.toISOString, Decl(lib.es5.d.ts, --, --))
+  }
+  return replacement;
+>replacement : Symbol(replacement, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 25, 34), Decl(standardMethodDecoratorExcludedCallableReturns.ts, 26, 47), Decl(standardMethodDecoratorExcludedCallableReturns.ts, 27, 44))
+}
+
+export class StandardMethodDecoratorExcludedCallableReturns {
+>StandardMethodDecoratorExcludedCallableReturns : Symbol(StandardMethodDecoratorExcludedCallableReturns, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 32, 1))
+
+  @replacementDecorator
+>replacementDecorator : Symbol(replacementDecorator, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 6, 1))
+
+  static staticMethod(value: number): number {
+>staticMethod : Symbol(StandardMethodDecoratorExcludedCallableReturns.staticMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 34, 61))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 36, 22))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 36, 22))
+  }
+
+  @replacementDecorator
+>replacementDecorator : Symbol(replacementDecorator, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 6, 1))
+
+  protected protectedMethod(value: number): number {
+>protectedMethod : Symbol(StandardMethodDecoratorExcludedCallableReturns.protectedMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 38, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 41, 28))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 41, 28))
+  }
+
+  @replacementDecorator
+>replacementDecorator : Symbol(replacementDecorator, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 6, 1))
+
+  private privateMethod(value: number): number {
+>privateMethod : Symbol(StandardMethodDecoratorExcludedCallableReturns.privateMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 43, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 46, 24))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 46, 24))
+  }
+
+  @replacementDecorator
+>replacementDecorator : Symbol(replacementDecorator, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 6, 1))
+
+  #privateNameMethod(value: number): number {
+>#privateNameMethod : Symbol(StandardMethodDecoratorExcludedCallableReturns.#privateNameMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 48, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 51, 21))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 51, 21))
+  }
+
+  @unionReplacementDecorator
+>unionReplacementDecorator : Symbol(unionReplacementDecorator, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 13, 1))
+
+  unionReplacementMethod(value: number): number {
+>unionReplacementMethod : Symbol(StandardMethodDecoratorExcludedCallableReturns.unionReplacementMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 53, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 56, 25))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 56, 25))
+  }
+
+  @multiCallSignatureDecorator
+>multiCallSignatureDecorator : Symbol(multiCallSignatureDecorator, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 20, 1))
+
+  multiCallSignatureReplacementMethod(value: number): number {
+>multiCallSignatureReplacementMethod : Symbol(StandardMethodDecoratorExcludedCallableReturns.multiCallSignatureReplacementMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 58, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 61, 38))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 61, 38))
+  }
+
+  private verifyPrivateMethods(value: string): readonly [boolean, boolean, boolean, boolean] {
+>verifyPrivateMethods : Symbol(StandardMethodDecoratorExcludedCallableReturns.verifyPrivateMethods, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 63, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 65, 31))
+
+    const privateCallable: ReplacementCallable = this.privateMethod;
+>privateCallable : Symbol(privateCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 66, 9))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 0, 50))
+>this.privateMethod : Symbol(StandardMethodDecoratorExcludedCallableReturns.privateMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 43, 3))
+>this : Symbol(StandardMethodDecoratorExcludedCallableReturns, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 32, 1))
+>privateMethod : Symbol(StandardMethodDecoratorExcludedCallableReturns.privateMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 43, 3))
+
+    const privateNameCallable: ReplacementCallable = this.#privateNameMethod;
+>privateNameCallable : Symbol(privateNameCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 67, 9))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 0, 50))
+>this.#privateNameMethod : Symbol(StandardMethodDecoratorExcludedCallableReturns.#privateNameMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 48, 3))
+>this : Symbol(StandardMethodDecoratorExcludedCallableReturns, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 32, 1))
+
+    return [
+      this.privateMethod(value),
+>this.privateMethod : Symbol(StandardMethodDecoratorExcludedCallableReturns.privateMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 43, 3))
+>this : Symbol(StandardMethodDecoratorExcludedCallableReturns, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 32, 1))
+>privateMethod : Symbol(StandardMethodDecoratorExcludedCallableReturns.privateMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 43, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 65, 31))
+
+      privateCallable(value),
+>privateCallable : Symbol(privateCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 66, 9))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 65, 31))
+
+      this.#privateNameMethod(value),
+>this.#privateNameMethod : Symbol(StandardMethodDecoratorExcludedCallableReturns.#privateNameMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 48, 3))
+>this : Symbol(StandardMethodDecoratorExcludedCallableReturns, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 32, 1))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 65, 31))
+
+      privateNameCallable(value),
+>privateNameCallable : Symbol(privateNameCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 67, 9))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 65, 31))
+
+    ];
+  }
+}
+
+export class ProtectedMethodProbe extends StandardMethodDecoratorExcludedCallableReturns {
+>ProtectedMethodProbe : Symbol(ProtectedMethodProbe, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 75, 1))
+>StandardMethodDecoratorExcludedCallableReturns : Symbol(StandardMethodDecoratorExcludedCallableReturns, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 32, 1))
+
+  readonly protectedCallable: ReplacementCallable = this.protectedMethod;
+>protectedCallable : Symbol(ProtectedMethodProbe.protectedCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 77, 90))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 0, 50))
+>this.protectedMethod : Symbol(StandardMethodDecoratorExcludedCallableReturns.protectedMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 38, 3))
+>this : Symbol(ProtectedMethodProbe, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 75, 1))
+>protectedMethod : Symbol(StandardMethodDecoratorExcludedCallableReturns.protectedMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 38, 3))
+
+  callProtected(value: string): boolean {
+>callProtected : Symbol(ProtectedMethodProbe.callProtected, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 78, 73))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 80, 16))
+
+    return this.protectedMethod(value);
+>this.protectedMethod : Symbol(StandardMethodDecoratorExcludedCallableReturns.protectedMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 38, 3))
+>this : Symbol(ProtectedMethodProbe, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 75, 1))
+>protectedMethod : Symbol(StandardMethodDecoratorExcludedCallableReturns.protectedMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 38, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 80, 16))
+  }
+}
+
+export abstract class AbstractMethodExclusion {
+>AbstractMethodExclusion : Symbol(AbstractMethodExclusion, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 83, 1))
+
+  @replacementDecorator
+>replacementDecorator : Symbol(replacementDecorator, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 6, 1))
+
+  abstract abstractMethod(value: number): number;
+>abstractMethod : Symbol(AbstractMethodExclusion.abstractMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 85, 47))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 87, 26))
+}
+
+export declare class AmbientMethodExclusion {
+>AmbientMethodExclusion : Symbol(AmbientMethodExclusion, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 88, 1))
+
+  @replacementDecorator
+>replacementDecorator : Symbol(replacementDecorator, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 6, 1))
+
+  ambientMethod(value: number): number;
+>ambientMethod : Symbol(AmbientMethodExclusion.ambientMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 90, 45))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 92, 16))
+}
+
+export class OverloadedMethodExclusion {
+>OverloadedMethodExclusion : Symbol(OverloadedMethodExclusion, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 93, 1))
+
+  overloadedMethod(value: number): number;
+>overloadedMethod : Symbol(OverloadedMethodExclusion.overloadedMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 95, 40), Decl(standardMethodDecoratorExcludedCallableReturns.ts, 96, 42), Decl(standardMethodDecoratorExcludedCallableReturns.ts, 97, 42))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 96, 19))
+
+  overloadedMethod(value: string): string;
+>overloadedMethod : Symbol(OverloadedMethodExclusion.overloadedMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 95, 40), Decl(standardMethodDecoratorExcludedCallableReturns.ts, 96, 42), Decl(standardMethodDecoratorExcludedCallableReturns.ts, 97, 42))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 97, 19))
+
+  @replacementDecorator
+>replacementDecorator : Symbol(replacementDecorator, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 6, 1))
+
+  overloadedMethod(value: number | string): number | string {
+>overloadedMethod : Symbol(OverloadedMethodExclusion.overloadedMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 95, 40), Decl(standardMethodDecoratorExcludedCallableReturns.ts, 96, 42), Decl(standardMethodDecoratorExcludedCallableReturns.ts, 97, 42))
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 99, 19))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 99, 19))
+  }
+}
+
+const instance = new StandardMethodDecoratorExcludedCallableReturns();
+>instance : Symbol(instance, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 104, 5))
+>StandardMethodDecoratorExcludedCallableReturns : Symbol(StandardMethodDecoratorExcludedCallableReturns, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 32, 1))
+
+const protectedProbe = new ProtectedMethodProbe();
+>protectedProbe : Symbol(protectedProbe, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 105, 5))
+>ProtectedMethodProbe : Symbol(ProtectedMethodProbe, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 75, 1))
+
+declare const abstractInstance: AbstractMethodExclusion;
+>abstractInstance : Symbol(abstractInstance, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 106, 13))
+>AbstractMethodExclusion : Symbol(AbstractMethodExclusion, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 83, 1))
+
+declare const ambientInstance: AmbientMethodExclusion;
+>ambientInstance : Symbol(ambientInstance, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 107, 13))
+>AmbientMethodExclusion : Symbol(AmbientMethodExclusion, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 88, 1))
+
+const overloadedInstance = new OverloadedMethodExclusion();
+>overloadedInstance : Symbol(overloadedInstance, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 108, 5))
+>OverloadedMethodExclusion : Symbol(OverloadedMethodExclusion, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 93, 1))
+
+export const staticCallable: ReplacementCallable = StandardMethodDecoratorExcludedCallableReturns.staticMethod;
+>staticCallable : Symbol(staticCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 110, 12))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 0, 50))
+>StandardMethodDecoratorExcludedCallableReturns.staticMethod : Symbol(StandardMethodDecoratorExcludedCallableReturns.staticMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 34, 61))
+>StandardMethodDecoratorExcludedCallableReturns : Symbol(StandardMethodDecoratorExcludedCallableReturns, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 32, 1))
+>staticMethod : Symbol(StandardMethodDecoratorExcludedCallableReturns.staticMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 34, 61))
+
+export const unionReplacementCallable = instance.unionReplacementMethod;
+>unionReplacementCallable : Symbol(unionReplacementCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 111, 12))
+>instance.unionReplacementMethod : Symbol(StandardMethodDecoratorExcludedCallableReturns.unionReplacementMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 53, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 104, 5))
+>unionReplacementMethod : Symbol(StandardMethodDecoratorExcludedCallableReturns.unionReplacementMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 53, 3))
+
+export const multiCallSignatureReplacementCallable = instance.multiCallSignatureReplacementMethod;
+>multiCallSignatureReplacementCallable : Symbol(multiCallSignatureReplacementCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 112, 12))
+>instance.multiCallSignatureReplacementMethod : Symbol(StandardMethodDecoratorExcludedCallableReturns.multiCallSignatureReplacementMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 58, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 104, 5))
+>multiCallSignatureReplacementMethod : Symbol(StandardMethodDecoratorExcludedCallableReturns.multiCallSignatureReplacementMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 58, 3))
+
+export const abstractCallable = abstractInstance.abstractMethod;
+>abstractCallable : Symbol(abstractCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 113, 12))
+>abstractInstance.abstractMethod : Symbol(AbstractMethodExclusion.abstractMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 85, 47))
+>abstractInstance : Symbol(abstractInstance, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 106, 13))
+>abstractMethod : Symbol(AbstractMethodExclusion.abstractMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 85, 47))
+
+export const ambientCallable = ambientInstance.ambientMethod;
+>ambientCallable : Symbol(ambientCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 114, 12))
+>ambientInstance.ambientMethod : Symbol(AmbientMethodExclusion.ambientMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 90, 45))
+>ambientInstance : Symbol(ambientInstance, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 107, 13))
+>ambientMethod : Symbol(AmbientMethodExclusion.ambientMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 90, 45))
+
+export const overloadedCallable = overloadedInstance.overloadedMethod;
+>overloadedCallable : Symbol(overloadedCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 115, 12))
+>overloadedInstance.overloadedMethod : Symbol(OverloadedMethodExclusion.overloadedMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 95, 40), Decl(standardMethodDecoratorExcludedCallableReturns.ts, 96, 42), Decl(standardMethodDecoratorExcludedCallableReturns.ts, 97, 42))
+>overloadedInstance : Symbol(overloadedInstance, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 108, 5))
+>overloadedMethod : Symbol(OverloadedMethodExclusion.overloadedMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 95, 40), Decl(standardMethodDecoratorExcludedCallableReturns.ts, 96, 42), Decl(standardMethodDecoratorExcludedCallableReturns.ts, 97, 42))
+
+export const staticDirectResult: boolean = StandardMethodDecoratorExcludedCallableReturns.staticMethod("static");
+>staticDirectResult : Symbol(staticDirectResult, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 117, 12))
+>StandardMethodDecoratorExcludedCallableReturns.staticMethod : Symbol(StandardMethodDecoratorExcludedCallableReturns.staticMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 34, 61))
+>StandardMethodDecoratorExcludedCallableReturns : Symbol(StandardMethodDecoratorExcludedCallableReturns, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 32, 1))
+>staticMethod : Symbol(StandardMethodDecoratorExcludedCallableReturns.staticMethod, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 34, 61))
+
+export const staticResult: boolean = staticCallable("static");
+>staticResult : Symbol(staticResult, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 118, 12))
+>staticCallable : Symbol(staticCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 110, 12))
+
+export const protectedCallable: ReplacementCallable = protectedProbe.protectedCallable;
+>protectedCallable : Symbol(protectedCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 119, 12))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 0, 50))
+>protectedProbe.protectedCallable : Symbol(ProtectedMethodProbe.protectedCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 77, 90))
+>protectedProbe : Symbol(protectedProbe, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 105, 5))
+>protectedCallable : Symbol(ProtectedMethodProbe.protectedCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 77, 90))
+
+export const protectedDirectResult: boolean = protectedProbe.callProtected("protected");
+>protectedDirectResult : Symbol(protectedDirectResult, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 120, 12))
+>protectedProbe.callProtected : Symbol(ProtectedMethodProbe.callProtected, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 78, 73))
+>protectedProbe : Symbol(protectedProbe, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 105, 5))
+>callProtected : Symbol(ProtectedMethodProbe.callProtected, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 78, 73))
+
+export const protectedResult: boolean = protectedCallable("protected");
+>protectedResult : Symbol(protectedResult, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 121, 12))
+>protectedCallable : Symbol(protectedCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 119, 12))
+
+export const unionReplacementResult: number = unionReplacementCallable(1);
+>unionReplacementResult : Symbol(unionReplacementResult, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 122, 12))
+>unionReplacementCallable : Symbol(unionReplacementCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 111, 12))
+
+export const multiCallSignatureReplacementResult: number = multiCallSignatureReplacementCallable(1);
+>multiCallSignatureReplacementResult : Symbol(multiCallSignatureReplacementResult, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 123, 12))
+>multiCallSignatureReplacementCallable : Symbol(multiCallSignatureReplacementCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 112, 12))
+
+export const abstractResult: number = abstractCallable(1);
+>abstractResult : Symbol(abstractResult, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 124, 12))
+>abstractCallable : Symbol(abstractCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 113, 12))
+
+export const ambientResult: number = ambientCallable(1);
+>ambientResult : Symbol(ambientResult, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 125, 12))
+>ambientCallable : Symbol(ambientCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 114, 12))
+
+export const overloadedNumberResult: number = overloadedCallable(1);
+>overloadedNumberResult : Symbol(overloadedNumberResult, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 126, 12))
+>overloadedCallable : Symbol(overloadedCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 115, 12))
+
+export const overloadedStringResult: string = overloadedCallable("value");
+>overloadedStringResult : Symbol(overloadedStringResult, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 127, 12))
+>overloadedCallable : Symbol(overloadedCallable, Decl(standardMethodDecoratorExcludedCallableReturns.ts, 115, 12))
+

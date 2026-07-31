@@ -1,0 +1,174 @@
+standardMethodDecoratorExcludedCallableReturns.ts(56,4): error TS1270: Decorator function return type 'void | ReplacementCallable' is not assignable to type 'void | ((value: number) => number)'.
+  Type 'ReplacementCallable' is not assignable to type 'void | ((value: number) => number)'.
+    Type 'ReplacementCallable' is not assignable to type '(value: number) => number'.
+      Types of parameters 'value' and 'value' are incompatible.
+        Type 'number' is not assignable to type 'string'.
+standardMethodDecoratorExcludedCallableReturns.ts(61,4): error TS1270: Decorator function return type 'MultiCallSignatureReplacement' is not assignable to type 'void | ((value: number) => number)'.
+  Type 'MultiCallSignatureReplacement' is not assignable to type '(value: number) => number'.
+    Types of parameters 'value' and 'value' are incompatible.
+      Type 'number' is not assignable to type 'string'.
+standardMethodDecoratorExcludedCallableReturns.ts(87,3): error TS1249: A decorator can only decorate a method implementation, not an overload.
+standardMethodDecoratorExcludedCallableReturns.ts(92,3): error TS1249: A decorator can only decorate a method implementation, not an overload.
+standardMethodDecoratorExcludedCallableReturns.ts(99,4): error TS1241: Unable to resolve signature of method decorator when called as an expression.
+  Argument of type '(value: string | number) => string | number' is not assignable to parameter of type 'OriginalCallable'.
+    Type 'string | number' is not assignable to type 'number'.
+      Type 'string' is not assignable to type 'number'.
+standardMethodDecoratorExcludedCallableReturns.ts(99,4): error TS1270: Decorator function return type 'ReplacementCallable' is not assignable to type 'void | ((value: string | number) => string | number)'.
+  Type 'ReplacementCallable' is not assignable to type '(value: string | number) => string | number'.
+    Type 'boolean' is not assignable to type 'string | number'.
+
+
+==== standardMethodDecoratorExcludedCallableReturns.ts (6 errors) ====
+    type OriginalCallable = (value: number) => number;
+    type ReplacementCallable = (value: string) => boolean;
+    
+    interface MultiCallSignatureReplacement {
+      (value: string): boolean;
+      (value: Date): string;
+    }
+    
+    function replacementDecorator<This>(
+      value: OriginalCallable,
+      context: ClassMethodDecoratorContext<This, OriginalCallable>,
+    ): ReplacementCallable {
+      return (value) => context.static || context.private || value.length > 0;
+    }
+    
+    function unionReplacementDecorator<This>(
+      value: OriginalCallable,
+      context: ClassMethodDecoratorContext<This, OriginalCallable>,
+    ): ReplacementCallable | void {
+      return context.name ? (value) => value.length > 0 : undefined;
+    }
+    
+    function multiCallSignatureDecorator<This>(
+      value: OriginalCallable,
+      context: ClassMethodDecoratorContext<This, OriginalCallable>,
+    ): MultiCallSignatureReplacement {
+      function replacement(value: string): boolean;
+      function replacement(value: Date): string;
+      function replacement(value: string | Date): boolean | string {
+        return typeof value === "string" ? value.length > 0 : value.toISOString();
+      }
+      return replacement;
+    }
+    
+    export class StandardMethodDecoratorExcludedCallableReturns {
+      @replacementDecorator
+      static staticMethod(value: number): number {
+        return value;
+      }
+    
+      @replacementDecorator
+      protected protectedMethod(value: number): number {
+        return value;
+      }
+    
+      @replacementDecorator
+      private privateMethod(value: number): number {
+        return value;
+      }
+    
+      @replacementDecorator
+      #privateNameMethod(value: number): number {
+        return value;
+      }
+    
+      @unionReplacementDecorator
+       ~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS1270: Decorator function return type 'void | ReplacementCallable' is not assignable to type 'void | ((value: number) => number)'.
+!!! error TS1270:   Type 'ReplacementCallable' is not assignable to type 'void | ((value: number) => number)'.
+!!! error TS1270:     Type 'ReplacementCallable' is not assignable to type '(value: number) => number'.
+!!! error TS1270:       Types of parameters 'value' and 'value' are incompatible.
+!!! error TS1270:         Type 'number' is not assignable to type 'string'.
+      unionReplacementMethod(value: number): number {
+        return value;
+      }
+    
+      @multiCallSignatureDecorator
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS1270: Decorator function return type 'MultiCallSignatureReplacement' is not assignable to type 'void | ((value: number) => number)'.
+!!! error TS1270:   Type 'MultiCallSignatureReplacement' is not assignable to type '(value: number) => number'.
+!!! error TS1270:     Types of parameters 'value' and 'value' are incompatible.
+!!! error TS1270:       Type 'number' is not assignable to type 'string'.
+      multiCallSignatureReplacementMethod(value: number): number {
+        return value;
+      }
+    
+      private verifyPrivateMethods(value: string): readonly [boolean, boolean, boolean, boolean] {
+        const privateCallable: ReplacementCallable = this.privateMethod;
+        const privateNameCallable: ReplacementCallable = this.#privateNameMethod;
+        return [
+          this.privateMethod(value),
+          privateCallable(value),
+          this.#privateNameMethod(value),
+          privateNameCallable(value),
+        ];
+      }
+    }
+    
+    export class ProtectedMethodProbe extends StandardMethodDecoratorExcludedCallableReturns {
+      readonly protectedCallable: ReplacementCallable = this.protectedMethod;
+    
+      callProtected(value: string): boolean {
+        return this.protectedMethod(value);
+      }
+    }
+    
+    export abstract class AbstractMethodExclusion {
+      @replacementDecorator
+      ~
+!!! error TS1249: A decorator can only decorate a method implementation, not an overload.
+      abstract abstractMethod(value: number): number;
+    }
+    
+    export declare class AmbientMethodExclusion {
+      @replacementDecorator
+      ~
+!!! error TS1249: A decorator can only decorate a method implementation, not an overload.
+      ambientMethod(value: number): number;
+    }
+    
+    export class OverloadedMethodExclusion {
+      overloadedMethod(value: number): number;
+      overloadedMethod(value: string): string;
+      @replacementDecorator
+       ~~~~~~~~~~~~~~~~~~~~
+!!! error TS1241: Unable to resolve signature of method decorator when called as an expression.
+!!! error TS1241:   Argument of type '(value: string | number) => string | number' is not assignable to parameter of type 'OriginalCallable'.
+!!! error TS1241:     Type 'string | number' is not assignable to type 'number'.
+!!! error TS1241:       Type 'string' is not assignable to type 'number'.
+       ~~~~~~~~~~~~~~~~~~~~
+!!! error TS1270: Decorator function return type 'ReplacementCallable' is not assignable to type 'void | ((value: string | number) => string | number)'.
+!!! error TS1270:   Type 'ReplacementCallable' is not assignable to type '(value: string | number) => string | number'.
+!!! error TS1270:     Type 'boolean' is not assignable to type 'string | number'.
+      overloadedMethod(value: number | string): number | string {
+        return value;
+      }
+    }
+    
+    const instance = new StandardMethodDecoratorExcludedCallableReturns();
+    const protectedProbe = new ProtectedMethodProbe();
+    declare const abstractInstance: AbstractMethodExclusion;
+    declare const ambientInstance: AmbientMethodExclusion;
+    const overloadedInstance = new OverloadedMethodExclusion();
+    
+    export const staticCallable: ReplacementCallable = StandardMethodDecoratorExcludedCallableReturns.staticMethod;
+    export const unionReplacementCallable = instance.unionReplacementMethod;
+    export const multiCallSignatureReplacementCallable = instance.multiCallSignatureReplacementMethod;
+    export const abstractCallable = abstractInstance.abstractMethod;
+    export const ambientCallable = ambientInstance.ambientMethod;
+    export const overloadedCallable = overloadedInstance.overloadedMethod;
+    
+    export const staticDirectResult: boolean = StandardMethodDecoratorExcludedCallableReturns.staticMethod("static");
+    export const staticResult: boolean = staticCallable("static");
+    export const protectedCallable: ReplacementCallable = protectedProbe.protectedCallable;
+    export const protectedDirectResult: boolean = protectedProbe.callProtected("protected");
+    export const protectedResult: boolean = protectedCallable("protected");
+    export const unionReplacementResult: number = unionReplacementCallable(1);
+    export const multiCallSignatureReplacementResult: number = multiCallSignatureReplacementCallable(1);
+    export const abstractResult: number = abstractCallable(1);
+    export const ambientResult: number = ambientCallable(1);
+    export const overloadedNumberResult: number = overloadedCallable(1);
+    export const overloadedStringResult: string = overloadedCallable("value");
+    

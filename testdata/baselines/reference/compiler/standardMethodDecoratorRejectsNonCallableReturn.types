@@ -1,0 +1,63 @@
+//// [tests/cases/compiler/standardMethodDecoratorRejectsNonCallableReturn.ts] ////
+
+=== standardMethodDecoratorRejectsNonCallableReturn.ts ===
+type OriginalCallable = (value: number) => number;
+>OriginalCallable : OriginalCallable
+>value : number
+
+type NonCallableDecoratorReturn = {
+>NonCallableDecoratorReturn : NonCallableDecoratorReturn
+
+  readonly decorated: true;
+>decorated : true
+>true : true
+
+};
+
+function standardMethodDecorator(
+>standardMethodDecorator : (value: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorRejectsNonCallableReturn, OriginalCallable>) => NonCallableDecoratorReturn
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<StandardMethodDecoratorRejectsNonCallableReturn, OriginalCallable>,
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorRejectsNonCallableReturn, OriginalCallable>
+
+): NonCallableDecoratorReturn {
+  return { decorated: true };
+>{ decorated: true } : { decorated: true; }
+>decorated : true
+>true : true
+}
+
+export class StandardMethodDecoratorRejectsNonCallableReturn {
+>StandardMethodDecoratorRejectsNonCallableReturn : StandardMethodDecoratorRejectsNonCallableReturn
+
+  @standardMethodDecorator
+>standardMethodDecorator : (value: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorRejectsNonCallableReturn, OriginalCallable>) => NonCallableDecoratorReturn
+
+  public publicCallable(value: number): number {
+>publicCallable : (value: number) => number
+>value : number
+
+    return value;
+>value : number
+  }
+}
+
+const instance = new StandardMethodDecoratorRejectsNonCallableReturn();
+>instance : StandardMethodDecoratorRejectsNonCallableReturn
+>new StandardMethodDecoratorRejectsNonCallableReturn() : StandardMethodDecoratorRejectsNonCallableReturn
+>StandardMethodDecoratorRejectsNonCallableReturn : typeof StandardMethodDecoratorRejectsNonCallableReturn
+
+export const publicCallable = instance.publicCallable;
+>publicCallable : (value: number) => number
+>instance.publicCallable : (value: number) => number
+>instance : StandardMethodDecoratorRejectsNonCallableReturn
+>publicCallable : (value: number) => number
+
+publicCallable(1);
+>publicCallable(1) : number
+>publicCallable : (value: number) => number
+>1 : 1
+

@@ -1,0 +1,423 @@
+//// [tests/cases/compiler/standardMethodDecoratorExcludedCallableReturns.ts] ////
+
+=== standardMethodDecoratorExcludedCallableReturns.ts ===
+type OriginalCallable = (value: number) => number;
+>OriginalCallable : OriginalCallable
+>value : number
+
+type ReplacementCallable = (value: string) => boolean;
+>ReplacementCallable : ReplacementCallable
+>value : string
+
+interface MultiCallSignatureReplacement {
+  (value: string): boolean;
+>value : string
+
+  (value: Date): string;
+>value : Date
+}
+
+function replacementDecorator<This>(
+>replacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): ReplacementCallable {
+  return (value) => context.static || context.private || value.length > 0;
+>(value) => context.static || context.private || value.length > 0 : (value: string) => boolean
+>value : string
+>context.static || context.private || value.length > 0 : boolean
+>context.static || context.private : boolean
+>context.static : boolean
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+>static : boolean
+>context.private : boolean
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+>private : boolean
+>value.length > 0 : boolean
+>value.length : number
+>value : string
+>length : number
+>0 : 0
+}
+
+function unionReplacementDecorator<This>(
+>unionReplacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable | void
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): ReplacementCallable | void {
+  return context.name ? (value) => value.length > 0 : undefined;
+>context.name ? (value) => value.length > 0 : undefined : ((value: string) => boolean) | undefined
+>context.name : string | symbol
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+>name : string | symbol
+>(value) => value.length > 0 : (value: string) => boolean
+>value : string
+>value.length > 0 : boolean
+>value.length : number
+>value : string
+>length : number
+>0 : 0
+>undefined : undefined
+}
+
+function multiCallSignatureDecorator<This>(
+>multiCallSignatureDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => MultiCallSignatureReplacement
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): MultiCallSignatureReplacement {
+  function replacement(value: string): boolean;
+>replacement : { (value: string): boolean; (value: Date): string; }
+>value : string
+
+  function replacement(value: Date): string;
+>replacement : { (value: string): boolean; (value: Date): string; }
+>value : Date
+
+  function replacement(value: string | Date): boolean | string {
+>replacement : { (value: string): boolean; (value: Date): string; }
+>value : string | Date
+
+    return typeof value === "string" ? value.length > 0 : value.toISOString();
+>typeof value === "string" ? value.length > 0 : value.toISOString() : string | boolean
+>typeof value === "string" : boolean
+>typeof value : "bigint" | "boolean" | "function" | "number" | "object" | "string" | "symbol" | "undefined"
+>value : string | Date
+>"string" : "string"
+>value.length > 0 : boolean
+>value.length : number
+>value : string
+>length : number
+>0 : 0
+>value.toISOString() : string
+>value.toISOString : () => string
+>value : Date
+>toISOString : () => string
+  }
+  return replacement;
+>replacement : { (value: string): boolean; (value: Date): string; }
+}
+
+export class StandardMethodDecoratorExcludedCallableReturns {
+>StandardMethodDecoratorExcludedCallableReturns : StandardMethodDecoratorExcludedCallableReturns
+
+  @replacementDecorator
+>replacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+  static staticMethod(value: number): number {
+>staticMethod : ReplacementCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @replacementDecorator
+>replacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+  protected protectedMethod(value: number): number {
+>protectedMethod : ReplacementCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @replacementDecorator
+>replacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+  private privateMethod(value: number): number {
+>privateMethod : ReplacementCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @replacementDecorator
+>replacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+  #privateNameMethod(value: number): number {
+>#privateNameMethod : ReplacementCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @unionReplacementDecorator
+>unionReplacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable | void
+
+  unionReplacementMethod(value: number): number {
+>unionReplacementMethod : (value: number) => number
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @multiCallSignatureDecorator
+>multiCallSignatureDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => MultiCallSignatureReplacement
+
+  multiCallSignatureReplacementMethod(value: number): number {
+>multiCallSignatureReplacementMethod : (value: number) => number
+>value : number
+
+    return value;
+>value : number
+  }
+
+  private verifyPrivateMethods(value: string): readonly [boolean, boolean, boolean, boolean] {
+>verifyPrivateMethods : (value: string) => readonly [boolean, boolean, boolean, boolean]
+>value : string
+
+    const privateCallable: ReplacementCallable = this.privateMethod;
+>privateCallable : ReplacementCallable
+>this.privateMethod : ReplacementCallable
+>this : this
+>privateMethod : ReplacementCallable
+
+    const privateNameCallable: ReplacementCallable = this.#privateNameMethod;
+>privateNameCallable : ReplacementCallable
+>this.#privateNameMethod : ReplacementCallable
+>this : this
+
+    return [
+>[      this.privateMethod(value),      privateCallable(value),      this.#privateNameMethod(value),      privateNameCallable(value),    ] : [boolean, boolean, boolean, boolean]
+
+      this.privateMethod(value),
+>this.privateMethod(value) : boolean
+>this.privateMethod : ReplacementCallable
+>this : this
+>privateMethod : ReplacementCallable
+>value : string
+
+      privateCallable(value),
+>privateCallable(value) : boolean
+>privateCallable : ReplacementCallable
+>value : string
+
+      this.#privateNameMethod(value),
+>this.#privateNameMethod(value) : boolean
+>this.#privateNameMethod : ReplacementCallable
+>this : this
+>value : string
+
+      privateNameCallable(value),
+>privateNameCallable(value) : boolean
+>privateNameCallable : ReplacementCallable
+>value : string
+
+    ];
+  }
+}
+
+export class ProtectedMethodProbe extends StandardMethodDecoratorExcludedCallableReturns {
+>ProtectedMethodProbe : ProtectedMethodProbe
+>StandardMethodDecoratorExcludedCallableReturns : StandardMethodDecoratorExcludedCallableReturns
+
+  readonly protectedCallable: ReplacementCallable = this.protectedMethod;
+>protectedCallable : ReplacementCallable
+>this.protectedMethod : ReplacementCallable
+>this : this
+>protectedMethod : ReplacementCallable
+
+  callProtected(value: string): boolean {
+>callProtected : (value: string) => boolean
+>value : string
+
+    return this.protectedMethod(value);
+>this.protectedMethod(value) : boolean
+>this.protectedMethod : ReplacementCallable
+>this : this
+>protectedMethod : ReplacementCallable
+>value : string
+  }
+}
+
+export abstract class AbstractMethodExclusion {
+>AbstractMethodExclusion : AbstractMethodExclusion
+
+  @replacementDecorator
+>replacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+  abstract abstractMethod(value: number): number;
+>abstractMethod : (value: number) => number
+>value : number
+}
+
+export declare class AmbientMethodExclusion {
+>AmbientMethodExclusion : AmbientMethodExclusion
+
+  @replacementDecorator
+>replacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+  ambientMethod(value: number): number;
+>ambientMethod : (value: number) => number
+>value : number
+}
+
+export class OverloadedMethodExclusion {
+>OverloadedMethodExclusion : OverloadedMethodExclusion
+
+  overloadedMethod(value: number): number;
+>overloadedMethod : { (value: number): number; (value: string): string; }
+>value : number
+
+  overloadedMethod(value: string): string;
+>overloadedMethod : { (value: number): number; (value: string): string; }
+>value : string
+
+  @replacementDecorator
+>replacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+  overloadedMethod(value: number | string): number | string {
+>overloadedMethod : { (value: number): number; (value: string): string; }
+>value : string | number
+
+    return value;
+>value : string | number
+  }
+}
+
+const instance = new StandardMethodDecoratorExcludedCallableReturns();
+>instance : StandardMethodDecoratorExcludedCallableReturns
+>new StandardMethodDecoratorExcludedCallableReturns() : StandardMethodDecoratorExcludedCallableReturns
+>StandardMethodDecoratorExcludedCallableReturns : typeof StandardMethodDecoratorExcludedCallableReturns
+
+const protectedProbe = new ProtectedMethodProbe();
+>protectedProbe : ProtectedMethodProbe
+>new ProtectedMethodProbe() : ProtectedMethodProbe
+>ProtectedMethodProbe : typeof ProtectedMethodProbe
+
+declare const abstractInstance: AbstractMethodExclusion;
+>abstractInstance : AbstractMethodExclusion
+
+declare const ambientInstance: AmbientMethodExclusion;
+>ambientInstance : AmbientMethodExclusion
+
+const overloadedInstance = new OverloadedMethodExclusion();
+>overloadedInstance : OverloadedMethodExclusion
+>new OverloadedMethodExclusion() : OverloadedMethodExclusion
+>OverloadedMethodExclusion : typeof OverloadedMethodExclusion
+
+export const staticCallable: ReplacementCallable = StandardMethodDecoratorExcludedCallableReturns.staticMethod;
+>staticCallable : ReplacementCallable
+>StandardMethodDecoratorExcludedCallableReturns.staticMethod : ReplacementCallable
+>StandardMethodDecoratorExcludedCallableReturns : typeof StandardMethodDecoratorExcludedCallableReturns
+>staticMethod : ReplacementCallable
+
+export const unionReplacementCallable = instance.unionReplacementMethod;
+>unionReplacementCallable : (value: number) => number
+>instance.unionReplacementMethod : (value: number) => number
+>instance : StandardMethodDecoratorExcludedCallableReturns
+>unionReplacementMethod : (value: number) => number
+
+export const multiCallSignatureReplacementCallable = instance.multiCallSignatureReplacementMethod;
+>multiCallSignatureReplacementCallable : (value: number) => number
+>instance.multiCallSignatureReplacementMethod : (value: number) => number
+>instance : StandardMethodDecoratorExcludedCallableReturns
+>multiCallSignatureReplacementMethod : (value: number) => number
+
+export const abstractCallable = abstractInstance.abstractMethod;
+>abstractCallable : (value: number) => number
+>abstractInstance.abstractMethod : (value: number) => number
+>abstractInstance : AbstractMethodExclusion
+>abstractMethod : (value: number) => number
+
+export const ambientCallable = ambientInstance.ambientMethod;
+>ambientCallable : (value: number) => number
+>ambientInstance.ambientMethod : (value: number) => number
+>ambientInstance : AmbientMethodExclusion
+>ambientMethod : (value: number) => number
+
+export const overloadedCallable = overloadedInstance.overloadedMethod;
+>overloadedCallable : { (value: number): number; (value: string): string; }
+>overloadedInstance.overloadedMethod : { (value: number): number; (value: string): string; }
+>overloadedInstance : OverloadedMethodExclusion
+>overloadedMethod : { (value: number): number; (value: string): string; }
+
+export const staticDirectResult: boolean = StandardMethodDecoratorExcludedCallableReturns.staticMethod("static");
+>staticDirectResult : boolean
+>StandardMethodDecoratorExcludedCallableReturns.staticMethod("static") : boolean
+>StandardMethodDecoratorExcludedCallableReturns.staticMethod : ReplacementCallable
+>StandardMethodDecoratorExcludedCallableReturns : typeof StandardMethodDecoratorExcludedCallableReturns
+>staticMethod : ReplacementCallable
+>"static" : "static"
+
+export const staticResult: boolean = staticCallable("static");
+>staticResult : boolean
+>staticCallable("static") : boolean
+>staticCallable : ReplacementCallable
+>"static" : "static"
+
+export const protectedCallable: ReplacementCallable = protectedProbe.protectedCallable;
+>protectedCallable : ReplacementCallable
+>protectedProbe.protectedCallable : ReplacementCallable
+>protectedProbe : ProtectedMethodProbe
+>protectedCallable : ReplacementCallable
+
+export const protectedDirectResult: boolean = protectedProbe.callProtected("protected");
+>protectedDirectResult : boolean
+>protectedProbe.callProtected("protected") : boolean
+>protectedProbe.callProtected : (value: string) => boolean
+>protectedProbe : ProtectedMethodProbe
+>callProtected : (value: string) => boolean
+>"protected" : "protected"
+
+export const protectedResult: boolean = protectedCallable("protected");
+>protectedResult : boolean
+>protectedCallable("protected") : boolean
+>protectedCallable : ReplacementCallable
+>"protected" : "protected"
+
+export const unionReplacementResult: number = unionReplacementCallable(1);
+>unionReplacementResult : number
+>unionReplacementCallable(1) : number
+>unionReplacementCallable : (value: number) => number
+>1 : 1
+
+export const multiCallSignatureReplacementResult: number = multiCallSignatureReplacementCallable(1);
+>multiCallSignatureReplacementResult : number
+>multiCallSignatureReplacementCallable(1) : number
+>multiCallSignatureReplacementCallable : (value: number) => number
+>1 : 1
+
+export const abstractResult: number = abstractCallable(1);
+>abstractResult : number
+>abstractCallable(1) : number
+>abstractCallable : (value: number) => number
+>1 : 1
+
+export const ambientResult: number = ambientCallable(1);
+>ambientResult : number
+>ambientCallable(1) : number
+>ambientCallable : (value: number) => number
+>1 : 1
+
+export const overloadedNumberResult: number = overloadedCallable(1);
+>overloadedNumberResult : number
+>overloadedCallable(1) : number
+>overloadedCallable : { (value: number): number; (value: string): string; }
+>1 : 1
+
+export const overloadedStringResult: string = overloadedCallable("value");
+>overloadedStringResult : string
+>overloadedCallable("value") : string
+>overloadedCallable : { (value: number): number; (value: string): string; }
+>"value" : "value"
+

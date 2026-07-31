@@ -1,0 +1,63 @@
+//// [tests/cases/compiler/standardMethodDecoratorRejectsNonCallableReturn.ts] ////
+
+=== standardMethodDecoratorRejectsNonCallableReturn.ts ===
+type OriginalCallable = (value: number) => number;
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorRejectsNonCallableReturn.ts, 0, 0))
+>value : Symbol(value, Decl(standardMethodDecoratorRejectsNonCallableReturn.ts, 0, 25))
+
+type NonCallableDecoratorReturn = {
+>NonCallableDecoratorReturn : Symbol(NonCallableDecoratorReturn, Decl(standardMethodDecoratorRejectsNonCallableReturn.ts, 0, 50))
+
+  readonly decorated: true;
+>decorated : Symbol(decorated, Decl(standardMethodDecoratorRejectsNonCallableReturn.ts, 2, 35))
+
+};
+
+function standardMethodDecorator(
+>standardMethodDecorator : Symbol(standardMethodDecorator, Decl(standardMethodDecoratorRejectsNonCallableReturn.ts, 4, 2))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorRejectsNonCallableReturn.ts, 6, 33))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorRejectsNonCallableReturn.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<StandardMethodDecoratorRejectsNonCallableReturn, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorRejectsNonCallableReturn.ts, 7, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>StandardMethodDecoratorRejectsNonCallableReturn : Symbol(StandardMethodDecoratorRejectsNonCallableReturn, Decl(standardMethodDecoratorRejectsNonCallableReturn.ts, 11, 1))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorRejectsNonCallableReturn.ts, 0, 0))
+
+): NonCallableDecoratorReturn {
+>NonCallableDecoratorReturn : Symbol(NonCallableDecoratorReturn, Decl(standardMethodDecoratorRejectsNonCallableReturn.ts, 0, 50))
+
+  return { decorated: true };
+>decorated : Symbol(decorated, Decl(standardMethodDecoratorRejectsNonCallableReturn.ts, 10, 10))
+}
+
+export class StandardMethodDecoratorRejectsNonCallableReturn {
+>StandardMethodDecoratorRejectsNonCallableReturn : Symbol(StandardMethodDecoratorRejectsNonCallableReturn, Decl(standardMethodDecoratorRejectsNonCallableReturn.ts, 11, 1))
+
+  @standardMethodDecorator
+>standardMethodDecorator : Symbol(standardMethodDecorator, Decl(standardMethodDecoratorRejectsNonCallableReturn.ts, 4, 2))
+
+  public publicCallable(value: number): number {
+>publicCallable : Symbol(StandardMethodDecoratorRejectsNonCallableReturn.publicCallable, Decl(standardMethodDecoratorRejectsNonCallableReturn.ts, 13, 62))
+>value : Symbol(value, Decl(standardMethodDecoratorRejectsNonCallableReturn.ts, 15, 24))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorRejectsNonCallableReturn.ts, 15, 24))
+  }
+}
+
+const instance = new StandardMethodDecoratorRejectsNonCallableReturn();
+>instance : Symbol(instance, Decl(standardMethodDecoratorRejectsNonCallableReturn.ts, 20, 5))
+>StandardMethodDecoratorRejectsNonCallableReturn : Symbol(StandardMethodDecoratorRejectsNonCallableReturn, Decl(standardMethodDecoratorRejectsNonCallableReturn.ts, 11, 1))
+
+export const publicCallable = instance.publicCallable;
+>publicCallable : Symbol(publicCallable, Decl(standardMethodDecoratorRejectsNonCallableReturn.ts, 22, 12))
+>instance.publicCallable : Symbol(StandardMethodDecoratorRejectsNonCallableReturn.publicCallable, Decl(standardMethodDecoratorRejectsNonCallableReturn.ts, 13, 62))
+>instance : Symbol(instance, Decl(standardMethodDecoratorRejectsNonCallableReturn.ts, 20, 5))
+>publicCallable : Symbol(StandardMethodDecoratorRejectsNonCallableReturn.publicCallable, Decl(standardMethodDecoratorRejectsNonCallableReturn.ts, 13, 62))
+
+publicCallable(1);
+>publicCallable : Symbol(publicCallable, Decl(standardMethodDecoratorRejectsNonCallableReturn.ts, 22, 12))
+

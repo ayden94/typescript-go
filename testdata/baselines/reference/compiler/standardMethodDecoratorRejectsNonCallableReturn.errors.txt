@@ -1,0 +1,31 @@
+standardMethodDecoratorRejectsNonCallableReturn.ts(15,4): error TS1270: Decorator function return type 'NonCallableDecoratorReturn' is not assignable to type 'void | ((value: number) => number)'.
+
+
+==== standardMethodDecoratorRejectsNonCallableReturn.ts (1 errors) ====
+    type OriginalCallable = (value: number) => number;
+    
+    type NonCallableDecoratorReturn = {
+      readonly decorated: true;
+    };
+    
+    function standardMethodDecorator(
+      value: OriginalCallable,
+      context: ClassMethodDecoratorContext<StandardMethodDecoratorRejectsNonCallableReturn, OriginalCallable>,
+    ): NonCallableDecoratorReturn {
+      return { decorated: true };
+    }
+    
+    export class StandardMethodDecoratorRejectsNonCallableReturn {
+      @standardMethodDecorator
+       ~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS1270: Decorator function return type 'NonCallableDecoratorReturn' is not assignable to type 'void | ((value: number) => number)'.
+      public publicCallable(value: number): number {
+        return value;
+      }
+    }
+    
+    const instance = new StandardMethodDecoratorRejectsNonCallableReturn();
+    
+    export const publicCallable = instance.publicCallable;
+    publicCallable(1);
+    
