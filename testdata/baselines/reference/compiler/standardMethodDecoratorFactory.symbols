@@ -1,0 +1,601 @@
+//// [tests/cases/compiler/standardMethodDecoratorFactory.ts] ////
+
+=== standardMethodDecoratorFactory.ts ===
+export type OriginalCallable = (
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorFactory.ts, 0, 0))
+
+  this: StandardMethodDecoratorFactory,
+>this : Symbol(this, Decl(standardMethodDecoratorFactory.ts, 0, 32))
+>StandardMethodDecoratorFactory : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+
+  value: number,
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 1, 39))
+
+) => number;
+export type InputCallable = (
+>InputCallable : Symbol(InputCallable, Decl(standardMethodDecoratorFactory.ts, 3, 12))
+
+  this: StandardMethodDecoratorFactory,
+>this : Symbol(this, Decl(standardMethodDecoratorFactory.ts, 4, 29))
+>StandardMethodDecoratorFactory : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+
+  value: string,
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 5, 39))
+
+) => number;
+export type OutputCallable<Prefix extends string> = (
+>OutputCallable : Symbol(OutputCallable, Decl(standardMethodDecoratorFactory.ts, 7, 12))
+>Prefix : Symbol(Prefix, Decl(standardMethodDecoratorFactory.ts, 8, 27))
+
+  this: StandardMethodDecoratorFactory,
+>this : Symbol(this, Decl(standardMethodDecoratorFactory.ts, 8, 53))
+>StandardMethodDecoratorFactory : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+
+  value: number,
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 9, 39))
+
+) => `${Prefix}:${string}:${number}`;
+>Prefix : Symbol(Prefix, Decl(standardMethodDecoratorFactory.ts, 8, 27))
+
+export type InnerCallable = (
+>InnerCallable : Symbol(InnerCallable, Decl(standardMethodDecoratorFactory.ts, 11, 37))
+
+  this: StandardMethodDecoratorFactory,
+>this : Symbol(this, Decl(standardMethodDecoratorFactory.ts, 12, 29))
+>StandardMethodDecoratorFactory : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+
+  value: boolean,
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 13, 39))
+
+) => `${string}:${boolean}:${number}`;
+export type StackedCallable<Prefix extends string> = (
+>StackedCallable : Symbol(StackedCallable, Decl(standardMethodDecoratorFactory.ts, 15, 38))
+>Prefix : Symbol(Prefix, Decl(standardMethodDecoratorFactory.ts, 16, 28))
+
+  this: StandardMethodDecoratorFactory,
+>this : Symbol(this, Decl(standardMethodDecoratorFactory.ts, 16, 54))
+>StandardMethodDecoratorFactory : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+
+  value: boolean,
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 17, 39))
+
+) => `${Prefix}:${string}:${boolean}:${number}`;
+>Prefix : Symbol(Prefix, Decl(standardMethodDecoratorFactory.ts, 16, 28))
+
+export type DateCallable = (
+>DateCallable : Symbol(DateCallable, Decl(standardMethodDecoratorFactory.ts, 19, 48))
+
+  this: StandardMethodDecoratorFactory,
+>this : Symbol(this, Decl(standardMethodDecoratorFactory.ts, 20, 28))
+>StandardMethodDecoratorFactory : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+
+  value: Date,
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 21, 39))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+) => string;
+
+function inputFactory(
+>inputFactory : Symbol(inputFactory, Decl(standardMethodDecoratorFactory.ts, 23, 12))
+
+  multiplier: number,
+>multiplier : Symbol(multiplier, Decl(standardMethodDecoratorFactory.ts, 25, 22))
+
+): (
+  original: OriginalCallable,
+>original : Symbol(original, Decl(standardMethodDecoratorFactory.ts, 27, 4))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorFactory.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<
+>context : Symbol(context, Decl(standardMethodDecoratorFactory.ts, 28, 29))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+
+    StandardMethodDecoratorFactory,
+>StandardMethodDecoratorFactory : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+
+    OriginalCallable
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorFactory.ts, 0, 0))
+
+  >,
+) => InputCallable {
+>InputCallable : Symbol(InputCallable, Decl(standardMethodDecoratorFactory.ts, 3, 12))
+
+  return function (
+    original: OriginalCallable,
+>original : Symbol(original, Decl(standardMethodDecoratorFactory.ts, 34, 19))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorFactory.ts, 0, 0))
+
+    context: ClassMethodDecoratorContext<
+>context : Symbol(context, Decl(standardMethodDecoratorFactory.ts, 35, 31))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+
+      StandardMethodDecoratorFactory,
+>StandardMethodDecoratorFactory : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+
+      OriginalCallable
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorFactory.ts, 0, 0))
+
+    >,
+  ): InputCallable {
+>InputCallable : Symbol(InputCallable, Decl(standardMethodDecoratorFactory.ts, 3, 12))
+
+    return function (
+      this: StandardMethodDecoratorFactory,
+>this : Symbol(this, Decl(standardMethodDecoratorFactory.ts, 41, 21))
+>StandardMethodDecoratorFactory : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+
+      value: string,
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 42, 43))
+
+    ): number {
+      return original.call(this, Number(value)) * multiplier;
+>original.call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>original : Symbol(original, Decl(standardMethodDecoratorFactory.ts, 34, 19))
+>call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>this : Symbol(this, Decl(standardMethodDecoratorFactory.ts, 41, 21))
+>Number : Symbol(Number, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es2020.number.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 42, 43))
+>multiplier : Symbol(multiplier, Decl(standardMethodDecoratorFactory.ts, 25, 22))
+
+    };
+  };
+}
+
+function outputFactory<Prefix extends string>(
+>outputFactory : Symbol(outputFactory, Decl(standardMethodDecoratorFactory.ts, 48, 1))
+>Prefix : Symbol(Prefix, Decl(standardMethodDecoratorFactory.ts, 50, 23))
+
+  prefix: Prefix,
+>prefix : Symbol(prefix, Decl(standardMethodDecoratorFactory.ts, 50, 46))
+>Prefix : Symbol(Prefix, Decl(standardMethodDecoratorFactory.ts, 50, 23))
+
+): (
+  original: OriginalCallable,
+>original : Symbol(original, Decl(standardMethodDecoratorFactory.ts, 52, 4))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorFactory.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<
+>context : Symbol(context, Decl(standardMethodDecoratorFactory.ts, 53, 29))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+
+    StandardMethodDecoratorFactory,
+>StandardMethodDecoratorFactory : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+
+    OriginalCallable
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorFactory.ts, 0, 0))
+
+  >,
+) => OutputCallable<Prefix> {
+>OutputCallable : Symbol(OutputCallable, Decl(standardMethodDecoratorFactory.ts, 7, 12))
+>Prefix : Symbol(Prefix, Decl(standardMethodDecoratorFactory.ts, 50, 23))
+
+  return function (
+    original: OriginalCallable,
+>original : Symbol(original, Decl(standardMethodDecoratorFactory.ts, 59, 19))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorFactory.ts, 0, 0))
+
+    context: ClassMethodDecoratorContext<
+>context : Symbol(context, Decl(standardMethodDecoratorFactory.ts, 60, 31))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+
+      StandardMethodDecoratorFactory,
+>StandardMethodDecoratorFactory : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+
+      OriginalCallable
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorFactory.ts, 0, 0))
+
+    >,
+  ): OutputCallable<Prefix> {
+>OutputCallable : Symbol(OutputCallable, Decl(standardMethodDecoratorFactory.ts, 7, 12))
+>Prefix : Symbol(Prefix, Decl(standardMethodDecoratorFactory.ts, 50, 23))
+
+    return function (
+      this: StandardMethodDecoratorFactory,
+>this : Symbol(this, Decl(standardMethodDecoratorFactory.ts, 66, 21))
+>StandardMethodDecoratorFactory : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+
+      value: number,
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 67, 43))
+
+    ): `${Prefix}:${string}:${number}` {
+>Prefix : Symbol(Prefix, Decl(standardMethodDecoratorFactory.ts, 50, 23))
+
+      return `${prefix}:${String(context.name)}:${original.call(this, value)}`;
+>prefix : Symbol(prefix, Decl(standardMethodDecoratorFactory.ts, 50, 46))
+>String : Symbol(String, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es2015.core.d.ts, --, --), Decl(lib.es2015.iterable.d.ts, --, --) ... and 6 more)
+>context.name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>context : Symbol(context, Decl(standardMethodDecoratorFactory.ts, 60, 31))
+>name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>original.call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>original : Symbol(original, Decl(standardMethodDecoratorFactory.ts, 59, 19))
+>call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>this : Symbol(this, Decl(standardMethodDecoratorFactory.ts, 66, 21))
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 67, 43))
+
+    };
+  };
+}
+
+function innerFactory(
+>innerFactory : Symbol(innerFactory, Decl(standardMethodDecoratorFactory.ts, 73, 1))
+
+  scale: number,
+>scale : Symbol(scale, Decl(standardMethodDecoratorFactory.ts, 75, 22))
+
+): (
+  original: OriginalCallable,
+>original : Symbol(original, Decl(standardMethodDecoratorFactory.ts, 77, 4))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorFactory.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<
+>context : Symbol(context, Decl(standardMethodDecoratorFactory.ts, 78, 29))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+
+    StandardMethodDecoratorFactory,
+>StandardMethodDecoratorFactory : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+
+    OriginalCallable
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorFactory.ts, 0, 0))
+
+  >,
+) => InnerCallable {
+>InnerCallable : Symbol(InnerCallable, Decl(standardMethodDecoratorFactory.ts, 11, 37))
+
+  return function (
+    original: OriginalCallable,
+>original : Symbol(original, Decl(standardMethodDecoratorFactory.ts, 84, 19))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorFactory.ts, 0, 0))
+
+    context: ClassMethodDecoratorContext<
+>context : Symbol(context, Decl(standardMethodDecoratorFactory.ts, 85, 31))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+
+      StandardMethodDecoratorFactory,
+>StandardMethodDecoratorFactory : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+
+      OriginalCallable
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorFactory.ts, 0, 0))
+
+    >,
+  ): InnerCallable {
+>InnerCallable : Symbol(InnerCallable, Decl(standardMethodDecoratorFactory.ts, 11, 37))
+
+    return function (
+      this: StandardMethodDecoratorFactory,
+>this : Symbol(this, Decl(standardMethodDecoratorFactory.ts, 91, 21))
+>StandardMethodDecoratorFactory : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+
+      value: boolean,
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 92, 43))
+
+    ): `${string}:${boolean}:${number}` {
+      return `${String(context.name)}:${value}:${original.call(this, value ? scale : 0)}`;
+>String : Symbol(String, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es2015.core.d.ts, --, --), Decl(lib.es2015.iterable.d.ts, --, --) ... and 6 more)
+>context.name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>context : Symbol(context, Decl(standardMethodDecoratorFactory.ts, 85, 31))
+>name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 92, 43))
+>original.call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>original : Symbol(original, Decl(standardMethodDecoratorFactory.ts, 84, 19))
+>call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>this : Symbol(this, Decl(standardMethodDecoratorFactory.ts, 91, 21))
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 92, 43))
+>scale : Symbol(scale, Decl(standardMethodDecoratorFactory.ts, 75, 22))
+
+    };
+  };
+}
+
+function outerFactory<Prefix extends string>(
+>outerFactory : Symbol(outerFactory, Decl(standardMethodDecoratorFactory.ts, 98, 1))
+>Prefix : Symbol(Prefix, Decl(standardMethodDecoratorFactory.ts, 100, 22))
+
+  prefix: Prefix,
+>prefix : Symbol(prefix, Decl(standardMethodDecoratorFactory.ts, 100, 45))
+>Prefix : Symbol(Prefix, Decl(standardMethodDecoratorFactory.ts, 100, 22))
+
+): (
+  original: InnerCallable,
+>original : Symbol(original, Decl(standardMethodDecoratorFactory.ts, 102, 4))
+>InnerCallable : Symbol(InnerCallable, Decl(standardMethodDecoratorFactory.ts, 11, 37))
+
+  context: ClassMethodDecoratorContext<
+>context : Symbol(context, Decl(standardMethodDecoratorFactory.ts, 103, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+
+    StandardMethodDecoratorFactory,
+>StandardMethodDecoratorFactory : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+
+    InnerCallable
+>InnerCallable : Symbol(InnerCallable, Decl(standardMethodDecoratorFactory.ts, 11, 37))
+
+  >,
+) => StackedCallable<Prefix> {
+>StackedCallable : Symbol(StackedCallable, Decl(standardMethodDecoratorFactory.ts, 15, 38))
+>Prefix : Symbol(Prefix, Decl(standardMethodDecoratorFactory.ts, 100, 22))
+
+  return function (
+    original: InnerCallable,
+>original : Symbol(original, Decl(standardMethodDecoratorFactory.ts, 109, 19))
+>InnerCallable : Symbol(InnerCallable, Decl(standardMethodDecoratorFactory.ts, 11, 37))
+
+    context: ClassMethodDecoratorContext<
+>context : Symbol(context, Decl(standardMethodDecoratorFactory.ts, 110, 28))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+
+      StandardMethodDecoratorFactory,
+>StandardMethodDecoratorFactory : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+
+      InnerCallable
+>InnerCallable : Symbol(InnerCallable, Decl(standardMethodDecoratorFactory.ts, 11, 37))
+
+    >,
+  ): StackedCallable<Prefix> {
+>StackedCallable : Symbol(StackedCallable, Decl(standardMethodDecoratorFactory.ts, 15, 38))
+>Prefix : Symbol(Prefix, Decl(standardMethodDecoratorFactory.ts, 100, 22))
+
+    return function (
+      this: StandardMethodDecoratorFactory,
+>this : Symbol(this, Decl(standardMethodDecoratorFactory.ts, 116, 21))
+>StandardMethodDecoratorFactory : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+
+      value: boolean,
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 117, 43))
+
+    ): `${Prefix}:${string}:${boolean}:${number}` {
+>Prefix : Symbol(Prefix, Decl(standardMethodDecoratorFactory.ts, 100, 22))
+
+      return `${prefix}:${original.call(this, value)}`;
+>prefix : Symbol(prefix, Decl(standardMethodDecoratorFactory.ts, 100, 45))
+>original.call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>original : Symbol(original, Decl(standardMethodDecoratorFactory.ts, 109, 19))
+>call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>this : Symbol(this, Decl(standardMethodDecoratorFactory.ts, 116, 21))
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 117, 43))
+
+    };
+  };
+}
+
+function dateOnlyFactory(
+>dateOnlyFactory : Symbol(dateOnlyFactory, Decl(standardMethodDecoratorFactory.ts, 123, 1))
+
+  prefix: string,
+>prefix : Symbol(prefix, Decl(standardMethodDecoratorFactory.ts, 125, 25))
+
+): (
+  original: DateCallable,
+>original : Symbol(original, Decl(standardMethodDecoratorFactory.ts, 127, 4))
+>DateCallable : Symbol(DateCallable, Decl(standardMethodDecoratorFactory.ts, 19, 48))
+
+  context: ClassMethodDecoratorContext<
+>context : Symbol(context, Decl(standardMethodDecoratorFactory.ts, 128, 25))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+
+    StandardMethodDecoratorFactory,
+>StandardMethodDecoratorFactory : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+
+    DateCallable
+>DateCallable : Symbol(DateCallable, Decl(standardMethodDecoratorFactory.ts, 19, 48))
+
+  >,
+) => DateCallable {
+>DateCallable : Symbol(DateCallable, Decl(standardMethodDecoratorFactory.ts, 19, 48))
+
+  return function (
+    original: DateCallable,
+>original : Symbol(original, Decl(standardMethodDecoratorFactory.ts, 134, 19))
+>DateCallable : Symbol(DateCallable, Decl(standardMethodDecoratorFactory.ts, 19, 48))
+
+    context: ClassMethodDecoratorContext<
+>context : Symbol(context, Decl(standardMethodDecoratorFactory.ts, 135, 27))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+
+      StandardMethodDecoratorFactory,
+>StandardMethodDecoratorFactory : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+
+      DateCallable
+>DateCallable : Symbol(DateCallable, Decl(standardMethodDecoratorFactory.ts, 19, 48))
+
+    >,
+  ): DateCallable {
+>DateCallable : Symbol(DateCallable, Decl(standardMethodDecoratorFactory.ts, 19, 48))
+
+    return function (
+      this: StandardMethodDecoratorFactory,
+>this : Symbol(this, Decl(standardMethodDecoratorFactory.ts, 141, 21))
+>StandardMethodDecoratorFactory : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+
+      value: Date,
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 142, 43))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+    ): string {
+      return `${prefix}:${String(context.name)}:${original.call(this, value)}`;
+>prefix : Symbol(prefix, Decl(standardMethodDecoratorFactory.ts, 125, 25))
+>String : Symbol(String, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es2015.core.d.ts, --, --), Decl(lib.es2015.iterable.d.ts, --, --) ... and 6 more)
+>context.name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>context : Symbol(context, Decl(standardMethodDecoratorFactory.ts, 135, 27))
+>name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>original.call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>original : Symbol(original, Decl(standardMethodDecoratorFactory.ts, 134, 19))
+>call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>this : Symbol(this, Decl(standardMethodDecoratorFactory.ts, 141, 21))
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 142, 43))
+
+    };
+  };
+}
+
+export class StandardMethodDecoratorFactory {
+>StandardMethodDecoratorFactory : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+
+  constructor(readonly multiplier: number) {}
+>multiplier : Symbol(StandardMethodDecoratorFactory.multiplier, Decl(standardMethodDecoratorFactory.ts, 151, 14))
+
+  @inputFactory(16)
+>inputFactory : Symbol(inputFactory, Decl(standardMethodDecoratorFactory.ts, 23, 12))
+
+  inputChanged(value: number): number {
+>inputChanged : Symbol(StandardMethodDecoratorFactory.inputChanged, Decl(standardMethodDecoratorFactory.ts, 151, 45))
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 154, 15))
+
+    return value * this.multiplier;
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 154, 15))
+>this.multiplier : Symbol(StandardMethodDecoratorFactory.multiplier, Decl(standardMethodDecoratorFactory.ts, 151, 14))
+>this : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+>multiplier : Symbol(StandardMethodDecoratorFactory.multiplier, Decl(standardMethodDecoratorFactory.ts, 151, 14))
+  }
+
+  @outputFactory("abc")
+>outputFactory : Symbol(outputFactory, Decl(standardMethodDecoratorFactory.ts, 48, 1))
+
+  outputChanged(value: number): number {
+>outputChanged : Symbol(StandardMethodDecoratorFactory.outputChanged, Decl(standardMethodDecoratorFactory.ts, 156, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 159, 16))
+
+    return value * this.multiplier;
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 159, 16))
+>this.multiplier : Symbol(StandardMethodDecoratorFactory.multiplier, Decl(standardMethodDecoratorFactory.ts, 151, 14))
+>this : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+>multiplier : Symbol(StandardMethodDecoratorFactory.multiplier, Decl(standardMethodDecoratorFactory.ts, 151, 14))
+  }
+
+  @outerFactory("outer")
+>outerFactory : Symbol(outerFactory, Decl(standardMethodDecoratorFactory.ts, 98, 1))
+
+  @innerFactory(10)
+>innerFactory : Symbol(innerFactory, Decl(standardMethodDecoratorFactory.ts, 73, 1))
+
+  stacked(value: number): number {
+>stacked : Symbol(StandardMethodDecoratorFactory.stacked, Decl(standardMethodDecoratorFactory.ts, 161, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 165, 10))
+
+    return (value / 10) * this.multiplier;
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 165, 10))
+>this.multiplier : Symbol(StandardMethodDecoratorFactory.multiplier, Decl(standardMethodDecoratorFactory.ts, 151, 14))
+>this : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+>multiplier : Symbol(StandardMethodDecoratorFactory.multiplier, Decl(standardMethodDecoratorFactory.ts, 151, 14))
+  }
+
+  @outputFactory(123)
+>outputFactory : Symbol(outputFactory, Decl(standardMethodDecoratorFactory.ts, 48, 1))
+
+  invalidFactoryArgument(value: number): number {
+>invalidFactoryArgument : Symbol(StandardMethodDecoratorFactory.invalidFactoryArgument, Decl(standardMethodDecoratorFactory.ts, 167, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 170, 25))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 170, 25))
+  }
+
+  @dateOnlyFactory("application")
+>dateOnlyFactory : Symbol(dateOnlyFactory, Decl(standardMethodDecoratorFactory.ts, 123, 1))
+
+  invalidReturnedDecorator(value: number): number {
+>invalidReturnedDecorator : Symbol(StandardMethodDecoratorFactory.invalidReturnedDecorator, Decl(standardMethodDecoratorFactory.ts, 172, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 175, 27))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorFactory.ts, 175, 27))
+  }
+}
+
+const instance = new StandardMethodDecoratorFactory(3);
+>instance : Symbol(instance, Decl(standardMethodDecoratorFactory.ts, 180, 5))
+>StandardMethodDecoratorFactory : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+
+export const inputResult: number = instance.inputChanged("1");
+>inputResult : Symbol(inputResult, Decl(standardMethodDecoratorFactory.ts, 182, 12))
+>instance.inputChanged : Symbol(StandardMethodDecoratorFactory.inputChanged, Decl(standardMethodDecoratorFactory.ts, 151, 45))
+>instance : Symbol(instance, Decl(standardMethodDecoratorFactory.ts, 180, 5))
+>inputChanged : Symbol(StandardMethodDecoratorFactory.inputChanged, Decl(standardMethodDecoratorFactory.ts, 151, 45))
+
+export const outputResult: OutputCallable<"abc"> = instance.outputChanged;
+>outputResult : Symbol(outputResult, Decl(standardMethodDecoratorFactory.ts, 183, 12))
+>OutputCallable : Symbol(OutputCallable, Decl(standardMethodDecoratorFactory.ts, 7, 12))
+>instance.outputChanged : Symbol(StandardMethodDecoratorFactory.outputChanged, Decl(standardMethodDecoratorFactory.ts, 156, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorFactory.ts, 180, 5))
+>outputChanged : Symbol(StandardMethodDecoratorFactory.outputChanged, Decl(standardMethodDecoratorFactory.ts, 156, 3))
+
+export const outputValue: `abc:${string}:${number}` = instance.outputChanged(4);
+>outputValue : Symbol(outputValue, Decl(standardMethodDecoratorFactory.ts, 184, 12))
+>instance.outputChanged : Symbol(StandardMethodDecoratorFactory.outputChanged, Decl(standardMethodDecoratorFactory.ts, 156, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorFactory.ts, 180, 5))
+>outputChanged : Symbol(StandardMethodDecoratorFactory.outputChanged, Decl(standardMethodDecoratorFactory.ts, 156, 3))
+
+export const stackedResult: StackedCallable<"outer"> = instance.stacked;
+>stackedResult : Symbol(stackedResult, Decl(standardMethodDecoratorFactory.ts, 185, 12))
+>StackedCallable : Symbol(StackedCallable, Decl(standardMethodDecoratorFactory.ts, 15, 38))
+>instance.stacked : Symbol(StandardMethodDecoratorFactory.stacked, Decl(standardMethodDecoratorFactory.ts, 161, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorFactory.ts, 180, 5))
+>stacked : Symbol(StandardMethodDecoratorFactory.stacked, Decl(standardMethodDecoratorFactory.ts, 161, 3))
+
+export const stackedValue: `outer:${string}:${boolean}:${number}` = instance.stacked(
+>stackedValue : Symbol(stackedValue, Decl(standardMethodDecoratorFactory.ts, 186, 12))
+>instance.stacked : Symbol(StandardMethodDecoratorFactory.stacked, Decl(standardMethodDecoratorFactory.ts, 161, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorFactory.ts, 180, 5))
+>stacked : Symbol(StandardMethodDecoratorFactory.stacked, Decl(standardMethodDecoratorFactory.ts, 161, 3))
+
+  true,
+);
+export const inputCallable: InputCallable = instance.inputChanged;
+>inputCallable : Symbol(inputCallable, Decl(standardMethodDecoratorFactory.ts, 189, 12))
+>InputCallable : Symbol(InputCallable, Decl(standardMethodDecoratorFactory.ts, 3, 12))
+>instance.inputChanged : Symbol(StandardMethodDecoratorFactory.inputChanged, Decl(standardMethodDecoratorFactory.ts, 151, 45))
+>instance : Symbol(instance, Decl(standardMethodDecoratorFactory.ts, 180, 5))
+>inputChanged : Symbol(StandardMethodDecoratorFactory.inputChanged, Decl(standardMethodDecoratorFactory.ts, 151, 45))
+
+export const outputCallable: OutputCallable<"abc"> = instance.outputChanged;
+>outputCallable : Symbol(outputCallable, Decl(standardMethodDecoratorFactory.ts, 190, 12))
+>OutputCallable : Symbol(OutputCallable, Decl(standardMethodDecoratorFactory.ts, 7, 12))
+>instance.outputChanged : Symbol(StandardMethodDecoratorFactory.outputChanged, Decl(standardMethodDecoratorFactory.ts, 156, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorFactory.ts, 180, 5))
+>outputChanged : Symbol(StandardMethodDecoratorFactory.outputChanged, Decl(standardMethodDecoratorFactory.ts, 156, 3))
+
+export const stackedCallable: StackedCallable<"outer"> = instance.stacked;
+>stackedCallable : Symbol(stackedCallable, Decl(standardMethodDecoratorFactory.ts, 191, 12))
+>StackedCallable : Symbol(StackedCallable, Decl(standardMethodDecoratorFactory.ts, 15, 38))
+>instance.stacked : Symbol(StandardMethodDecoratorFactory.stacked, Decl(standardMethodDecoratorFactory.ts, 161, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorFactory.ts, 180, 5))
+>stacked : Symbol(StandardMethodDecoratorFactory.stacked, Decl(standardMethodDecoratorFactory.ts, 161, 3))
+
+export const extractedStackedValue: `outer:${string}:${boolean}:${number}` =
+>extractedStackedValue : Symbol(extractedStackedValue, Decl(standardMethodDecoratorFactory.ts, 192, 12))
+
+  stackedCallable.call(new StandardMethodDecoratorFactory(4), true);
+>stackedCallable.call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>stackedCallable : Symbol(stackedCallable, Decl(standardMethodDecoratorFactory.ts, 191, 12))
+>call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>StandardMethodDecoratorFactory : Symbol(StandardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 148, 1))
+
+if (false) {
+  instance.inputChanged(1);
+>instance.inputChanged : Symbol(StandardMethodDecoratorFactory.inputChanged, Decl(standardMethodDecoratorFactory.ts, 151, 45))
+>instance : Symbol(instance, Decl(standardMethodDecoratorFactory.ts, 180, 5))
+>inputChanged : Symbol(StandardMethodDecoratorFactory.inputChanged, Decl(standardMethodDecoratorFactory.ts, 151, 45))
+
+  const outputChangedLegacyResult: number = instance.outputChanged(4);
+>outputChangedLegacyResult : Symbol(outputChangedLegacyResult, Decl(standardMethodDecoratorFactory.ts, 197, 7))
+>instance.outputChanged : Symbol(StandardMethodDecoratorFactory.outputChanged, Decl(standardMethodDecoratorFactory.ts, 156, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorFactory.ts, 180, 5))
+>outputChanged : Symbol(StandardMethodDecoratorFactory.outputChanged, Decl(standardMethodDecoratorFactory.ts, 156, 3))
+
+  instance.stacked(10);
+>instance.stacked : Symbol(StandardMethodDecoratorFactory.stacked, Decl(standardMethodDecoratorFactory.ts, 161, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorFactory.ts, 180, 5))
+>stacked : Symbol(StandardMethodDecoratorFactory.stacked, Decl(standardMethodDecoratorFactory.ts, 161, 3))
+}
+
+export default function standardMethodDecoratorFactory(): string {
+>standardMethodDecoratorFactory : Symbol(standardMethodDecoratorFactory, Decl(standardMethodDecoratorFactory.ts, 199, 1))
+
+  return [inputResult, outputValue, stackedValue, extractedStackedValue].join("|");
+>[inputResult, outputValue, stackedValue, extractedStackedValue].join : Symbol(Array.join, Decl(lib.es5.d.ts, --, --))
+>inputResult : Symbol(inputResult, Decl(standardMethodDecoratorFactory.ts, 182, 12))
+>outputValue : Symbol(outputValue, Decl(standardMethodDecoratorFactory.ts, 184, 12))
+>stackedValue : Symbol(stackedValue, Decl(standardMethodDecoratorFactory.ts, 186, 12))
+>extractedStackedValue : Symbol(extractedStackedValue, Decl(standardMethodDecoratorFactory.ts, 192, 12))
+>join : Symbol(Array.join, Decl(lib.es5.d.ts, --, --))
+}
+

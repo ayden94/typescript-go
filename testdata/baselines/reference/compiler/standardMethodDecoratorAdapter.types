@@ -1,0 +1,297 @@
+//// [tests/cases/compiler/standardMethodDecoratorAdapter.ts] ////
+
+=== standardMethodDecoratorAdapter.ts ===
+type OriginalCallable = (
+>OriginalCallable : OriginalCallable
+
+  this: StandardMethodDecoratorAdapter,
+>this : StandardMethodDecoratorAdapter
+
+  value: number,
+>value : number
+
+) => number;
+type InputOnlyCallable = (
+>InputOnlyCallable : InputOnlyCallable
+
+  this: StandardMethodDecoratorAdapter,
+>this : StandardMethodDecoratorAdapter
+
+  value: string,
+>value : string
+
+) => number;
+type OutputOnlyCallable = (
+>OutputOnlyCallable : OutputOnlyCallable
+
+  this: StandardMethodDecoratorAdapter,
+>this : StandardMethodDecoratorAdapter
+
+  value: number,
+>value : number
+
+) => string;
+type CombinedCallable = (
+>CombinedCallable : CombinedCallable
+
+  this: StandardMethodDecoratorAdapter,
+>this : StandardMethodDecoratorAdapter
+
+  value: string,
+>value : string
+
+) => string;
+
+function inputOnly(
+>inputOnly : (original: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorAdapter, OriginalCallable>) => InputOnlyCallable
+
+  original: OriginalCallable,
+>original : OriginalCallable
+
+  context: ClassMethodDecoratorContext<StandardMethodDecoratorAdapter, OriginalCallable>,
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorAdapter, OriginalCallable>
+
+): InputOnlyCallable {
+  return function (this: StandardMethodDecoratorAdapter, value: string): number {
+>function (this: StandardMethodDecoratorAdapter, value: string): number {    return original.call(this, Number(value));  } : (this: StandardMethodDecoratorAdapter, value: string) => number
+>this : StandardMethodDecoratorAdapter
+>value : string
+
+    return original.call(this, Number(value));
+>original.call(this, Number(value)) : number
+>original.call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>original : OriginalCallable
+>call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>this : StandardMethodDecoratorAdapter
+>Number(value) : number
+>Number : NumberConstructor
+>value : string
+
+  };
+}
+
+function outputOnly(
+>outputOnly : (original: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorAdapter, OriginalCallable>) => OutputOnlyCallable
+
+  original: OriginalCallable,
+>original : OriginalCallable
+
+  context: ClassMethodDecoratorContext<StandardMethodDecoratorAdapter, OriginalCallable>,
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorAdapter, OriginalCallable>
+
+): OutputOnlyCallable {
+  return function (this: StandardMethodDecoratorAdapter, value: number): string {
+>function (this: StandardMethodDecoratorAdapter, value: number): string {    const result = original.call(this, value);    return `${String(context.name)}:${result}`;  } : (this: StandardMethodDecoratorAdapter, value: number) => string
+>this : StandardMethodDecoratorAdapter
+>value : number
+
+    const result = original.call(this, value);
+>result : number
+>original.call(this, value) : number
+>original.call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>original : OriginalCallable
+>call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>this : StandardMethodDecoratorAdapter
+>value : number
+
+    return `${String(context.name)}:${result}`;
+>`${String(context.name)}:${result}` : string
+>String(context.name) : string
+>String : StringConstructor
+>context.name : string | symbol
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorAdapter, OriginalCallable>
+>name : string | symbol
+>result : number
+
+  };
+}
+
+function combined(
+>combined : (original: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorAdapter, OriginalCallable>) => CombinedCallable
+
+  original: OriginalCallable,
+>original : OriginalCallable
+
+  context: ClassMethodDecoratorContext<StandardMethodDecoratorAdapter, OriginalCallable>,
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorAdapter, OriginalCallable>
+
+): CombinedCallable {
+  return function (this: StandardMethodDecoratorAdapter, value: string): string {
+>function (this: StandardMethodDecoratorAdapter, value: string): string {    const result = original.call(this, Number(value) + 1);    return `${String(context.name)}:${result}`;  } : (this: StandardMethodDecoratorAdapter, value: string) => string
+>this : StandardMethodDecoratorAdapter
+>value : string
+
+    const result = original.call(this, Number(value) + 1);
+>result : number
+>original.call(this, Number(value) + 1) : number
+>original.call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>original : OriginalCallable
+>call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>this : StandardMethodDecoratorAdapter
+>Number(value) + 1 : number
+>Number(value) : number
+>Number : NumberConstructor
+>value : string
+>1 : 1
+
+    return `${String(context.name)}:${result}`;
+>`${String(context.name)}:${result}` : string
+>String(context.name) : string
+>String : StringConstructor
+>context.name : string | symbol
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorAdapter, OriginalCallable>
+>name : string | symbol
+>result : number
+
+  };
+}
+
+export class StandardMethodDecoratorAdapter {
+>StandardMethodDecoratorAdapter : StandardMethodDecoratorAdapter
+
+  constructor(readonly multiplier: number) {}
+>multiplier : number
+
+  @inputOnly
+>inputOnly : (original: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorAdapter, OriginalCallable>) => InputOnlyCallable
+
+  inputOnly(value: number): number {
+>inputOnly : InputOnlyCallable
+>value : number
+
+    return value * this.multiplier;
+>value * this.multiplier : number
+>value : number
+>this.multiplier : number
+>this : this
+>multiplier : number
+  }
+
+  @outputOnly
+>outputOnly : (original: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorAdapter, OriginalCallable>) => OutputOnlyCallable
+
+  outputOnly(value: number): number {
+>outputOnly : OutputOnlyCallable
+>value : number
+
+    return value * this.multiplier;
+>value * this.multiplier : number
+>value : number
+>this.multiplier : number
+>this : this
+>multiplier : number
+  }
+
+  @combined
+>combined : (original: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorAdapter, OriginalCallable>) => CombinedCallable
+
+  combined(value: number): number {
+>combined : CombinedCallable
+>value : number
+
+    return value * this.multiplier;
+>value * this.multiplier : number
+>value : number
+>this.multiplier : number
+>this : this
+>multiplier : number
+  }
+}
+
+const instance = new StandardMethodDecoratorAdapter(3);
+>instance : StandardMethodDecoratorAdapter
+>new StandardMethodDecoratorAdapter(3) : StandardMethodDecoratorAdapter
+>StandardMethodDecoratorAdapter : typeof StandardMethodDecoratorAdapter
+>3 : 3
+
+export const inputResult: number = instance.inputOnly("4");
+>inputResult : number
+>instance.inputOnly("4") : number
+>instance.inputOnly : InputOnlyCallable
+>instance : StandardMethodDecoratorAdapter
+>inputOnly : InputOnlyCallable
+>"4" : "4"
+
+export const outputResult: string = instance.outputOnly(4);
+>outputResult : string
+>instance.outputOnly(4) : string
+>instance.outputOnly : OutputOnlyCallable
+>instance : StandardMethodDecoratorAdapter
+>outputOnly : OutputOnlyCallable
+>4 : 4
+
+export const inputOnlyCallable: InputOnlyCallable = instance.inputOnly;
+>inputOnlyCallable : InputOnlyCallable
+>instance.inputOnly : InputOnlyCallable
+>instance : StandardMethodDecoratorAdapter
+>inputOnly : InputOnlyCallable
+
+export const outputOnlyCallable: OutputOnlyCallable = instance.outputOnly;
+>outputOnlyCallable : OutputOnlyCallable
+>instance.outputOnly : OutputOnlyCallable
+>instance : StandardMethodDecoratorAdapter
+>outputOnly : OutputOnlyCallable
+
+export const combinedCallable: CombinedCallable = instance.combined;
+>combinedCallable : CombinedCallable
+>instance.combined : CombinedCallable
+>instance : StandardMethodDecoratorAdapter
+>combined : CombinedCallable
+
+export const combinedResult: string = combinedCallable.call(
+>combinedResult : string
+>combinedCallable.call(  new StandardMethodDecoratorAdapter(4),  "6",) : string
+>combinedCallable.call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>combinedCallable : CombinedCallable
+>call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+
+  new StandardMethodDecoratorAdapter(4),
+>new StandardMethodDecoratorAdapter(4) : StandardMethodDecoratorAdapter
+>StandardMethodDecoratorAdapter : typeof StandardMethodDecoratorAdapter
+>4 : 4
+
+  "6",
+>"6" : "6"
+
+);
+
+if (false) {
+>false : false
+
+  instance.inputOnly(4);
+>instance.inputOnly(4) : number
+>instance.inputOnly : InputOnlyCallable
+>instance : StandardMethodDecoratorAdapter
+>inputOnly : InputOnlyCallable
+>4 : 4
+
+  const outputOnlyLegacyResult: number = instance.outputOnly(4);
+>outputOnlyLegacyResult : number
+>instance.outputOnly(4) : string
+>instance.outputOnly : OutputOnlyCallable
+>instance : StandardMethodDecoratorAdapter
+>outputOnly : OutputOnlyCallable
+>4 : 4
+
+  instance.combined(6);
+>instance.combined(6) : string
+>instance.combined : CombinedCallable
+>instance : StandardMethodDecoratorAdapter
+>combined : CombinedCallable
+>6 : 6
+}
+
+export default function standardMethodDecoratorAdapter(): string {
+>standardMethodDecoratorAdapter : () => string
+
+  return [inputResult, outputResult, combinedResult].join("|");
+>[inputResult, outputResult, combinedResult].join("|") : string
+>[inputResult, outputResult, combinedResult].join : (separator?: string) => string
+>[inputResult, outputResult, combinedResult] : (string | number)[]
+>inputResult : number
+>outputResult : string
+>combinedResult : string
+>join : (separator?: string) => string
+>"|" : "|"
+}
+

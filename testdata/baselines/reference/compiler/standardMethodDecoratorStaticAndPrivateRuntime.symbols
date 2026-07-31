@@ -1,0 +1,516 @@
+//// [tests/cases/compiler/standardMethodDecoratorStaticAndPrivateRuntime.ts] ////
+
+=== standardMethodDecoratorStaticAndPrivateRuntime.ts ===
+interface InstanceReceiver {
+>InstanceReceiver : Symbol(InstanceReceiver, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 0, 0))
+
+  readonly instanceReceiver: "instance";
+>instanceReceiver : Symbol(InstanceReceiver.instanceReceiver, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 0, 28))
+
+  readonly instanceMultiplier: number;
+>instanceMultiplier : Symbol(InstanceReceiver.instanceMultiplier, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 1, 40))
+}
+
+type InstanceOriginal<This extends InstanceReceiver> = (
+>InstanceOriginal : Symbol(InstanceOriginal, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 3, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 5, 22))
+>InstanceReceiver : Symbol(InstanceReceiver, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 0, 0))
+
+  this: This,
+>this : Symbol(this, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 5, 56))
+>This : Symbol(This, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 5, 22))
+
+  value: number,
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 6, 13))
+
+) => number;
+type InstanceReplacement<This extends InstanceReceiver> = (
+>InstanceReplacement : Symbol(InstanceReplacement, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 8, 12))
+>This : Symbol(This, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 9, 25))
+>InstanceReceiver : Symbol(InstanceReceiver, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 0, 0))
+
+  this: This,
+>this : Symbol(this, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 9, 59))
+>This : Symbol(This, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 9, 25))
+
+  value: string,
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 10, 13))
+
+) => string;
+
+type StaticOriginal = (
+>StaticOriginal : Symbol(StaticOriginal, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 12, 12))
+
+  this: typeof StandardMethodDecoratorStaticAndPrivateRuntime,
+>this : Symbol(this, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 14, 23))
+>StandardMethodDecoratorStaticAndPrivateRuntime : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 64, 1))
+
+  value: number,
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 15, 62))
+
+) => number;
+type StaticInner = (
+>StaticInner : Symbol(StaticInner, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 17, 12))
+
+  this: typeof StandardMethodDecoratorStaticAndPrivateRuntime,
+>this : Symbol(this, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 18, 20))
+>StandardMethodDecoratorStaticAndPrivateRuntime : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 64, 1))
+
+  value: string,
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 19, 62))
+
+) => string;
+type StaticOuter = (
+>StaticOuter : Symbol(StaticOuter, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 21, 12))
+
+  this: typeof StandardMethodDecoratorStaticAndPrivateRuntime,
+>this : Symbol(this, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 22, 20))
+>StandardMethodDecoratorStaticAndPrivateRuntime : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 64, 1))
+
+  value: boolean,
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 23, 62))
+
+) => string;
+
+function instanceReplacement<This extends InstanceReceiver>(
+>instanceReplacement : Symbol(instanceReplacement, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 25, 12))
+>This : Symbol(This, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 27, 29))
+>InstanceReceiver : Symbol(InstanceReceiver, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 0, 0))
+
+  original: InstanceOriginal<This>,
+>original : Symbol(original, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 27, 60))
+>InstanceOriginal : Symbol(InstanceOriginal, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 3, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 27, 29))
+
+  context: ClassMethodDecoratorContext<This, InstanceOriginal<This>>,
+>context : Symbol(context, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 28, 35))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 27, 29))
+>InstanceOriginal : Symbol(InstanceOriginal, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 3, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 27, 29))
+
+): InstanceReplacement<This> {
+>InstanceReplacement : Symbol(InstanceReplacement, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 8, 12))
+>This : Symbol(This, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 27, 29))
+
+  return function (this: This, value: string): string {
+>this : Symbol(this, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 31, 19))
+>This : Symbol(This, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 27, 29))
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 31, 30))
+
+    return `${String(context.name)}:${context.static}:${context.private}:${this.instanceReceiver}:${original.call(this, Number(value))}`;
+>String : Symbol(String, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es2015.core.d.ts, --, --), Decl(lib.es2015.iterable.d.ts, --, --) ... and 6 more)
+>context.name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>context : Symbol(context, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 28, 35))
+>name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>context.static : Symbol(ClassMethodDecoratorContext.static, Decl(lib.decorators.d.ts, --, --))
+>context : Symbol(context, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 28, 35))
+>static : Symbol(ClassMethodDecoratorContext.static, Decl(lib.decorators.d.ts, --, --))
+>context.private : Symbol(ClassMethodDecoratorContext.private, Decl(lib.decorators.d.ts, --, --))
+>context : Symbol(context, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 28, 35))
+>private : Symbol(ClassMethodDecoratorContext.private, Decl(lib.decorators.d.ts, --, --))
+>this.instanceReceiver : Symbol(InstanceReceiver.instanceReceiver, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 0, 28))
+>this : Symbol(this, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 31, 19))
+>instanceReceiver : Symbol(InstanceReceiver.instanceReceiver, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 0, 28))
+>original.call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>original : Symbol(original, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 27, 60))
+>call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>this : Symbol(this, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 31, 19))
+>Number : Symbol(Number, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es2020.number.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 31, 30))
+
+  };
+}
+
+function staticInner(
+>staticInner : Symbol(staticInner, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 34, 1))
+
+  original: StaticOriginal,
+>original : Symbol(original, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 36, 21))
+>StaticOriginal : Symbol(StaticOriginal, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 12, 12))
+
+  context: ClassMethodDecoratorContext<
+>context : Symbol(context, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 37, 27))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+
+    typeof StandardMethodDecoratorStaticAndPrivateRuntime,
+>StandardMethodDecoratorStaticAndPrivateRuntime : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 64, 1))
+
+    StaticOriginal
+>StaticOriginal : Symbol(StaticOriginal, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 12, 12))
+
+  >,
+): StaticInner {
+>StaticInner : Symbol(StaticInner, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 17, 12))
+
+  return function (
+    this: typeof StandardMethodDecoratorStaticAndPrivateRuntime,
+>this : Symbol(this, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 43, 19))
+>StandardMethodDecoratorStaticAndPrivateRuntime : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 64, 1))
+
+    value: string,
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 44, 64))
+
+  ): string {
+    return `staticInner:${String(context.name)}:${context.static}:${context.private}:${this.staticReceiver}:${original.call(this, Number(value))}`;
+>String : Symbol(String, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es2015.core.d.ts, --, --), Decl(lib.es2015.iterable.d.ts, --, --) ... and 6 more)
+>context.name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>context : Symbol(context, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 37, 27))
+>name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>context.static : Symbol(ClassMethodDecoratorContext.static, Decl(lib.decorators.d.ts, --, --))
+>context : Symbol(context, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 37, 27))
+>static : Symbol(ClassMethodDecoratorContext.static, Decl(lib.decorators.d.ts, --, --))
+>context.private : Symbol(ClassMethodDecoratorContext.private, Decl(lib.decorators.d.ts, --, --))
+>context : Symbol(context, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 37, 27))
+>private : Symbol(ClassMethodDecoratorContext.private, Decl(lib.decorators.d.ts, --, --))
+>this.staticReceiver : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.staticReceiver, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 66, 61))
+>this : Symbol(this, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 43, 19))
+>staticReceiver : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.staticReceiver, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 66, 61))
+>original.call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>original : Symbol(original, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 36, 21))
+>call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>this : Symbol(this, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 43, 19))
+>Number : Symbol(Number, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es2020.number.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 44, 64))
+
+  };
+}
+
+function staticOuter(
+>staticOuter : Symbol(staticOuter, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 49, 1))
+
+  original: StaticInner,
+>original : Symbol(original, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 51, 21))
+>StaticInner : Symbol(StaticInner, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 17, 12))
+
+  context: ClassMethodDecoratorContext<
+>context : Symbol(context, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 52, 24))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+
+    typeof StandardMethodDecoratorStaticAndPrivateRuntime,
+>StandardMethodDecoratorStaticAndPrivateRuntime : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 64, 1))
+
+    StaticInner
+>StaticInner : Symbol(StaticInner, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 17, 12))
+
+  >,
+): StaticOuter {
+>StaticOuter : Symbol(StaticOuter, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 21, 12))
+
+  return function (
+    this: typeof StandardMethodDecoratorStaticAndPrivateRuntime,
+>this : Symbol(this, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 58, 19))
+>StandardMethodDecoratorStaticAndPrivateRuntime : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 64, 1))
+
+    value: boolean,
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 59, 64))
+
+  ): string {
+    return `staticOuter:${String(context.name)}:${context.static}:${context.private}:${this.staticReceiver}:${original.call(this, value ? "5" : "0")}`;
+>String : Symbol(String, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es2015.core.d.ts, --, --), Decl(lib.es2015.iterable.d.ts, --, --) ... and 6 more)
+>context.name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>context : Symbol(context, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 52, 24))
+>name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>context.static : Symbol(ClassMethodDecoratorContext.static, Decl(lib.decorators.d.ts, --, --))
+>context : Symbol(context, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 52, 24))
+>static : Symbol(ClassMethodDecoratorContext.static, Decl(lib.decorators.d.ts, --, --))
+>context.private : Symbol(ClassMethodDecoratorContext.private, Decl(lib.decorators.d.ts, --, --))
+>context : Symbol(context, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 52, 24))
+>private : Symbol(ClassMethodDecoratorContext.private, Decl(lib.decorators.d.ts, --, --))
+>this.staticReceiver : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.staticReceiver, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 66, 61))
+>this : Symbol(this, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 58, 19))
+>staticReceiver : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.staticReceiver, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 66, 61))
+>original.call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>original : Symbol(original, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 51, 21))
+>call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>this : Symbol(this, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 58, 19))
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 59, 64))
+
+  };
+}
+
+export class StandardMethodDecoratorStaticAndPrivateRuntime {
+>StandardMethodDecoratorStaticAndPrivateRuntime : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 64, 1))
+
+  static readonly staticReceiver = "constructor";
+>staticReceiver : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.staticReceiver, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 66, 61))
+
+  static readonly staticMultiplier = 2;
+>staticMultiplier : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.staticMultiplier, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 67, 49))
+
+  readonly instanceReceiver = "instance";
+>instanceReceiver : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.instanceReceiver, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 68, 39))
+
+  readonly instanceMultiplier = 2;
+>instanceMultiplier : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.instanceMultiplier, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 70, 41))
+
+  @staticOuter
+>staticOuter : Symbol(staticOuter, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 49, 1))
+
+  @staticInner
+>staticInner : Symbol(staticInner, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 34, 1))
+
+  static staticMethod(value: number): number {
+>staticMethod : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.staticMethod, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 71, 34))
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 75, 22))
+
+    return value * this.staticMultiplier;
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 75, 22))
+>this.staticMultiplier : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.staticMultiplier, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 67, 49))
+>this : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 64, 1))
+>staticMultiplier : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.staticMultiplier, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 67, 49))
+  }
+
+  @staticInner
+>staticInner : Symbol(staticInner, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 34, 1))
+
+  protected static protectedStaticMethod(value: number): number {
+>protectedStaticMethod : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.protectedStaticMethod, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 77, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 80, 41))
+
+    return value * this.staticMultiplier;
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 80, 41))
+>this.staticMultiplier : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.staticMultiplier, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 67, 49))
+>this : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 64, 1))
+>staticMultiplier : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.staticMultiplier, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 67, 49))
+  }
+
+  @staticInner
+>staticInner : Symbol(staticInner, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 34, 1))
+
+  private static typeScriptPrivateStaticMethod(value: number): number {
+>typeScriptPrivateStaticMethod : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.typeScriptPrivateStaticMethod, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 82, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 85, 47))
+
+    return value * this.staticMultiplier;
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 85, 47))
+>this.staticMultiplier : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.staticMultiplier, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 67, 49))
+>this : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 64, 1))
+>staticMultiplier : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.staticMultiplier, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 67, 49))
+  }
+
+  @staticInner
+>staticInner : Symbol(staticInner, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 34, 1))
+
+  static #hashPrivateStaticMethod(value: number): number {
+>#hashPrivateStaticMethod : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.#hashPrivateStaticMethod, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 87, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 90, 34))
+
+    return value * this.staticMultiplier;
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 90, 34))
+>this.staticMultiplier : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.staticMultiplier, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 67, 49))
+>this : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 64, 1))
+>staticMultiplier : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.staticMultiplier, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 67, 49))
+  }
+
+  @instanceReplacement
+>instanceReplacement : Symbol(instanceReplacement, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 25, 12))
+
+  protected protectedMethod(value: number): number {
+>protectedMethod : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.protectedMethod, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 92, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 95, 28))
+
+    return value * this.instanceMultiplier;
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 95, 28))
+>this.instanceMultiplier : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.instanceMultiplier, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 70, 41))
+>this : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 64, 1))
+>instanceMultiplier : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.instanceMultiplier, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 70, 41))
+  }
+
+  @instanceReplacement
+>instanceReplacement : Symbol(instanceReplacement, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 25, 12))
+
+  private typeScriptPrivateMethod(value: number): number {
+>typeScriptPrivateMethod : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.typeScriptPrivateMethod, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 97, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 100, 34))
+
+    return value * this.instanceMultiplier;
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 100, 34))
+>this.instanceMultiplier : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.instanceMultiplier, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 70, 41))
+>this : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 64, 1))
+>instanceMultiplier : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.instanceMultiplier, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 70, 41))
+  }
+
+  @instanceReplacement
+>instanceReplacement : Symbol(instanceReplacement, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 25, 12))
+
+  #hashPrivateMethod(value: number): number {
+>#hashPrivateMethod : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.#hashPrivateMethod, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 102, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 105, 21))
+
+    return value * this.instanceMultiplier;
+>value : Symbol(value, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 105, 21))
+>this.instanceMultiplier : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.instanceMultiplier, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 70, 41))
+>this : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 64, 1))
+>instanceMultiplier : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.instanceMultiplier, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 70, 41))
+  }
+
+  probeTypeScriptPrivate(): string {
+>probeTypeScriptPrivate : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.probeTypeScriptPrivate, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 107, 3))
+
+    const result: string = this.typeScriptPrivateMethod("3");
+>result : Symbol(result, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 110, 9))
+>this.typeScriptPrivateMethod : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.typeScriptPrivateMethod, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 97, 3))
+>this : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 64, 1))
+>typeScriptPrivateMethod : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.typeScriptPrivateMethod, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 97, 3))
+
+    return result;
+>result : Symbol(result, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 110, 9))
+  }
+
+  probeHashPrivate(): string {
+>probeHashPrivate : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.probeHashPrivate, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 112, 3))
+
+    const result: string = this.#hashPrivateMethod("4");
+>result : Symbol(result, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 115, 9))
+>this.#hashPrivateMethod : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.#hashPrivateMethod, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 102, 3))
+>this : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 64, 1))
+
+    return result;
+>result : Symbol(result, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 115, 9))
+  }
+
+  static probeTypeScriptPrivateStatic(): string {
+>probeTypeScriptPrivateStatic : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.probeTypeScriptPrivateStatic, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 117, 3))
+
+    const result: string = this.typeScriptPrivateStaticMethod("7");
+>result : Symbol(result, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 120, 9))
+>this.typeScriptPrivateStaticMethod : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.typeScriptPrivateStaticMethod, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 82, 3))
+>this : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 64, 1))
+>typeScriptPrivateStaticMethod : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.typeScriptPrivateStaticMethod, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 82, 3))
+
+    return result;
+>result : Symbol(result, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 120, 9))
+  }
+
+  static probeHashPrivateStatic(): string {
+>probeHashPrivateStatic : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.probeHashPrivateStatic, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 122, 3))
+
+    const result: string = this.#hashPrivateStaticMethod("8");
+>result : Symbol(result, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 125, 9))
+>this.#hashPrivateStaticMethod : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.#hashPrivateStaticMethod, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 87, 3))
+>this : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 64, 1))
+
+    return result;
+>result : Symbol(result, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 125, 9))
+  }
+}
+
+export class ProtectedMethodProbe extends StandardMethodDecoratorStaticAndPrivateRuntime {
+>ProtectedMethodProbe : Symbol(ProtectedMethodProbe, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 128, 1))
+>StandardMethodDecoratorStaticAndPrivateRuntime : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 64, 1))
+
+  static probeProtectedStatic(): string {
+>probeProtectedStatic : Symbol(ProtectedMethodProbe.probeProtectedStatic, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 130, 90))
+
+    const result: string = this.protectedStaticMethod("6");
+>result : Symbol(result, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 132, 9))
+>this.protectedStaticMethod : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.protectedStaticMethod, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 77, 3))
+>this : Symbol(ProtectedMethodProbe, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 128, 1))
+>protectedStaticMethod : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.protectedStaticMethod, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 77, 3))
+
+    return result;
+>result : Symbol(result, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 132, 9))
+  }
+
+  probeProtected(): string {
+>probeProtected : Symbol(ProtectedMethodProbe.probeProtected, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 134, 3))
+
+    const result: string = this.protectedMethod("2");
+>result : Symbol(result, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 137, 9))
+>this.protectedMethod : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.protectedMethod, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 92, 3))
+>this : Symbol(ProtectedMethodProbe, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 128, 1))
+>protectedMethod : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.protectedMethod, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 92, 3))
+
+    return result;
+>result : Symbol(result, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 137, 9))
+  }
+}
+
+const protectedProbe = new ProtectedMethodProbe();
+>protectedProbe : Symbol(protectedProbe, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 142, 5))
+>ProtectedMethodProbe : Symbol(ProtectedMethodProbe, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 128, 1))
+
+const privateProbe = new StandardMethodDecoratorStaticAndPrivateRuntime();
+>privateProbe : Symbol(privateProbe, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 143, 5))
+>StandardMethodDecoratorStaticAndPrivateRuntime : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 64, 1))
+
+export const staticResult: string =
+>staticResult : Symbol(staticResult, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 145, 12))
+
+  StandardMethodDecoratorStaticAndPrivateRuntime.staticMethod(true);
+>StandardMethodDecoratorStaticAndPrivateRuntime.staticMethod : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.staticMethod, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 71, 34))
+>StandardMethodDecoratorStaticAndPrivateRuntime : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 64, 1))
+>staticMethod : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.staticMethod, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 71, 34))
+
+export const protectedResult: string = protectedProbe.probeProtected();
+>protectedResult : Symbol(protectedResult, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 147, 12))
+>protectedProbe.probeProtected : Symbol(ProtectedMethodProbe.probeProtected, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 134, 3))
+>protectedProbe : Symbol(protectedProbe, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 142, 5))
+>probeProtected : Symbol(ProtectedMethodProbe.probeProtected, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 134, 3))
+
+export const typeScriptPrivateResult: string = privateProbe.probeTypeScriptPrivate();
+>typeScriptPrivateResult : Symbol(typeScriptPrivateResult, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 148, 12))
+>privateProbe.probeTypeScriptPrivate : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.probeTypeScriptPrivate, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 107, 3))
+>privateProbe : Symbol(privateProbe, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 143, 5))
+>probeTypeScriptPrivate : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.probeTypeScriptPrivate, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 107, 3))
+
+export const hashPrivateResult: string = privateProbe.probeHashPrivate();
+>hashPrivateResult : Symbol(hashPrivateResult, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 149, 12))
+>privateProbe.probeHashPrivate : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.probeHashPrivate, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 112, 3))
+>privateProbe : Symbol(privateProbe, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 143, 5))
+>probeHashPrivate : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.probeHashPrivate, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 112, 3))
+
+const protectedStaticResult: string = ProtectedMethodProbe.probeProtectedStatic();
+>protectedStaticResult : Symbol(protectedStaticResult, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 150, 5))
+>ProtectedMethodProbe.probeProtectedStatic : Symbol(ProtectedMethodProbe.probeProtectedStatic, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 130, 90))
+>ProtectedMethodProbe : Symbol(ProtectedMethodProbe, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 128, 1))
+>probeProtectedStatic : Symbol(ProtectedMethodProbe.probeProtectedStatic, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 130, 90))
+
+const typeScriptPrivateStaticResult: string =
+>typeScriptPrivateStaticResult : Symbol(typeScriptPrivateStaticResult, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 151, 5))
+
+  StandardMethodDecoratorStaticAndPrivateRuntime.probeTypeScriptPrivateStatic();
+>StandardMethodDecoratorStaticAndPrivateRuntime.probeTypeScriptPrivateStatic : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.probeTypeScriptPrivateStatic, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 117, 3))
+>StandardMethodDecoratorStaticAndPrivateRuntime : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 64, 1))
+>probeTypeScriptPrivateStatic : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.probeTypeScriptPrivateStatic, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 117, 3))
+
+const hashPrivateStaticResult: string =
+>hashPrivateStaticResult : Symbol(hashPrivateStaticResult, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 153, 5))
+
+  StandardMethodDecoratorStaticAndPrivateRuntime.probeHashPrivateStatic();
+>StandardMethodDecoratorStaticAndPrivateRuntime.probeHashPrivateStatic : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.probeHashPrivateStatic, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 122, 3))
+>StandardMethodDecoratorStaticAndPrivateRuntime : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 64, 1))
+>probeHashPrivateStatic : Symbol(StandardMethodDecoratorStaticAndPrivateRuntime.probeHashPrivateStatic, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 122, 3))
+
+export default function standardMethodDecoratorStaticAndPrivateRuntime(): string {
+>standardMethodDecoratorStaticAndPrivateRuntime : Symbol(standardMethodDecoratorStaticAndPrivateRuntime, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 154, 74))
+
+  return [
+>[    staticResult,    protectedResult,    typeScriptPrivateResult,    hashPrivateResult,    protectedStaticResult,    typeScriptPrivateStaticResult,    hashPrivateStaticResult,  ].join : Symbol(Array.join, Decl(lib.es5.d.ts, --, --))
+
+    staticResult,
+>staticResult : Symbol(staticResult, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 145, 12))
+
+    protectedResult,
+>protectedResult : Symbol(protectedResult, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 147, 12))
+
+    typeScriptPrivateResult,
+>typeScriptPrivateResult : Symbol(typeScriptPrivateResult, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 148, 12))
+
+    hashPrivateResult,
+>hashPrivateResult : Symbol(hashPrivateResult, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 149, 12))
+
+    protectedStaticResult,
+>protectedStaticResult : Symbol(protectedStaticResult, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 150, 5))
+
+    typeScriptPrivateStaticResult,
+>typeScriptPrivateStaticResult : Symbol(typeScriptPrivateStaticResult, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 151, 5))
+
+    hashPrivateStaticResult,
+>hashPrivateStaticResult : Symbol(hashPrivateStaticResult, Decl(standardMethodDecoratorStaticAndPrivateRuntime.ts, 153, 5))
+
+  ].join("|");
+>join : Symbol(Array.join, Decl(lib.es5.d.ts, --, --))
+}
+

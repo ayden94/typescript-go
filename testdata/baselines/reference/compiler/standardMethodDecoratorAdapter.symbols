@@ -1,0 +1,286 @@
+//// [tests/cases/compiler/standardMethodDecoratorAdapter.ts] ////
+
+=== standardMethodDecoratorAdapter.ts ===
+type OriginalCallable = (
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorAdapter.ts, 0, 0))
+
+  this: StandardMethodDecoratorAdapter,
+>this : Symbol(this, Decl(standardMethodDecoratorAdapter.ts, 0, 25))
+>StandardMethodDecoratorAdapter : Symbol(StandardMethodDecoratorAdapter, Decl(standardMethodDecoratorAdapter.ts, 44, 1))
+
+  value: number,
+>value : Symbol(value, Decl(standardMethodDecoratorAdapter.ts, 1, 39))
+
+) => number;
+type InputOnlyCallable = (
+>InputOnlyCallable : Symbol(InputOnlyCallable, Decl(standardMethodDecoratorAdapter.ts, 3, 12))
+
+  this: StandardMethodDecoratorAdapter,
+>this : Symbol(this, Decl(standardMethodDecoratorAdapter.ts, 4, 26))
+>StandardMethodDecoratorAdapter : Symbol(StandardMethodDecoratorAdapter, Decl(standardMethodDecoratorAdapter.ts, 44, 1))
+
+  value: string,
+>value : Symbol(value, Decl(standardMethodDecoratorAdapter.ts, 5, 39))
+
+) => number;
+type OutputOnlyCallable = (
+>OutputOnlyCallable : Symbol(OutputOnlyCallable, Decl(standardMethodDecoratorAdapter.ts, 7, 12))
+
+  this: StandardMethodDecoratorAdapter,
+>this : Symbol(this, Decl(standardMethodDecoratorAdapter.ts, 8, 27))
+>StandardMethodDecoratorAdapter : Symbol(StandardMethodDecoratorAdapter, Decl(standardMethodDecoratorAdapter.ts, 44, 1))
+
+  value: number,
+>value : Symbol(value, Decl(standardMethodDecoratorAdapter.ts, 9, 39))
+
+) => string;
+type CombinedCallable = (
+>CombinedCallable : Symbol(CombinedCallable, Decl(standardMethodDecoratorAdapter.ts, 11, 12))
+
+  this: StandardMethodDecoratorAdapter,
+>this : Symbol(this, Decl(standardMethodDecoratorAdapter.ts, 12, 25))
+>StandardMethodDecoratorAdapter : Symbol(StandardMethodDecoratorAdapter, Decl(standardMethodDecoratorAdapter.ts, 44, 1))
+
+  value: string,
+>value : Symbol(value, Decl(standardMethodDecoratorAdapter.ts, 13, 39))
+
+) => string;
+
+function inputOnly(
+>inputOnly : Symbol(inputOnly, Decl(standardMethodDecoratorAdapter.ts, 15, 12))
+
+  original: OriginalCallable,
+>original : Symbol(original, Decl(standardMethodDecoratorAdapter.ts, 17, 19))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorAdapter.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<StandardMethodDecoratorAdapter, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorAdapter.ts, 18, 29))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>StandardMethodDecoratorAdapter : Symbol(StandardMethodDecoratorAdapter, Decl(standardMethodDecoratorAdapter.ts, 44, 1))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorAdapter.ts, 0, 0))
+
+): InputOnlyCallable {
+>InputOnlyCallable : Symbol(InputOnlyCallable, Decl(standardMethodDecoratorAdapter.ts, 3, 12))
+
+  return function (this: StandardMethodDecoratorAdapter, value: string): number {
+>this : Symbol(this, Decl(standardMethodDecoratorAdapter.ts, 21, 19))
+>StandardMethodDecoratorAdapter : Symbol(StandardMethodDecoratorAdapter, Decl(standardMethodDecoratorAdapter.ts, 44, 1))
+>value : Symbol(value, Decl(standardMethodDecoratorAdapter.ts, 21, 56))
+
+    return original.call(this, Number(value));
+>original.call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>original : Symbol(original, Decl(standardMethodDecoratorAdapter.ts, 17, 19))
+>call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>this : Symbol(this, Decl(standardMethodDecoratorAdapter.ts, 21, 19))
+>Number : Symbol(Number, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es2020.number.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorAdapter.ts, 21, 56))
+
+  };
+}
+
+function outputOnly(
+>outputOnly : Symbol(outputOnly, Decl(standardMethodDecoratorAdapter.ts, 24, 1))
+
+  original: OriginalCallable,
+>original : Symbol(original, Decl(standardMethodDecoratorAdapter.ts, 26, 20))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorAdapter.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<StandardMethodDecoratorAdapter, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorAdapter.ts, 27, 29))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>StandardMethodDecoratorAdapter : Symbol(StandardMethodDecoratorAdapter, Decl(standardMethodDecoratorAdapter.ts, 44, 1))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorAdapter.ts, 0, 0))
+
+): OutputOnlyCallable {
+>OutputOnlyCallable : Symbol(OutputOnlyCallable, Decl(standardMethodDecoratorAdapter.ts, 7, 12))
+
+  return function (this: StandardMethodDecoratorAdapter, value: number): string {
+>this : Symbol(this, Decl(standardMethodDecoratorAdapter.ts, 30, 19))
+>StandardMethodDecoratorAdapter : Symbol(StandardMethodDecoratorAdapter, Decl(standardMethodDecoratorAdapter.ts, 44, 1))
+>value : Symbol(value, Decl(standardMethodDecoratorAdapter.ts, 30, 56))
+
+    const result = original.call(this, value);
+>result : Symbol(result, Decl(standardMethodDecoratorAdapter.ts, 31, 9))
+>original.call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>original : Symbol(original, Decl(standardMethodDecoratorAdapter.ts, 26, 20))
+>call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>this : Symbol(this, Decl(standardMethodDecoratorAdapter.ts, 30, 19))
+>value : Symbol(value, Decl(standardMethodDecoratorAdapter.ts, 30, 56))
+
+    return `${String(context.name)}:${result}`;
+>String : Symbol(String, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es2015.core.d.ts, --, --), Decl(lib.es2015.iterable.d.ts, --, --) ... and 6 more)
+>context.name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>context : Symbol(context, Decl(standardMethodDecoratorAdapter.ts, 27, 29))
+>name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>result : Symbol(result, Decl(standardMethodDecoratorAdapter.ts, 31, 9))
+
+  };
+}
+
+function combined(
+>combined : Symbol(combined, Decl(standardMethodDecoratorAdapter.ts, 34, 1))
+
+  original: OriginalCallable,
+>original : Symbol(original, Decl(standardMethodDecoratorAdapter.ts, 36, 18))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorAdapter.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<StandardMethodDecoratorAdapter, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorAdapter.ts, 37, 29))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>StandardMethodDecoratorAdapter : Symbol(StandardMethodDecoratorAdapter, Decl(standardMethodDecoratorAdapter.ts, 44, 1))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorAdapter.ts, 0, 0))
+
+): CombinedCallable {
+>CombinedCallable : Symbol(CombinedCallable, Decl(standardMethodDecoratorAdapter.ts, 11, 12))
+
+  return function (this: StandardMethodDecoratorAdapter, value: string): string {
+>this : Symbol(this, Decl(standardMethodDecoratorAdapter.ts, 40, 19))
+>StandardMethodDecoratorAdapter : Symbol(StandardMethodDecoratorAdapter, Decl(standardMethodDecoratorAdapter.ts, 44, 1))
+>value : Symbol(value, Decl(standardMethodDecoratorAdapter.ts, 40, 56))
+
+    const result = original.call(this, Number(value) + 1);
+>result : Symbol(result, Decl(standardMethodDecoratorAdapter.ts, 41, 9))
+>original.call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>original : Symbol(original, Decl(standardMethodDecoratorAdapter.ts, 36, 18))
+>call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>this : Symbol(this, Decl(standardMethodDecoratorAdapter.ts, 40, 19))
+>Number : Symbol(Number, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es2020.number.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorAdapter.ts, 40, 56))
+
+    return `${String(context.name)}:${result}`;
+>String : Symbol(String, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es2015.core.d.ts, --, --), Decl(lib.es2015.iterable.d.ts, --, --) ... and 6 more)
+>context.name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>context : Symbol(context, Decl(standardMethodDecoratorAdapter.ts, 37, 29))
+>name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>result : Symbol(result, Decl(standardMethodDecoratorAdapter.ts, 41, 9))
+
+  };
+}
+
+export class StandardMethodDecoratorAdapter {
+>StandardMethodDecoratorAdapter : Symbol(StandardMethodDecoratorAdapter, Decl(standardMethodDecoratorAdapter.ts, 44, 1))
+
+  constructor(readonly multiplier: number) {}
+>multiplier : Symbol(StandardMethodDecoratorAdapter.multiplier, Decl(standardMethodDecoratorAdapter.ts, 47, 14))
+
+  @inputOnly
+>inputOnly : Symbol(inputOnly, Decl(standardMethodDecoratorAdapter.ts, 15, 12))
+
+  inputOnly(value: number): number {
+>inputOnly : Symbol(StandardMethodDecoratorAdapter.inputOnly, Decl(standardMethodDecoratorAdapter.ts, 47, 45))
+>value : Symbol(value, Decl(standardMethodDecoratorAdapter.ts, 50, 12))
+
+    return value * this.multiplier;
+>value : Symbol(value, Decl(standardMethodDecoratorAdapter.ts, 50, 12))
+>this.multiplier : Symbol(StandardMethodDecoratorAdapter.multiplier, Decl(standardMethodDecoratorAdapter.ts, 47, 14))
+>this : Symbol(StandardMethodDecoratorAdapter, Decl(standardMethodDecoratorAdapter.ts, 44, 1))
+>multiplier : Symbol(StandardMethodDecoratorAdapter.multiplier, Decl(standardMethodDecoratorAdapter.ts, 47, 14))
+  }
+
+  @outputOnly
+>outputOnly : Symbol(outputOnly, Decl(standardMethodDecoratorAdapter.ts, 24, 1))
+
+  outputOnly(value: number): number {
+>outputOnly : Symbol(StandardMethodDecoratorAdapter.outputOnly, Decl(standardMethodDecoratorAdapter.ts, 52, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorAdapter.ts, 55, 13))
+
+    return value * this.multiplier;
+>value : Symbol(value, Decl(standardMethodDecoratorAdapter.ts, 55, 13))
+>this.multiplier : Symbol(StandardMethodDecoratorAdapter.multiplier, Decl(standardMethodDecoratorAdapter.ts, 47, 14))
+>this : Symbol(StandardMethodDecoratorAdapter, Decl(standardMethodDecoratorAdapter.ts, 44, 1))
+>multiplier : Symbol(StandardMethodDecoratorAdapter.multiplier, Decl(standardMethodDecoratorAdapter.ts, 47, 14))
+  }
+
+  @combined
+>combined : Symbol(combined, Decl(standardMethodDecoratorAdapter.ts, 34, 1))
+
+  combined(value: number): number {
+>combined : Symbol(StandardMethodDecoratorAdapter.combined, Decl(standardMethodDecoratorAdapter.ts, 57, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorAdapter.ts, 60, 11))
+
+    return value * this.multiplier;
+>value : Symbol(value, Decl(standardMethodDecoratorAdapter.ts, 60, 11))
+>this.multiplier : Symbol(StandardMethodDecoratorAdapter.multiplier, Decl(standardMethodDecoratorAdapter.ts, 47, 14))
+>this : Symbol(StandardMethodDecoratorAdapter, Decl(standardMethodDecoratorAdapter.ts, 44, 1))
+>multiplier : Symbol(StandardMethodDecoratorAdapter.multiplier, Decl(standardMethodDecoratorAdapter.ts, 47, 14))
+  }
+}
+
+const instance = new StandardMethodDecoratorAdapter(3);
+>instance : Symbol(instance, Decl(standardMethodDecoratorAdapter.ts, 65, 5))
+>StandardMethodDecoratorAdapter : Symbol(StandardMethodDecoratorAdapter, Decl(standardMethodDecoratorAdapter.ts, 44, 1))
+
+export const inputResult: number = instance.inputOnly("4");
+>inputResult : Symbol(inputResult, Decl(standardMethodDecoratorAdapter.ts, 67, 12))
+>instance.inputOnly : Symbol(StandardMethodDecoratorAdapter.inputOnly, Decl(standardMethodDecoratorAdapter.ts, 47, 45))
+>instance : Symbol(instance, Decl(standardMethodDecoratorAdapter.ts, 65, 5))
+>inputOnly : Symbol(StandardMethodDecoratorAdapter.inputOnly, Decl(standardMethodDecoratorAdapter.ts, 47, 45))
+
+export const outputResult: string = instance.outputOnly(4);
+>outputResult : Symbol(outputResult, Decl(standardMethodDecoratorAdapter.ts, 68, 12))
+>instance.outputOnly : Symbol(StandardMethodDecoratorAdapter.outputOnly, Decl(standardMethodDecoratorAdapter.ts, 52, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorAdapter.ts, 65, 5))
+>outputOnly : Symbol(StandardMethodDecoratorAdapter.outputOnly, Decl(standardMethodDecoratorAdapter.ts, 52, 3))
+
+export const inputOnlyCallable: InputOnlyCallable = instance.inputOnly;
+>inputOnlyCallable : Symbol(inputOnlyCallable, Decl(standardMethodDecoratorAdapter.ts, 69, 12))
+>InputOnlyCallable : Symbol(InputOnlyCallable, Decl(standardMethodDecoratorAdapter.ts, 3, 12))
+>instance.inputOnly : Symbol(StandardMethodDecoratorAdapter.inputOnly, Decl(standardMethodDecoratorAdapter.ts, 47, 45))
+>instance : Symbol(instance, Decl(standardMethodDecoratorAdapter.ts, 65, 5))
+>inputOnly : Symbol(StandardMethodDecoratorAdapter.inputOnly, Decl(standardMethodDecoratorAdapter.ts, 47, 45))
+
+export const outputOnlyCallable: OutputOnlyCallable = instance.outputOnly;
+>outputOnlyCallable : Symbol(outputOnlyCallable, Decl(standardMethodDecoratorAdapter.ts, 70, 12))
+>OutputOnlyCallable : Symbol(OutputOnlyCallable, Decl(standardMethodDecoratorAdapter.ts, 7, 12))
+>instance.outputOnly : Symbol(StandardMethodDecoratorAdapter.outputOnly, Decl(standardMethodDecoratorAdapter.ts, 52, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorAdapter.ts, 65, 5))
+>outputOnly : Symbol(StandardMethodDecoratorAdapter.outputOnly, Decl(standardMethodDecoratorAdapter.ts, 52, 3))
+
+export const combinedCallable: CombinedCallable = instance.combined;
+>combinedCallable : Symbol(combinedCallable, Decl(standardMethodDecoratorAdapter.ts, 71, 12))
+>CombinedCallable : Symbol(CombinedCallable, Decl(standardMethodDecoratorAdapter.ts, 11, 12))
+>instance.combined : Symbol(StandardMethodDecoratorAdapter.combined, Decl(standardMethodDecoratorAdapter.ts, 57, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorAdapter.ts, 65, 5))
+>combined : Symbol(StandardMethodDecoratorAdapter.combined, Decl(standardMethodDecoratorAdapter.ts, 57, 3))
+
+export const combinedResult: string = combinedCallable.call(
+>combinedResult : Symbol(combinedResult, Decl(standardMethodDecoratorAdapter.ts, 72, 12))
+>combinedCallable.call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>combinedCallable : Symbol(combinedCallable, Decl(standardMethodDecoratorAdapter.ts, 71, 12))
+>call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+
+  new StandardMethodDecoratorAdapter(4),
+>StandardMethodDecoratorAdapter : Symbol(StandardMethodDecoratorAdapter, Decl(standardMethodDecoratorAdapter.ts, 44, 1))
+
+  "6",
+);
+
+if (false) {
+  instance.inputOnly(4);
+>instance.inputOnly : Symbol(StandardMethodDecoratorAdapter.inputOnly, Decl(standardMethodDecoratorAdapter.ts, 47, 45))
+>instance : Symbol(instance, Decl(standardMethodDecoratorAdapter.ts, 65, 5))
+>inputOnly : Symbol(StandardMethodDecoratorAdapter.inputOnly, Decl(standardMethodDecoratorAdapter.ts, 47, 45))
+
+  const outputOnlyLegacyResult: number = instance.outputOnly(4);
+>outputOnlyLegacyResult : Symbol(outputOnlyLegacyResult, Decl(standardMethodDecoratorAdapter.ts, 79, 7))
+>instance.outputOnly : Symbol(StandardMethodDecoratorAdapter.outputOnly, Decl(standardMethodDecoratorAdapter.ts, 52, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorAdapter.ts, 65, 5))
+>outputOnly : Symbol(StandardMethodDecoratorAdapter.outputOnly, Decl(standardMethodDecoratorAdapter.ts, 52, 3))
+
+  instance.combined(6);
+>instance.combined : Symbol(StandardMethodDecoratorAdapter.combined, Decl(standardMethodDecoratorAdapter.ts, 57, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorAdapter.ts, 65, 5))
+>combined : Symbol(StandardMethodDecoratorAdapter.combined, Decl(standardMethodDecoratorAdapter.ts, 57, 3))
+}
+
+export default function standardMethodDecoratorAdapter(): string {
+>standardMethodDecoratorAdapter : Symbol(standardMethodDecoratorAdapter, Decl(standardMethodDecoratorAdapter.ts, 81, 1))
+
+  return [inputResult, outputResult, combinedResult].join("|");
+>[inputResult, outputResult, combinedResult].join : Symbol(Array.join, Decl(lib.es5.d.ts, --, --))
+>inputResult : Symbol(inputResult, Decl(standardMethodDecoratorAdapter.ts, 67, 12))
+>outputResult : Symbol(outputResult, Decl(standardMethodDecoratorAdapter.ts, 68, 12))
+>combinedResult : Symbol(combinedResult, Decl(standardMethodDecoratorAdapter.ts, 72, 12))
+>join : Symbol(Array.join, Decl(lib.es5.d.ts, --, --))
+}
+

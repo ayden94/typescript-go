@@ -1,0 +1,229 @@
+standardMethodDecoratorFactory.ts(170,18): error TS2345: Argument of type 'number' is not assignable to parameter of type 'string'.
+standardMethodDecoratorFactory.ts(175,4): error TS1241: Unable to resolve signature of method decorator when called as an expression.
+  Argument of type '(value: number) => number' is not assignable to parameter of type 'DateCallable'.
+    Types of parameters 'value' and 'value' are incompatible.
+      Type 'Date' is not assignable to type 'number'.
+standardMethodDecoratorFactory.ts(197,25): error TS2345: Argument of type 'number' is not assignable to parameter of type 'string'.
+standardMethodDecoratorFactory.ts(198,9): error TS2322: Type '`abc:${string}:${number}`' is not assignable to type 'number'.
+standardMethodDecoratorFactory.ts(199,20): error TS2345: Argument of type 'number' is not assignable to parameter of type 'boolean'.
+
+
+==== standardMethodDecoratorFactory.ts (5 errors) ====
+    export type OriginalCallable = (
+      this: StandardMethodDecoratorFactory,
+      value: number,
+    ) => number;
+    export type InputCallable = (
+      this: StandardMethodDecoratorFactory,
+      value: string,
+    ) => number;
+    export type OutputCallable<Prefix extends string> = (
+      this: StandardMethodDecoratorFactory,
+      value: number,
+    ) => `${Prefix}:${string}:${number}`;
+    export type InnerCallable = (
+      this: StandardMethodDecoratorFactory,
+      value: boolean,
+    ) => `${string}:${boolean}:${number}`;
+    export type StackedCallable<Prefix extends string> = (
+      this: StandardMethodDecoratorFactory,
+      value: boolean,
+    ) => `${Prefix}:${string}:${boolean}:${number}`;
+    export type DateCallable = (
+      this: StandardMethodDecoratorFactory,
+      value: Date,
+    ) => string;
+    
+    function inputFactory(
+      multiplier: number,
+    ): (
+      original: OriginalCallable,
+      context: ClassMethodDecoratorContext<
+        StandardMethodDecoratorFactory,
+        OriginalCallable
+      >,
+    ) => InputCallable {
+      return function (
+        original: OriginalCallable,
+        context: ClassMethodDecoratorContext<
+          StandardMethodDecoratorFactory,
+          OriginalCallable
+        >,
+      ): InputCallable {
+        return function (
+          this: StandardMethodDecoratorFactory,
+          value: string,
+        ): number {
+          return original.call(this, Number(value)) * multiplier;
+        };
+      };
+    }
+    
+    function outputFactory<Prefix extends string>(
+      prefix: Prefix,
+    ): (
+      original: OriginalCallable,
+      context: ClassMethodDecoratorContext<
+        StandardMethodDecoratorFactory,
+        OriginalCallable
+      >,
+    ) => OutputCallable<Prefix> {
+      return function (
+        original: OriginalCallable,
+        context: ClassMethodDecoratorContext<
+          StandardMethodDecoratorFactory,
+          OriginalCallable
+        >,
+      ): OutputCallable<Prefix> {
+        return function (
+          this: StandardMethodDecoratorFactory,
+          value: number,
+        ): `${Prefix}:${string}:${number}` {
+          return `${prefix}:${String(context.name)}:${original.call(this, value)}`;
+        };
+      };
+    }
+    
+    function innerFactory(
+      scale: number,
+    ): (
+      original: OriginalCallable,
+      context: ClassMethodDecoratorContext<
+        StandardMethodDecoratorFactory,
+        OriginalCallable
+      >,
+    ) => InnerCallable {
+      return function (
+        original: OriginalCallable,
+        context: ClassMethodDecoratorContext<
+          StandardMethodDecoratorFactory,
+          OriginalCallable
+        >,
+      ): InnerCallable {
+        return function (
+          this: StandardMethodDecoratorFactory,
+          value: boolean,
+        ): `${string}:${boolean}:${number}` {
+          return `${String(context.name)}:${value}:${original.call(this, value ? scale : 0)}`;
+        };
+      };
+    }
+    
+    function outerFactory<Prefix extends string>(
+      prefix: Prefix,
+    ): (
+      original: InnerCallable,
+      context: ClassMethodDecoratorContext<
+        StandardMethodDecoratorFactory,
+        InnerCallable
+      >,
+    ) => StackedCallable<Prefix> {
+      return function (
+        original: InnerCallable,
+        context: ClassMethodDecoratorContext<
+          StandardMethodDecoratorFactory,
+          InnerCallable
+        >,
+      ): StackedCallable<Prefix> {
+        return function (
+          this: StandardMethodDecoratorFactory,
+          value: boolean,
+        ): `${Prefix}:${string}:${boolean}:${number}` {
+          return `${prefix}:${original.call(this, value)}`;
+        };
+      };
+    }
+    
+    function dateOnlyFactory(
+      prefix: string,
+    ): (
+      original: DateCallable,
+      context: ClassMethodDecoratorContext<
+        StandardMethodDecoratorFactory,
+        DateCallable
+      >,
+    ) => DateCallable {
+      return function (
+        original: DateCallable,
+        context: ClassMethodDecoratorContext<
+          StandardMethodDecoratorFactory,
+          DateCallable
+        >,
+      ): DateCallable {
+        return function (
+          this: StandardMethodDecoratorFactory,
+          value: Date,
+        ): string {
+          return `${prefix}:${String(context.name)}:${original.call(this, value)}`;
+        };
+      };
+    }
+    
+    export class StandardMethodDecoratorFactory {
+      constructor(readonly multiplier: number) {}
+    
+      @inputFactory(16)
+      inputChanged(value: number): number {
+        return value * this.multiplier;
+      }
+    
+      @outputFactory("abc")
+      outputChanged(value: number): number {
+        return value * this.multiplier;
+      }
+    
+      @outerFactory("outer")
+      @innerFactory(10)
+      stacked(value: number): number {
+        return (value / 10) * this.multiplier;
+      }
+    
+      @outputFactory(123)
+                     ~~~
+!!! error TS2345: Argument of type 'number' is not assignable to parameter of type 'string'.
+      invalidFactoryArgument(value: number): number {
+        return value;
+      }
+    
+      @dateOnlyFactory("application")
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS1241: Unable to resolve signature of method decorator when called as an expression.
+!!! error TS1241:   Argument of type '(value: number) => number' is not assignable to parameter of type 'DateCallable'.
+!!! error TS1241:     Types of parameters 'value' and 'value' are incompatible.
+!!! error TS1241:       Type 'Date' is not assignable to type 'number'.
+      invalidReturnedDecorator(value: number): number {
+        return value;
+      }
+    }
+    
+    const instance = new StandardMethodDecoratorFactory(3);
+    
+    export const inputResult: number = instance.inputChanged("1");
+    export const outputResult: OutputCallable<"abc"> = instance.outputChanged;
+    export const outputValue: `abc:${string}:${number}` = instance.outputChanged(4);
+    export const stackedResult: StackedCallable<"outer"> = instance.stacked;
+    export const stackedValue: `outer:${string}:${boolean}:${number}` = instance.stacked(
+      true,
+    );
+    export const inputCallable: InputCallable = instance.inputChanged;
+    export const outputCallable: OutputCallable<"abc"> = instance.outputChanged;
+    export const stackedCallable: StackedCallable<"outer"> = instance.stacked;
+    export const extractedStackedValue: `outer:${string}:${boolean}:${number}` =
+      stackedCallable.call(new StandardMethodDecoratorFactory(4), true);
+    
+    if (false) {
+      instance.inputChanged(1);
+                            ~
+!!! error TS2345: Argument of type 'number' is not assignable to parameter of type 'string'.
+      const outputChangedLegacyResult: number = instance.outputChanged(4);
+            ~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2322: Type '`abc:${string}:${number}`' is not assignable to type 'number'.
+      instance.stacked(10);
+                       ~~
+!!! error TS2345: Argument of type 'number' is not assignable to parameter of type 'boolean'.
+    }
+    
+    export default function standardMethodDecoratorFactory(): string {
+      return [inputResult, outputValue, stackedValue, extractedStackedValue].join("|");
+    }
+    

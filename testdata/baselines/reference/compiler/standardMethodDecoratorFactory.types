@@ -1,0 +1,563 @@
+//// [tests/cases/compiler/standardMethodDecoratorFactory.ts] ////
+
+=== standardMethodDecoratorFactory.ts ===
+export type OriginalCallable = (
+>OriginalCallable : OriginalCallable
+
+  this: StandardMethodDecoratorFactory,
+>this : StandardMethodDecoratorFactory
+
+  value: number,
+>value : number
+
+) => number;
+export type InputCallable = (
+>InputCallable : InputCallable
+
+  this: StandardMethodDecoratorFactory,
+>this : StandardMethodDecoratorFactory
+
+  value: string,
+>value : string
+
+) => number;
+export type OutputCallable<Prefix extends string> = (
+>OutputCallable : OutputCallable<Prefix>
+
+  this: StandardMethodDecoratorFactory,
+>this : StandardMethodDecoratorFactory
+
+  value: number,
+>value : number
+
+) => `${Prefix}:${string}:${number}`;
+export type InnerCallable = (
+>InnerCallable : InnerCallable
+
+  this: StandardMethodDecoratorFactory,
+>this : StandardMethodDecoratorFactory
+
+  value: boolean,
+>value : boolean
+
+) => `${string}:${boolean}:${number}`;
+export type StackedCallable<Prefix extends string> = (
+>StackedCallable : StackedCallable<Prefix>
+
+  this: StandardMethodDecoratorFactory,
+>this : StandardMethodDecoratorFactory
+
+  value: boolean,
+>value : boolean
+
+) => `${Prefix}:${string}:${boolean}:${number}`;
+export type DateCallable = (
+>DateCallable : DateCallable
+
+  this: StandardMethodDecoratorFactory,
+>this : StandardMethodDecoratorFactory
+
+  value: Date,
+>value : Date
+
+) => string;
+
+function inputFactory(
+>inputFactory : (multiplier: number) => (original: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorFactory, OriginalCallable>) => InputCallable
+
+  multiplier: number,
+>multiplier : number
+
+): (
+  original: OriginalCallable,
+>original : OriginalCallable
+
+  context: ClassMethodDecoratorContext<
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorFactory, OriginalCallable>
+
+    StandardMethodDecoratorFactory,
+    OriginalCallable
+  >,
+) => InputCallable {
+  return function (
+>function (    original: OriginalCallable,    context: ClassMethodDecoratorContext<      StandardMethodDecoratorFactory,      OriginalCallable    >,  ): InputCallable {    return function (      this: StandardMethodDecoratorFactory,      value: string,    ): number {      return original.call(this, Number(value)) * multiplier;    };  } : (original: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorFactory, OriginalCallable>) => InputCallable
+
+    original: OriginalCallable,
+>original : OriginalCallable
+
+    context: ClassMethodDecoratorContext<
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorFactory, OriginalCallable>
+
+      StandardMethodDecoratorFactory,
+      OriginalCallable
+    >,
+  ): InputCallable {
+    return function (
+>function (      this: StandardMethodDecoratorFactory,      value: string,    ): number {      return original.call(this, Number(value)) * multiplier;    } : (this: StandardMethodDecoratorFactory, value: string) => number
+
+      this: StandardMethodDecoratorFactory,
+>this : StandardMethodDecoratorFactory
+
+      value: string,
+>value : string
+
+    ): number {
+      return original.call(this, Number(value)) * multiplier;
+>original.call(this, Number(value)) * multiplier : number
+>original.call(this, Number(value)) : number
+>original.call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>original : OriginalCallable
+>call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>this : StandardMethodDecoratorFactory
+>Number(value) : number
+>Number : NumberConstructor
+>value : string
+>multiplier : number
+
+    };
+  };
+}
+
+function outputFactory<Prefix extends string>(
+>outputFactory : <Prefix extends string>(prefix: Prefix) => (original: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorFactory, OriginalCallable>) => OutputCallable<Prefix>
+
+  prefix: Prefix,
+>prefix : Prefix
+
+): (
+  original: OriginalCallable,
+>original : OriginalCallable
+
+  context: ClassMethodDecoratorContext<
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorFactory, OriginalCallable>
+
+    StandardMethodDecoratorFactory,
+    OriginalCallable
+  >,
+) => OutputCallable<Prefix> {
+  return function (
+>function (    original: OriginalCallable,    context: ClassMethodDecoratorContext<      StandardMethodDecoratorFactory,      OriginalCallable    >,  ): OutputCallable<Prefix> {    return function (      this: StandardMethodDecoratorFactory,      value: number,    ): `${Prefix}:${string}:${number}` {      return `${prefix}:${String(context.name)}:${original.call(this, value)}`;    };  } : (original: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorFactory, OriginalCallable>) => OutputCallable<Prefix>
+
+    original: OriginalCallable,
+>original : OriginalCallable
+
+    context: ClassMethodDecoratorContext<
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorFactory, OriginalCallable>
+
+      StandardMethodDecoratorFactory,
+      OriginalCallable
+    >,
+  ): OutputCallable<Prefix> {
+    return function (
+>function (      this: StandardMethodDecoratorFactory,      value: number,    ): `${Prefix}:${string}:${number}` {      return `${prefix}:${String(context.name)}:${original.call(this, value)}`;    } : (this: StandardMethodDecoratorFactory, value: number) => `${Prefix}:${string}:${number}`
+
+      this: StandardMethodDecoratorFactory,
+>this : StandardMethodDecoratorFactory
+
+      value: number,
+>value : number
+
+    ): `${Prefix}:${string}:${number}` {
+      return `${prefix}:${String(context.name)}:${original.call(this, value)}`;
+>`${prefix}:${String(context.name)}:${original.call(this, value)}` : `${Prefix}:${string}:${number}`
+>prefix : Prefix
+>String(context.name) : string
+>String : StringConstructor
+>context.name : string | symbol
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorFactory, OriginalCallable>
+>name : string | symbol
+>original.call(this, value) : number
+>original.call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>original : OriginalCallable
+>call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>this : StandardMethodDecoratorFactory
+>value : number
+
+    };
+  };
+}
+
+function innerFactory(
+>innerFactory : (scale: number) => (original: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorFactory, OriginalCallable>) => InnerCallable
+
+  scale: number,
+>scale : number
+
+): (
+  original: OriginalCallable,
+>original : OriginalCallable
+
+  context: ClassMethodDecoratorContext<
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorFactory, OriginalCallable>
+
+    StandardMethodDecoratorFactory,
+    OriginalCallable
+  >,
+) => InnerCallable {
+  return function (
+>function (    original: OriginalCallable,    context: ClassMethodDecoratorContext<      StandardMethodDecoratorFactory,      OriginalCallable    >,  ): InnerCallable {    return function (      this: StandardMethodDecoratorFactory,      value: boolean,    ): `${string}:${boolean}:${number}` {      return `${String(context.name)}:${value}:${original.call(this, value ? scale : 0)}`;    };  } : (original: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorFactory, OriginalCallable>) => InnerCallable
+
+    original: OriginalCallable,
+>original : OriginalCallable
+
+    context: ClassMethodDecoratorContext<
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorFactory, OriginalCallable>
+
+      StandardMethodDecoratorFactory,
+      OriginalCallable
+    >,
+  ): InnerCallable {
+    return function (
+>function (      this: StandardMethodDecoratorFactory,      value: boolean,    ): `${string}:${boolean}:${number}` {      return `${String(context.name)}:${value}:${original.call(this, value ? scale : 0)}`;    } : (this: StandardMethodDecoratorFactory, value: boolean) => `${string}:${boolean}:${number}`
+
+      this: StandardMethodDecoratorFactory,
+>this : StandardMethodDecoratorFactory
+
+      value: boolean,
+>value : boolean
+
+    ): `${string}:${boolean}:${number}` {
+      return `${String(context.name)}:${value}:${original.call(this, value ? scale : 0)}`;
+>`${String(context.name)}:${value}:${original.call(this, value ? scale : 0)}` : `${string}:false:${number}` | `${string}:true:${number}`
+>String(context.name) : string
+>String : StringConstructor
+>context.name : string | symbol
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorFactory, OriginalCallable>
+>name : string | symbol
+>value : boolean
+>original.call(this, value ? scale : 0) : number
+>original.call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>original : OriginalCallable
+>call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>this : StandardMethodDecoratorFactory
+>value ? scale : 0 : number
+>value : boolean
+>scale : number
+>0 : 0
+
+    };
+  };
+}
+
+function outerFactory<Prefix extends string>(
+>outerFactory : <Prefix extends string>(prefix: Prefix) => (original: InnerCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorFactory, InnerCallable>) => StackedCallable<Prefix>
+
+  prefix: Prefix,
+>prefix : Prefix
+
+): (
+  original: InnerCallable,
+>original : InnerCallable
+
+  context: ClassMethodDecoratorContext<
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorFactory, InnerCallable>
+
+    StandardMethodDecoratorFactory,
+    InnerCallable
+  >,
+) => StackedCallable<Prefix> {
+  return function (
+>function (    original: InnerCallable,    context: ClassMethodDecoratorContext<      StandardMethodDecoratorFactory,      InnerCallable    >,  ): StackedCallable<Prefix> {    return function (      this: StandardMethodDecoratorFactory,      value: boolean,    ): `${Prefix}:${string}:${boolean}:${number}` {      return `${prefix}:${original.call(this, value)}`;    };  } : (original: InnerCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorFactory, InnerCallable>) => StackedCallable<Prefix>
+
+    original: InnerCallable,
+>original : InnerCallable
+
+    context: ClassMethodDecoratorContext<
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorFactory, InnerCallable>
+
+      StandardMethodDecoratorFactory,
+      InnerCallable
+    >,
+  ): StackedCallable<Prefix> {
+    return function (
+>function (      this: StandardMethodDecoratorFactory,      value: boolean,    ): `${Prefix}:${string}:${boolean}:${number}` {      return `${prefix}:${original.call(this, value)}`;    } : (this: StandardMethodDecoratorFactory, value: boolean) => `${Prefix}:${string}:${boolean}:${number}`
+
+      this: StandardMethodDecoratorFactory,
+>this : StandardMethodDecoratorFactory
+
+      value: boolean,
+>value : boolean
+
+    ): `${Prefix}:${string}:${boolean}:${number}` {
+      return `${prefix}:${original.call(this, value)}`;
+>`${prefix}:${original.call(this, value)}` : `${Prefix}:${string}:false:${number}` | `${Prefix}:${string}:true:${number}`
+>prefix : Prefix
+>original.call(this, value) : `${string}:false:${number}` | `${string}:true:${number}`
+>original.call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>original : InnerCallable
+>call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>this : StandardMethodDecoratorFactory
+>value : boolean
+
+    };
+  };
+}
+
+function dateOnlyFactory(
+>dateOnlyFactory : (prefix: string) => (original: DateCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorFactory, DateCallable>) => DateCallable
+
+  prefix: string,
+>prefix : string
+
+): (
+  original: DateCallable,
+>original : DateCallable
+
+  context: ClassMethodDecoratorContext<
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorFactory, DateCallable>
+
+    StandardMethodDecoratorFactory,
+    DateCallable
+  >,
+) => DateCallable {
+  return function (
+>function (    original: DateCallable,    context: ClassMethodDecoratorContext<      StandardMethodDecoratorFactory,      DateCallable    >,  ): DateCallable {    return function (      this: StandardMethodDecoratorFactory,      value: Date,    ): string {      return `${prefix}:${String(context.name)}:${original.call(this, value)}`;    };  } : (original: DateCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorFactory, DateCallable>) => DateCallable
+
+    original: DateCallable,
+>original : DateCallable
+
+    context: ClassMethodDecoratorContext<
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorFactory, DateCallable>
+
+      StandardMethodDecoratorFactory,
+      DateCallable
+    >,
+  ): DateCallable {
+    return function (
+>function (      this: StandardMethodDecoratorFactory,      value: Date,    ): string {      return `${prefix}:${String(context.name)}:${original.call(this, value)}`;    } : (this: StandardMethodDecoratorFactory, value: Date) => string
+
+      this: StandardMethodDecoratorFactory,
+>this : StandardMethodDecoratorFactory
+
+      value: Date,
+>value : Date
+
+    ): string {
+      return `${prefix}:${String(context.name)}:${original.call(this, value)}`;
+>`${prefix}:${String(context.name)}:${original.call(this, value)}` : string
+>prefix : string
+>String(context.name) : string
+>String : StringConstructor
+>context.name : string | symbol
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorFactory, DateCallable>
+>name : string | symbol
+>original.call(this, value) : string
+>original.call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>original : DateCallable
+>call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>this : StandardMethodDecoratorFactory
+>value : Date
+
+    };
+  };
+}
+
+export class StandardMethodDecoratorFactory {
+>StandardMethodDecoratorFactory : StandardMethodDecoratorFactory
+
+  constructor(readonly multiplier: number) {}
+>multiplier : number
+
+  @inputFactory(16)
+>inputFactory(16) : (original: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorFactory, OriginalCallable>) => InputCallable
+>inputFactory : (multiplier: number) => (original: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorFactory, OriginalCallable>) => InputCallable
+>16 : 16
+
+  inputChanged(value: number): number {
+>inputChanged : InputCallable
+>value : number
+
+    return value * this.multiplier;
+>value * this.multiplier : number
+>value : number
+>this.multiplier : number
+>this : this
+>multiplier : number
+  }
+
+  @outputFactory("abc")
+>outputFactory("abc") : (original: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorFactory, OriginalCallable>) => OutputCallable<"abc">
+>outputFactory : <Prefix extends string>(prefix: Prefix) => (original: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorFactory, OriginalCallable>) => OutputCallable<Prefix>
+>"abc" : "abc"
+
+  outputChanged(value: number): number {
+>outputChanged : OutputCallable<"abc">
+>value : number
+
+    return value * this.multiplier;
+>value * this.multiplier : number
+>value : number
+>this.multiplier : number
+>this : this
+>multiplier : number
+  }
+
+  @outerFactory("outer")
+>outerFactory("outer") : (original: InnerCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorFactory, InnerCallable>) => StackedCallable<"outer">
+>outerFactory : <Prefix extends string>(prefix: Prefix) => (original: InnerCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorFactory, InnerCallable>) => StackedCallable<Prefix>
+>"outer" : "outer"
+
+  @innerFactory(10)
+>innerFactory(10) : (original: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorFactory, OriginalCallable>) => InnerCallable
+>innerFactory : (scale: number) => (original: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorFactory, OriginalCallable>) => InnerCallable
+>10 : 10
+
+  stacked(value: number): number {
+>stacked : StackedCallable<"outer">
+>value : number
+
+    return (value / 10) * this.multiplier;
+>(value / 10) * this.multiplier : number
+>(value / 10) : number
+>value / 10 : number
+>value : number
+>10 : 10
+>this.multiplier : number
+>this : this
+>multiplier : number
+  }
+
+  @outputFactory(123)
+>outputFactory(123) : (original: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorFactory, OriginalCallable>) => OutputCallable<string>
+>outputFactory : <Prefix extends string>(prefix: Prefix) => (original: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorFactory, OriginalCallable>) => OutputCallable<Prefix>
+>123 : 123
+
+  invalidFactoryArgument(value: number): number {
+>invalidFactoryArgument : OutputCallable<string>
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @dateOnlyFactory("application")
+>dateOnlyFactory("application") : (original: DateCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorFactory, DateCallable>) => DateCallable
+>dateOnlyFactory : (prefix: string) => (original: DateCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorFactory, DateCallable>) => DateCallable
+>"application" : "application"
+
+  invalidReturnedDecorator(value: number): number {
+>invalidReturnedDecorator : (value: number) => number
+>value : number
+
+    return value;
+>value : number
+  }
+}
+
+const instance = new StandardMethodDecoratorFactory(3);
+>instance : StandardMethodDecoratorFactory
+>new StandardMethodDecoratorFactory(3) : StandardMethodDecoratorFactory
+>StandardMethodDecoratorFactory : typeof StandardMethodDecoratorFactory
+>3 : 3
+
+export const inputResult: number = instance.inputChanged("1");
+>inputResult : number
+>instance.inputChanged("1") : number
+>instance.inputChanged : InputCallable
+>instance : StandardMethodDecoratorFactory
+>inputChanged : InputCallable
+>"1" : "1"
+
+export const outputResult: OutputCallable<"abc"> = instance.outputChanged;
+>outputResult : OutputCallable<"abc">
+>instance.outputChanged : OutputCallable<"abc">
+>instance : StandardMethodDecoratorFactory
+>outputChanged : OutputCallable<"abc">
+
+export const outputValue: `abc:${string}:${number}` = instance.outputChanged(4);
+>outputValue : `abc:${string}:${number}`
+>instance.outputChanged(4) : `abc:${string}:${number}`
+>instance.outputChanged : OutputCallable<"abc">
+>instance : StandardMethodDecoratorFactory
+>outputChanged : OutputCallable<"abc">
+>4 : 4
+
+export const stackedResult: StackedCallable<"outer"> = instance.stacked;
+>stackedResult : StackedCallable<"outer">
+>instance.stacked : StackedCallable<"outer">
+>instance : StandardMethodDecoratorFactory
+>stacked : StackedCallable<"outer">
+
+export const stackedValue: `outer:${string}:${boolean}:${number}` = instance.stacked(
+>stackedValue : `outer:${string}:false:${number}` | `outer:${string}:true:${number}`
+>instance.stacked(  true,) : `outer:${string}:false:${number}` | `outer:${string}:true:${number}`
+>instance.stacked : StackedCallable<"outer">
+>instance : StandardMethodDecoratorFactory
+>stacked : StackedCallable<"outer">
+
+  true,
+>true : true
+
+);
+export const inputCallable: InputCallable = instance.inputChanged;
+>inputCallable : InputCallable
+>instance.inputChanged : InputCallable
+>instance : StandardMethodDecoratorFactory
+>inputChanged : InputCallable
+
+export const outputCallable: OutputCallable<"abc"> = instance.outputChanged;
+>outputCallable : OutputCallable<"abc">
+>instance.outputChanged : OutputCallable<"abc">
+>instance : StandardMethodDecoratorFactory
+>outputChanged : OutputCallable<"abc">
+
+export const stackedCallable: StackedCallable<"outer"> = instance.stacked;
+>stackedCallable : StackedCallable<"outer">
+>instance.stacked : StackedCallable<"outer">
+>instance : StandardMethodDecoratorFactory
+>stacked : StackedCallable<"outer">
+
+export const extractedStackedValue: `outer:${string}:${boolean}:${number}` =
+>extractedStackedValue : `outer:${string}:false:${number}` | `outer:${string}:true:${number}`
+
+  stackedCallable.call(new StandardMethodDecoratorFactory(4), true);
+>stackedCallable.call(new StandardMethodDecoratorFactory(4), true) : `outer:${string}:false:${number}` | `outer:${string}:true:${number}`
+>stackedCallable.call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>stackedCallable : StackedCallable<"outer">
+>call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>new StandardMethodDecoratorFactory(4) : StandardMethodDecoratorFactory
+>StandardMethodDecoratorFactory : typeof StandardMethodDecoratorFactory
+>4 : 4
+>true : true
+
+if (false) {
+>false : false
+
+  instance.inputChanged(1);
+>instance.inputChanged(1) : number
+>instance.inputChanged : InputCallable
+>instance : StandardMethodDecoratorFactory
+>inputChanged : InputCallable
+>1 : 1
+
+  const outputChangedLegacyResult: number = instance.outputChanged(4);
+>outputChangedLegacyResult : number
+>instance.outputChanged(4) : `abc:${string}:${number}`
+>instance.outputChanged : OutputCallable<"abc">
+>instance : StandardMethodDecoratorFactory
+>outputChanged : OutputCallable<"abc">
+>4 : 4
+
+  instance.stacked(10);
+>instance.stacked(10) : `outer:${string}:false:${number}` | `outer:${string}:true:${number}`
+>instance.stacked : StackedCallable<"outer">
+>instance : StandardMethodDecoratorFactory
+>stacked : StackedCallable<"outer">
+>10 : 10
+}
+
+export default function standardMethodDecoratorFactory(): string {
+>standardMethodDecoratorFactory : () => string
+
+  return [inputResult, outputValue, stackedValue, extractedStackedValue].join("|");
+>[inputResult, outputValue, stackedValue, extractedStackedValue].join("|") : string
+>[inputResult, outputValue, stackedValue, extractedStackedValue].join : (separator?: string) => string
+>[inputResult, outputValue, stackedValue, extractedStackedValue] : (number | `abc:${string}:${number}` | `outer:${string}:false:${number}` | `outer:${string}:true:${number}`)[]
+>inputResult : number
+>outputValue : `abc:${string}:${number}`
+>stackedValue : `outer:${string}:false:${number}` | `outer:${string}:true:${number}`
+>extractedStackedValue : `outer:${string}:false:${number}` | `outer:${string}:true:${number}`
+>join : (separator?: string) => string
+>"|" : "|"
+}
+

@@ -1,0 +1,539 @@
+//// [tests/cases/compiler/standardMethodDecoratorStaticAndPrivateRuntime.ts] ////
+
+=== standardMethodDecoratorStaticAndPrivateRuntime.ts ===
+interface InstanceReceiver {
+  readonly instanceReceiver: "instance";
+>instanceReceiver : "instance"
+
+  readonly instanceMultiplier: number;
+>instanceMultiplier : number
+}
+
+type InstanceOriginal<This extends InstanceReceiver> = (
+>InstanceOriginal : InstanceOriginal<This>
+
+  this: This,
+>this : This
+
+  value: number,
+>value : number
+
+) => number;
+type InstanceReplacement<This extends InstanceReceiver> = (
+>InstanceReplacement : InstanceReplacement<This>
+
+  this: This,
+>this : This
+
+  value: string,
+>value : string
+
+) => string;
+
+type StaticOriginal = (
+>StaticOriginal : StaticOriginal
+
+  this: typeof StandardMethodDecoratorStaticAndPrivateRuntime,
+>this : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+>StandardMethodDecoratorStaticAndPrivateRuntime : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+
+  value: number,
+>value : number
+
+) => number;
+type StaticInner = (
+>StaticInner : StaticInner
+
+  this: typeof StandardMethodDecoratorStaticAndPrivateRuntime,
+>this : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+>StandardMethodDecoratorStaticAndPrivateRuntime : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+
+  value: string,
+>value : string
+
+) => string;
+type StaticOuter = (
+>StaticOuter : StaticOuter
+
+  this: typeof StandardMethodDecoratorStaticAndPrivateRuntime,
+>this : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+>StandardMethodDecoratorStaticAndPrivateRuntime : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+
+  value: boolean,
+>value : boolean
+
+) => string;
+
+function instanceReplacement<This extends InstanceReceiver>(
+>instanceReplacement : <This extends InstanceReceiver>(original: InstanceOriginal<This>, context: ClassMethodDecoratorContext<This, InstanceOriginal<This>>) => InstanceReplacement<This>
+
+  original: InstanceOriginal<This>,
+>original : InstanceOriginal<This>
+
+  context: ClassMethodDecoratorContext<This, InstanceOriginal<This>>,
+>context : ClassMethodDecoratorContext<This, InstanceOriginal<This>>
+
+): InstanceReplacement<This> {
+  return function (this: This, value: string): string {
+>function (this: This, value: string): string {    return `${String(context.name)}:${context.static}:${context.private}:${this.instanceReceiver}:${original.call(this, Number(value))}`;  } : (this: This, value: string) => string
+>this : This
+>value : string
+
+    return `${String(context.name)}:${context.static}:${context.private}:${this.instanceReceiver}:${original.call(this, Number(value))}`;
+>`${String(context.name)}:${context.static}:${context.private}:${this.instanceReceiver}:${original.call(this, Number(value))}` : string
+>String(context.name) : string
+>String : StringConstructor
+>context.name : string | symbol
+>context : ClassMethodDecoratorContext<This, InstanceOriginal<This>>
+>name : string | symbol
+>context.static : boolean
+>context : ClassMethodDecoratorContext<This, InstanceOriginal<This>>
+>static : boolean
+>context.private : boolean
+>context : ClassMethodDecoratorContext<This, InstanceOriginal<This>>
+>private : boolean
+>this.instanceReceiver : "instance"
+>this : This
+>instanceReceiver : "instance"
+>original.call(this, Number(value)) : number
+>original.call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>original : InstanceOriginal<This>
+>call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>this : This
+>Number(value) : number
+>Number : NumberConstructor
+>value : string
+
+  };
+}
+
+function staticInner(
+>staticInner : (original: StaticOriginal, context: ClassMethodDecoratorContext<typeof StandardMethodDecoratorStaticAndPrivateRuntime, StaticOriginal>) => StaticInner
+
+  original: StaticOriginal,
+>original : StaticOriginal
+
+  context: ClassMethodDecoratorContext<
+>context : ClassMethodDecoratorContext<typeof StandardMethodDecoratorStaticAndPrivateRuntime, StaticOriginal>
+
+    typeof StandardMethodDecoratorStaticAndPrivateRuntime,
+>StandardMethodDecoratorStaticAndPrivateRuntime : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+
+    StaticOriginal
+  >,
+): StaticInner {
+  return function (
+>function (    this: typeof StandardMethodDecoratorStaticAndPrivateRuntime,    value: string,  ): string {    return `staticInner:${String(context.name)}:${context.static}:${context.private}:${this.staticReceiver}:${original.call(this, Number(value))}`;  } : (this: typeof StandardMethodDecoratorStaticAndPrivateRuntime, value: string) => string
+
+    this: typeof StandardMethodDecoratorStaticAndPrivateRuntime,
+>this : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+>StandardMethodDecoratorStaticAndPrivateRuntime : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+
+    value: string,
+>value : string
+
+  ): string {
+    return `staticInner:${String(context.name)}:${context.static}:${context.private}:${this.staticReceiver}:${original.call(this, Number(value))}`;
+>`staticInner:${String(context.name)}:${context.static}:${context.private}:${this.staticReceiver}:${original.call(this, Number(value))}` : string
+>String(context.name) : string
+>String : StringConstructor
+>context.name : string | symbol
+>context : ClassMethodDecoratorContext<typeof StandardMethodDecoratorStaticAndPrivateRuntime, StaticOriginal>
+>name : string | symbol
+>context.static : boolean
+>context : ClassMethodDecoratorContext<typeof StandardMethodDecoratorStaticAndPrivateRuntime, StaticOriginal>
+>static : boolean
+>context.private : boolean
+>context : ClassMethodDecoratorContext<typeof StandardMethodDecoratorStaticAndPrivateRuntime, StaticOriginal>
+>private : boolean
+>this.staticReceiver : "constructor"
+>this : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+>staticReceiver : "constructor"
+>original.call(this, Number(value)) : number
+>original.call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>original : StaticOriginal
+>call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>this : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+>Number(value) : number
+>Number : NumberConstructor
+>value : string
+
+  };
+}
+
+function staticOuter(
+>staticOuter : (original: StaticInner, context: ClassMethodDecoratorContext<typeof StandardMethodDecoratorStaticAndPrivateRuntime, StaticInner>) => StaticOuter
+
+  original: StaticInner,
+>original : StaticInner
+
+  context: ClassMethodDecoratorContext<
+>context : ClassMethodDecoratorContext<typeof StandardMethodDecoratorStaticAndPrivateRuntime, StaticInner>
+
+    typeof StandardMethodDecoratorStaticAndPrivateRuntime,
+>StandardMethodDecoratorStaticAndPrivateRuntime : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+
+    StaticInner
+  >,
+): StaticOuter {
+  return function (
+>function (    this: typeof StandardMethodDecoratorStaticAndPrivateRuntime,    value: boolean,  ): string {    return `staticOuter:${String(context.name)}:${context.static}:${context.private}:${this.staticReceiver}:${original.call(this, value ? "5" : "0")}`;  } : (this: typeof StandardMethodDecoratorStaticAndPrivateRuntime, value: boolean) => string
+
+    this: typeof StandardMethodDecoratorStaticAndPrivateRuntime,
+>this : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+>StandardMethodDecoratorStaticAndPrivateRuntime : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+
+    value: boolean,
+>value : boolean
+
+  ): string {
+    return `staticOuter:${String(context.name)}:${context.static}:${context.private}:${this.staticReceiver}:${original.call(this, value ? "5" : "0")}`;
+>`staticOuter:${String(context.name)}:${context.static}:${context.private}:${this.staticReceiver}:${original.call(this, value ? "5" : "0")}` : string
+>String(context.name) : string
+>String : StringConstructor
+>context.name : string | symbol
+>context : ClassMethodDecoratorContext<typeof StandardMethodDecoratorStaticAndPrivateRuntime, StaticInner>
+>name : string | symbol
+>context.static : boolean
+>context : ClassMethodDecoratorContext<typeof StandardMethodDecoratorStaticAndPrivateRuntime, StaticInner>
+>static : boolean
+>context.private : boolean
+>context : ClassMethodDecoratorContext<typeof StandardMethodDecoratorStaticAndPrivateRuntime, StaticInner>
+>private : boolean
+>this.staticReceiver : "constructor"
+>this : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+>staticReceiver : "constructor"
+>original.call(this, value ? "5" : "0") : string
+>original.call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>original : StaticInner
+>call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>this : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+>value ? "5" : "0" : "0" | "5"
+>value : boolean
+>"5" : "5"
+>"0" : "0"
+
+  };
+}
+
+export class StandardMethodDecoratorStaticAndPrivateRuntime {
+>StandardMethodDecoratorStaticAndPrivateRuntime : StandardMethodDecoratorStaticAndPrivateRuntime
+
+  static readonly staticReceiver = "constructor";
+>staticReceiver : "constructor"
+>"constructor" : "constructor"
+
+  static readonly staticMultiplier = 2;
+>staticMultiplier : 2
+>2 : 2
+
+  readonly instanceReceiver = "instance";
+>instanceReceiver : "instance"
+>"instance" : "instance"
+
+  readonly instanceMultiplier = 2;
+>instanceMultiplier : 2
+>2 : 2
+
+  @staticOuter
+>staticOuter : (original: StaticInner, context: ClassMethodDecoratorContext<typeof StandardMethodDecoratorStaticAndPrivateRuntime, StaticInner>) => StaticOuter
+
+  @staticInner
+>staticInner : (original: StaticOriginal, context: ClassMethodDecoratorContext<typeof StandardMethodDecoratorStaticAndPrivateRuntime, StaticOriginal>) => StaticInner
+
+  static staticMethod(value: number): number {
+>staticMethod : StaticOuter
+>value : number
+
+    return value * this.staticMultiplier;
+>value * this.staticMultiplier : number
+>value : number
+>this.staticMultiplier : 2
+>this : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+>staticMultiplier : 2
+  }
+
+  @staticInner
+>staticInner : (original: StaticOriginal, context: ClassMethodDecoratorContext<typeof StandardMethodDecoratorStaticAndPrivateRuntime, StaticOriginal>) => StaticInner
+
+  protected static protectedStaticMethod(value: number): number {
+>protectedStaticMethod : StaticInner
+>value : number
+
+    return value * this.staticMultiplier;
+>value * this.staticMultiplier : number
+>value : number
+>this.staticMultiplier : 2
+>this : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+>staticMultiplier : 2
+  }
+
+  @staticInner
+>staticInner : (original: StaticOriginal, context: ClassMethodDecoratorContext<typeof StandardMethodDecoratorStaticAndPrivateRuntime, StaticOriginal>) => StaticInner
+
+  private static typeScriptPrivateStaticMethod(value: number): number {
+>typeScriptPrivateStaticMethod : StaticInner
+>value : number
+
+    return value * this.staticMultiplier;
+>value * this.staticMultiplier : number
+>value : number
+>this.staticMultiplier : 2
+>this : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+>staticMultiplier : 2
+  }
+
+  @staticInner
+>staticInner : (original: StaticOriginal, context: ClassMethodDecoratorContext<typeof StandardMethodDecoratorStaticAndPrivateRuntime, StaticOriginal>) => StaticInner
+
+  static #hashPrivateStaticMethod(value: number): number {
+>#hashPrivateStaticMethod : StaticInner
+>value : number
+
+    return value * this.staticMultiplier;
+>value * this.staticMultiplier : number
+>value : number
+>this.staticMultiplier : 2
+>this : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+>staticMultiplier : 2
+  }
+
+  @instanceReplacement
+>instanceReplacement : <This extends InstanceReceiver>(original: InstanceOriginal<This>, context: ClassMethodDecoratorContext<This, InstanceOriginal<This>>) => InstanceReplacement<This>
+
+  protected protectedMethod(value: number): number {
+>protectedMethod : InstanceReplacement<StandardMethodDecoratorStaticAndPrivateRuntime>
+>value : number
+
+    return value * this.instanceMultiplier;
+>value * this.instanceMultiplier : number
+>value : number
+>this.instanceMultiplier : 2
+>this : this
+>instanceMultiplier : 2
+  }
+
+  @instanceReplacement
+>instanceReplacement : <This extends InstanceReceiver>(original: InstanceOriginal<This>, context: ClassMethodDecoratorContext<This, InstanceOriginal<This>>) => InstanceReplacement<This>
+
+  private typeScriptPrivateMethod(value: number): number {
+>typeScriptPrivateMethod : InstanceReplacement<StandardMethodDecoratorStaticAndPrivateRuntime>
+>value : number
+
+    return value * this.instanceMultiplier;
+>value * this.instanceMultiplier : number
+>value : number
+>this.instanceMultiplier : 2
+>this : this
+>instanceMultiplier : 2
+  }
+
+  @instanceReplacement
+>instanceReplacement : <This extends InstanceReceiver>(original: InstanceOriginal<This>, context: ClassMethodDecoratorContext<This, InstanceOriginal<This>>) => InstanceReplacement<This>
+
+  #hashPrivateMethod(value: number): number {
+>#hashPrivateMethod : InstanceReplacement<StandardMethodDecoratorStaticAndPrivateRuntime>
+>value : number
+
+    return value * this.instanceMultiplier;
+>value * this.instanceMultiplier : number
+>value : number
+>this.instanceMultiplier : 2
+>this : this
+>instanceMultiplier : 2
+  }
+
+  probeTypeScriptPrivate(): string {
+>probeTypeScriptPrivate : () => string
+
+    const result: string = this.typeScriptPrivateMethod("3");
+>result : string
+>this.typeScriptPrivateMethod("3") : string
+>this.typeScriptPrivateMethod : InstanceReplacement<StandardMethodDecoratorStaticAndPrivateRuntime>
+>this : this
+>typeScriptPrivateMethod : InstanceReplacement<StandardMethodDecoratorStaticAndPrivateRuntime>
+>"3" : "3"
+
+    return result;
+>result : string
+  }
+
+  probeHashPrivate(): string {
+>probeHashPrivate : () => string
+
+    const result: string = this.#hashPrivateMethod("4");
+>result : string
+>this.#hashPrivateMethod("4") : string
+>this.#hashPrivateMethod : InstanceReplacement<StandardMethodDecoratorStaticAndPrivateRuntime>
+>this : this
+>"4" : "4"
+
+    return result;
+>result : string
+  }
+
+  static probeTypeScriptPrivateStatic(): string {
+>probeTypeScriptPrivateStatic : () => string
+
+    const result: string = this.typeScriptPrivateStaticMethod("7");
+>result : string
+>this.typeScriptPrivateStaticMethod("7") : string
+>this.typeScriptPrivateStaticMethod : StaticInner
+>this : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+>typeScriptPrivateStaticMethod : StaticInner
+>"7" : "7"
+
+    return result;
+>result : string
+  }
+
+  static probeHashPrivateStatic(): string {
+>probeHashPrivateStatic : () => string
+
+    const result: string = this.#hashPrivateStaticMethod("8");
+>result : string
+>this.#hashPrivateStaticMethod("8") : string
+>this.#hashPrivateStaticMethod : StaticInner
+>this : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+>"8" : "8"
+
+    return result;
+>result : string
+  }
+}
+
+export class ProtectedMethodProbe extends StandardMethodDecoratorStaticAndPrivateRuntime {
+>ProtectedMethodProbe : ProtectedMethodProbe
+>StandardMethodDecoratorStaticAndPrivateRuntime : StandardMethodDecoratorStaticAndPrivateRuntime
+
+  static probeProtectedStatic(): string {
+>probeProtectedStatic : () => string
+
+    const result: string = this.protectedStaticMethod("6");
+>result : string
+>this.protectedStaticMethod("6") : string
+>this.protectedStaticMethod : StaticInner
+>this : typeof ProtectedMethodProbe
+>protectedStaticMethod : StaticInner
+>"6" : "6"
+
+    return result;
+>result : string
+  }
+
+  probeProtected(): string {
+>probeProtected : () => string
+
+    const result: string = this.protectedMethod("2");
+>result : string
+>this.protectedMethod("2") : string
+>this.protectedMethod : InstanceReplacement<StandardMethodDecoratorStaticAndPrivateRuntime>
+>this : this
+>protectedMethod : InstanceReplacement<StandardMethodDecoratorStaticAndPrivateRuntime>
+>"2" : "2"
+
+    return result;
+>result : string
+  }
+}
+
+const protectedProbe = new ProtectedMethodProbe();
+>protectedProbe : ProtectedMethodProbe
+>new ProtectedMethodProbe() : ProtectedMethodProbe
+>ProtectedMethodProbe : typeof ProtectedMethodProbe
+
+const privateProbe = new StandardMethodDecoratorStaticAndPrivateRuntime();
+>privateProbe : StandardMethodDecoratorStaticAndPrivateRuntime
+>new StandardMethodDecoratorStaticAndPrivateRuntime() : StandardMethodDecoratorStaticAndPrivateRuntime
+>StandardMethodDecoratorStaticAndPrivateRuntime : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+
+export const staticResult: string =
+>staticResult : string
+
+  StandardMethodDecoratorStaticAndPrivateRuntime.staticMethod(true);
+>StandardMethodDecoratorStaticAndPrivateRuntime.staticMethod(true) : string
+>StandardMethodDecoratorStaticAndPrivateRuntime.staticMethod : StaticOuter
+>StandardMethodDecoratorStaticAndPrivateRuntime : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+>staticMethod : StaticOuter
+>true : true
+
+export const protectedResult: string = protectedProbe.probeProtected();
+>protectedResult : string
+>protectedProbe.probeProtected() : string
+>protectedProbe.probeProtected : () => string
+>protectedProbe : ProtectedMethodProbe
+>probeProtected : () => string
+
+export const typeScriptPrivateResult: string = privateProbe.probeTypeScriptPrivate();
+>typeScriptPrivateResult : string
+>privateProbe.probeTypeScriptPrivate() : string
+>privateProbe.probeTypeScriptPrivate : () => string
+>privateProbe : StandardMethodDecoratorStaticAndPrivateRuntime
+>probeTypeScriptPrivate : () => string
+
+export const hashPrivateResult: string = privateProbe.probeHashPrivate();
+>hashPrivateResult : string
+>privateProbe.probeHashPrivate() : string
+>privateProbe.probeHashPrivate : () => string
+>privateProbe : StandardMethodDecoratorStaticAndPrivateRuntime
+>probeHashPrivate : () => string
+
+const protectedStaticResult: string = ProtectedMethodProbe.probeProtectedStatic();
+>protectedStaticResult : string
+>ProtectedMethodProbe.probeProtectedStatic() : string
+>ProtectedMethodProbe.probeProtectedStatic : () => string
+>ProtectedMethodProbe : typeof ProtectedMethodProbe
+>probeProtectedStatic : () => string
+
+const typeScriptPrivateStaticResult: string =
+>typeScriptPrivateStaticResult : string
+
+  StandardMethodDecoratorStaticAndPrivateRuntime.probeTypeScriptPrivateStatic();
+>StandardMethodDecoratorStaticAndPrivateRuntime.probeTypeScriptPrivateStatic() : string
+>StandardMethodDecoratorStaticAndPrivateRuntime.probeTypeScriptPrivateStatic : () => string
+>StandardMethodDecoratorStaticAndPrivateRuntime : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+>probeTypeScriptPrivateStatic : () => string
+
+const hashPrivateStaticResult: string =
+>hashPrivateStaticResult : string
+
+  StandardMethodDecoratorStaticAndPrivateRuntime.probeHashPrivateStatic();
+>StandardMethodDecoratorStaticAndPrivateRuntime.probeHashPrivateStatic() : string
+>StandardMethodDecoratorStaticAndPrivateRuntime.probeHashPrivateStatic : () => string
+>StandardMethodDecoratorStaticAndPrivateRuntime : typeof StandardMethodDecoratorStaticAndPrivateRuntime
+>probeHashPrivateStatic : () => string
+
+export default function standardMethodDecoratorStaticAndPrivateRuntime(): string {
+>standardMethodDecoratorStaticAndPrivateRuntime : () => string
+
+  return [
+>[    staticResult,    protectedResult,    typeScriptPrivateResult,    hashPrivateResult,    protectedStaticResult,    typeScriptPrivateStaticResult,    hashPrivateStaticResult,  ].join("|") : string
+>[    staticResult,    protectedResult,    typeScriptPrivateResult,    hashPrivateResult,    protectedStaticResult,    typeScriptPrivateStaticResult,    hashPrivateStaticResult,  ].join : (separator?: string) => string
+>[    staticResult,    protectedResult,    typeScriptPrivateResult,    hashPrivateResult,    protectedStaticResult,    typeScriptPrivateStaticResult,    hashPrivateStaticResult,  ] : string[]
+
+    staticResult,
+>staticResult : string
+
+    protectedResult,
+>protectedResult : string
+
+    typeScriptPrivateResult,
+>typeScriptPrivateResult : string
+
+    hashPrivateResult,
+>hashPrivateResult : string
+
+    protectedStaticResult,
+>protectedStaticResult : string
+
+    typeScriptPrivateStaticResult,
+>typeScriptPrivateStaticResult : string
+
+    hashPrivateStaticResult,
+>hashPrivateStaticResult : string
+
+  ].join("|");
+>join : (separator?: string) => string
+>"|" : "|"
+}
+
