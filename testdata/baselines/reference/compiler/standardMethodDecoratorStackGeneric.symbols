@@ -1,0 +1,121 @@
+//// [tests/cases/compiler/standardMethodDecoratorStackGeneric.ts] ////
+
+=== standardMethodDecoratorStackGeneric.ts ===
+type OriginalGenericCallable = <Value>(value: Value) => Value;
+>OriginalGenericCallable : Symbol(OriginalGenericCallable, Decl(standardMethodDecoratorStackGeneric.ts, 0, 0))
+>Value : Symbol(Value, Decl(standardMethodDecoratorStackGeneric.ts, 0, 32))
+>value : Symbol(value, Decl(standardMethodDecoratorStackGeneric.ts, 0, 39))
+>Value : Symbol(Value, Decl(standardMethodDecoratorStackGeneric.ts, 0, 32))
+>Value : Symbol(Value, Decl(standardMethodDecoratorStackGeneric.ts, 0, 32))
+
+type InnerGenericCallable = <Value>(value: readonly Value[]) => Value | undefined;
+>InnerGenericCallable : Symbol(InnerGenericCallable, Decl(standardMethodDecoratorStackGeneric.ts, 0, 62))
+>Value : Symbol(Value, Decl(standardMethodDecoratorStackGeneric.ts, 1, 29))
+>value : Symbol(value, Decl(standardMethodDecoratorStackGeneric.ts, 1, 36))
+>Value : Symbol(Value, Decl(standardMethodDecoratorStackGeneric.ts, 1, 29))
+>Value : Symbol(Value, Decl(standardMethodDecoratorStackGeneric.ts, 1, 29))
+
+type ReplacementGenericCallable = <Value>(value: { readonly value: Value }) => Value;
+>ReplacementGenericCallable : Symbol(ReplacementGenericCallable, Decl(standardMethodDecoratorStackGeneric.ts, 1, 82))
+>Value : Symbol(Value, Decl(standardMethodDecoratorStackGeneric.ts, 2, 35))
+>value : Symbol(value, Decl(standardMethodDecoratorStackGeneric.ts, 2, 42))
+>value : Symbol(value, Decl(standardMethodDecoratorStackGeneric.ts, 2, 50))
+>Value : Symbol(Value, Decl(standardMethodDecoratorStackGeneric.ts, 2, 35))
+>Value : Symbol(Value, Decl(standardMethodDecoratorStackGeneric.ts, 2, 35))
+
+function innerGenericDecorator<This>(
+>innerGenericDecorator : Symbol(innerGenericDecorator, Decl(standardMethodDecoratorStackGeneric.ts, 2, 85))
+>This : Symbol(This, Decl(standardMethodDecoratorStackGeneric.ts, 4, 31))
+
+  value: OriginalGenericCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorStackGeneric.ts, 4, 37))
+>OriginalGenericCallable : Symbol(OriginalGenericCallable, Decl(standardMethodDecoratorStackGeneric.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalGenericCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorStackGeneric.ts, 5, 33))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorStackGeneric.ts, 4, 31))
+>OriginalGenericCallable : Symbol(OriginalGenericCallable, Decl(standardMethodDecoratorStackGeneric.ts, 0, 0))
+
+): InnerGenericCallable {
+>InnerGenericCallable : Symbol(InnerGenericCallable, Decl(standardMethodDecoratorStackGeneric.ts, 0, 62))
+
+  return (value) => value[0];
+>value : Symbol(value, Decl(standardMethodDecoratorStackGeneric.ts, 8, 10))
+>value : Symbol(value, Decl(standardMethodDecoratorStackGeneric.ts, 8, 10))
+}
+
+function outerGenericDecorator<This>(
+>outerGenericDecorator : Symbol(outerGenericDecorator, Decl(standardMethodDecoratorStackGeneric.ts, 9, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorStackGeneric.ts, 11, 31))
+
+  value: InnerGenericCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorStackGeneric.ts, 11, 37))
+>InnerGenericCallable : Symbol(InnerGenericCallable, Decl(standardMethodDecoratorStackGeneric.ts, 0, 62))
+
+  context: ClassMethodDecoratorContext<This, InnerGenericCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorStackGeneric.ts, 12, 30))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorStackGeneric.ts, 11, 31))
+>InnerGenericCallable : Symbol(InnerGenericCallable, Decl(standardMethodDecoratorStackGeneric.ts, 0, 62))
+
+): ReplacementGenericCallable {
+>ReplacementGenericCallable : Symbol(ReplacementGenericCallable, Decl(standardMethodDecoratorStackGeneric.ts, 1, 82))
+
+  return (value) => value.value;
+>value : Symbol(value, Decl(standardMethodDecoratorStackGeneric.ts, 15, 10))
+>value.value : Symbol(value, Decl(standardMethodDecoratorStackGeneric.ts, 2, 50))
+>value : Symbol(value, Decl(standardMethodDecoratorStackGeneric.ts, 15, 10))
+>value : Symbol(value, Decl(standardMethodDecoratorStackGeneric.ts, 2, 50))
+}
+
+export class StandardMethodDecoratorStackGeneric {
+>StandardMethodDecoratorStackGeneric : Symbol(StandardMethodDecoratorStackGeneric, Decl(standardMethodDecoratorStackGeneric.ts, 16, 1))
+
+  @outerGenericDecorator
+>outerGenericDecorator : Symbol(outerGenericDecorator, Decl(standardMethodDecoratorStackGeneric.ts, 9, 1))
+
+  @innerGenericDecorator
+>innerGenericDecorator : Symbol(innerGenericDecorator, Decl(standardMethodDecoratorStackGeneric.ts, 2, 85))
+
+  method<Value>(value: Value): Value {
+>method : Symbol(StandardMethodDecoratorStackGeneric.method, Decl(standardMethodDecoratorStackGeneric.ts, 18, 50))
+>Value : Symbol(Value, Decl(standardMethodDecoratorStackGeneric.ts, 21, 9))
+>value : Symbol(value, Decl(standardMethodDecoratorStackGeneric.ts, 21, 16))
+>Value : Symbol(Value, Decl(standardMethodDecoratorStackGeneric.ts, 21, 9))
+>Value : Symbol(Value, Decl(standardMethodDecoratorStackGeneric.ts, 21, 9))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorStackGeneric.ts, 21, 16))
+  }
+}
+
+const instance = new StandardMethodDecoratorStackGeneric();
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackGeneric.ts, 26, 5))
+>StandardMethodDecoratorStackGeneric : Symbol(StandardMethodDecoratorStackGeneric, Decl(standardMethodDecoratorStackGeneric.ts, 16, 1))
+
+export const inferredString: string = instance.method({ value: "value" });
+>inferredString : Symbol(inferredString, Decl(standardMethodDecoratorStackGeneric.ts, 28, 12))
+>instance.method : Symbol(StandardMethodDecoratorStackGeneric.method, Decl(standardMethodDecoratorStackGeneric.ts, 18, 50))
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackGeneric.ts, 26, 5))
+>method : Symbol(StandardMethodDecoratorStackGeneric.method, Decl(standardMethodDecoratorStackGeneric.ts, 18, 50))
+>value : Symbol(value, Decl(standardMethodDecoratorStackGeneric.ts, 28, 55))
+
+export const inferredNumber: number = instance.method({ value: 1 });
+>inferredNumber : Symbol(inferredNumber, Decl(standardMethodDecoratorStackGeneric.ts, 29, 12))
+>instance.method : Symbol(StandardMethodDecoratorStackGeneric.method, Decl(standardMethodDecoratorStackGeneric.ts, 18, 50))
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackGeneric.ts, 26, 5))
+>method : Symbol(StandardMethodDecoratorStackGeneric.method, Decl(standardMethodDecoratorStackGeneric.ts, 18, 50))
+>value : Symbol(value, Decl(standardMethodDecoratorStackGeneric.ts, 29, 55))
+
+export const genericCallable = instance.method;
+>genericCallable : Symbol(genericCallable, Decl(standardMethodDecoratorStackGeneric.ts, 30, 12))
+>instance.method : Symbol(StandardMethodDecoratorStackGeneric.method, Decl(standardMethodDecoratorStackGeneric.ts, 18, 50))
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackGeneric.ts, 26, 5))
+>method : Symbol(StandardMethodDecoratorStackGeneric.method, Decl(standardMethodDecoratorStackGeneric.ts, 18, 50))
+
+export const extractedInferredBoolean: boolean = genericCallable({ value: true });
+>extractedInferredBoolean : Symbol(extractedInferredBoolean, Decl(standardMethodDecoratorStackGeneric.ts, 31, 12))
+>genericCallable : Symbol(genericCallable, Decl(standardMethodDecoratorStackGeneric.ts, 30, 12))
+>value : Symbol(value, Decl(standardMethodDecoratorStackGeneric.ts, 31, 66))
+

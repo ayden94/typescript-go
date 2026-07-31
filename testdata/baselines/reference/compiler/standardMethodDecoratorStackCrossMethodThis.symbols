@@ -1,0 +1,201 @@
+//// [tests/cases/compiler/standardMethodDecoratorStackCrossMethodThis.ts] ////
+
+=== standardMethodDecoratorStackCrossMethodThis.ts ===
+type FirstOriginalCallable = (value: number) => number;
+>FirstOriginalCallable : Symbol(FirstOriginalCallable, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 0, 0))
+>value : Symbol(value, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 0, 30))
+
+type FirstInnerCallable = (value: string) => boolean;
+>FirstInnerCallable : Symbol(FirstInnerCallable, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 0, 55))
+>value : Symbol(value, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 1, 27))
+
+type FirstFinalCallable = (value: Date) => "first";
+>FirstFinalCallable : Symbol(FirstFinalCallable, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 1, 53))
+>value : Symbol(value, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 2, 27))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+type SecondOriginalCallable = (value: boolean) => boolean;
+>SecondOriginalCallable : Symbol(SecondOriginalCallable, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 2, 51))
+>value : Symbol(value, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 3, 31))
+
+type SecondInnerCallable = (value: number) => string;
+>SecondInnerCallable : Symbol(SecondInnerCallable, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 3, 58))
+>value : Symbol(value, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 4, 28))
+
+type SecondFinalCallable = (value: { readonly id: string }) => "second";
+>SecondFinalCallable : Symbol(SecondFinalCallable, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 4, 53))
+>value : Symbol(value, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 5, 28))
+>id : Symbol(id, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 5, 36))
+
+interface RequiresOriginalFirst {
+>RequiresOriginalFirst : Symbol(RequiresOriginalFirst, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 5, 72))
+
+  first(value: number): number;
+>first : Symbol(RequiresOriginalFirst.first, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 7, 33))
+>value : Symbol(value, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 8, 8))
+}
+
+interface RequiresOriginalSecond {
+>RequiresOriginalSecond : Symbol(RequiresOriginalSecond, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 9, 1))
+
+  second(value: boolean): boolean;
+>second : Symbol(RequiresOriginalSecond.second, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 11, 34))
+>value : Symbol(value, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 12, 9))
+}
+
+function firstInnerDecorator<This extends RequiresOriginalSecond>(
+>firstInnerDecorator : Symbol(firstInnerDecorator, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 13, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 15, 29))
+>RequiresOriginalSecond : Symbol(RequiresOriginalSecond, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 9, 1))
+
+  value: FirstOriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 15, 66))
+>FirstOriginalCallable : Symbol(FirstOriginalCallable, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, FirstOriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 16, 31))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 15, 29))
+>FirstOriginalCallable : Symbol(FirstOriginalCallable, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 0, 0))
+
+): FirstInnerCallable {
+>FirstInnerCallable : Symbol(FirstInnerCallable, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 0, 55))
+
+  return (value) => value.length > 0;
+>value : Symbol(value, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 19, 10))
+>value.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 19, 10))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+}
+
+function firstOuterDecorator<This extends RequiresOriginalSecond>(
+>firstOuterDecorator : Symbol(firstOuterDecorator, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 20, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 22, 29))
+>RequiresOriginalSecond : Symbol(RequiresOriginalSecond, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 9, 1))
+
+  value: FirstInnerCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 22, 66))
+>FirstInnerCallable : Symbol(FirstInnerCallable, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 0, 55))
+
+  context: ClassMethodDecoratorContext<This, FirstInnerCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 23, 28))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 22, 29))
+>FirstInnerCallable : Symbol(FirstInnerCallable, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 0, 55))
+
+): FirstFinalCallable {
+>FirstFinalCallable : Symbol(FirstFinalCallable, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 1, 53))
+
+  return () => "first";
+}
+
+function secondInnerDecorator<This extends RequiresOriginalFirst>(
+>secondInnerDecorator : Symbol(secondInnerDecorator, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 27, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 29, 30))
+>RequiresOriginalFirst : Symbol(RequiresOriginalFirst, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 5, 72))
+
+  value: SecondOriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 29, 66))
+>SecondOriginalCallable : Symbol(SecondOriginalCallable, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 2, 51))
+
+  context: ClassMethodDecoratorContext<This, SecondOriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 30, 32))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 29, 30))
+>SecondOriginalCallable : Symbol(SecondOriginalCallable, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 2, 51))
+
+): SecondInnerCallable {
+>SecondInnerCallable : Symbol(SecondInnerCallable, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 3, 58))
+
+  return (value) => value.toString();
+>value : Symbol(value, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 33, 10))
+>value.toString : Symbol(Number.toString, Decl(lib.es5.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 33, 10))
+>toString : Symbol(Number.toString, Decl(lib.es5.d.ts, --, --))
+}
+
+function secondOuterDecorator<This extends RequiresOriginalFirst>(
+>secondOuterDecorator : Symbol(secondOuterDecorator, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 34, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 36, 30))
+>RequiresOriginalFirst : Symbol(RequiresOriginalFirst, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 5, 72))
+
+  value: SecondInnerCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 36, 66))
+>SecondInnerCallable : Symbol(SecondInnerCallable, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 3, 58))
+
+  context: ClassMethodDecoratorContext<This, SecondInnerCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 37, 29))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 36, 30))
+>SecondInnerCallable : Symbol(SecondInnerCallable, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 3, 58))
+
+): SecondFinalCallable {
+>SecondFinalCallable : Symbol(SecondFinalCallable, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 4, 53))
+
+  return () => "second";
+}
+
+export class StandardMethodDecoratorStackCrossMethodThis {
+>StandardMethodDecoratorStackCrossMethodThis : Symbol(StandardMethodDecoratorStackCrossMethodThis, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 41, 1))
+
+  @firstOuterDecorator
+>firstOuterDecorator : Symbol(firstOuterDecorator, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 20, 1))
+
+  @firstInnerDecorator
+>firstInnerDecorator : Symbol(firstInnerDecorator, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 13, 1))
+
+  first(value: number): number {
+>first : Symbol(StandardMethodDecoratorStackCrossMethodThis.first, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 43, 58))
+>value : Symbol(value, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 46, 8))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 46, 8))
+  }
+
+  @secondOuterDecorator
+>secondOuterDecorator : Symbol(secondOuterDecorator, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 34, 1))
+
+  @secondInnerDecorator
+>secondInnerDecorator : Symbol(secondInnerDecorator, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 27, 1))
+
+  second(value: boolean): boolean {
+>second : Symbol(StandardMethodDecoratorStackCrossMethodThis.second, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 48, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 52, 9))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 52, 9))
+  }
+}
+
+const instance = new StandardMethodDecoratorStackCrossMethodThis();
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 57, 5))
+>StandardMethodDecoratorStackCrossMethodThis : Symbol(StandardMethodDecoratorStackCrossMethodThis, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 41, 1))
+
+export const firstDirect: "first" = instance.first(new Date());
+>firstDirect : Symbol(firstDirect, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 59, 12))
+>instance.first : Symbol(StandardMethodDecoratorStackCrossMethodThis.first, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 43, 58))
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 57, 5))
+>first : Symbol(StandardMethodDecoratorStackCrossMethodThis.first, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 43, 58))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+export const secondDirect: "second" = instance.second({ id: "second" });
+>secondDirect : Symbol(secondDirect, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 60, 12))
+>instance.second : Symbol(StandardMethodDecoratorStackCrossMethodThis.second, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 48, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 57, 5))
+>second : Symbol(StandardMethodDecoratorStackCrossMethodThis.second, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 48, 3))
+>id : Symbol(id, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 60, 55))
+
+export const firstCallable: FirstFinalCallable = instance.first;
+>firstCallable : Symbol(firstCallable, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 61, 12))
+>FirstFinalCallable : Symbol(FirstFinalCallable, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 1, 53))
+>instance.first : Symbol(StandardMethodDecoratorStackCrossMethodThis.first, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 43, 58))
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 57, 5))
+>first : Symbol(StandardMethodDecoratorStackCrossMethodThis.first, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 43, 58))
+
+export const secondCallable: SecondFinalCallable = instance.second;
+>secondCallable : Symbol(secondCallable, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 62, 12))
+>SecondFinalCallable : Symbol(SecondFinalCallable, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 4, 53))
+>instance.second : Symbol(StandardMethodDecoratorStackCrossMethodThis.second, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 48, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 57, 5))
+>second : Symbol(StandardMethodDecoratorStackCrossMethodThis.second, Decl(standardMethodDecoratorStackCrossMethodThis.ts, 48, 3))
+

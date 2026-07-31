@@ -1,0 +1,109 @@
+//// [tests/cases/compiler/standardMethodDecoratorStackGeneric.ts] ////
+
+=== standardMethodDecoratorStackGeneric.ts ===
+type OriginalGenericCallable = <Value>(value: Value) => Value;
+>OriginalGenericCallable : OriginalGenericCallable
+>value : Value
+
+type InnerGenericCallable = <Value>(value: readonly Value[]) => Value | undefined;
+>InnerGenericCallable : InnerGenericCallable
+>value : readonly Value[]
+
+type ReplacementGenericCallable = <Value>(value: { readonly value: Value }) => Value;
+>ReplacementGenericCallable : ReplacementGenericCallable
+>value : { readonly value: Value; }
+>value : Value
+
+function innerGenericDecorator<This>(
+>innerGenericDecorator : <This>(value: OriginalGenericCallable, context: ClassMethodDecoratorContext<This, OriginalGenericCallable>) => InnerGenericCallable
+
+  value: OriginalGenericCallable,
+>value : OriginalGenericCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalGenericCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalGenericCallable>
+
+): InnerGenericCallable {
+  return (value) => value[0];
+>(value) => value[0] : <Value>(value: readonly Value[]) => Value
+>value : readonly Value[]
+>value[0] : Value
+>value : readonly Value[]
+>0 : 0
+}
+
+function outerGenericDecorator<This>(
+>outerGenericDecorator : <This>(value: InnerGenericCallable, context: ClassMethodDecoratorContext<This, InnerGenericCallable>) => ReplacementGenericCallable
+
+  value: InnerGenericCallable,
+>value : InnerGenericCallable
+
+  context: ClassMethodDecoratorContext<This, InnerGenericCallable>,
+>context : ClassMethodDecoratorContext<This, InnerGenericCallable>
+
+): ReplacementGenericCallable {
+  return (value) => value.value;
+>(value) => value.value : <Value>(value: { readonly value: Value; }) => Value
+>value : { readonly value: Value; }
+>value.value : Value
+>value : { readonly value: Value; }
+>value : Value
+}
+
+export class StandardMethodDecoratorStackGeneric {
+>StandardMethodDecoratorStackGeneric : StandardMethodDecoratorStackGeneric
+
+  @outerGenericDecorator
+>outerGenericDecorator : <This>(value: InnerGenericCallable, context: ClassMethodDecoratorContext<This, InnerGenericCallable>) => ReplacementGenericCallable
+
+  @innerGenericDecorator
+>innerGenericDecorator : <This>(value: OriginalGenericCallable, context: ClassMethodDecoratorContext<This, OriginalGenericCallable>) => InnerGenericCallable
+
+  method<Value>(value: Value): Value {
+>method : ReplacementGenericCallable
+>value : Value
+
+    return value;
+>value : Value
+  }
+}
+
+const instance = new StandardMethodDecoratorStackGeneric();
+>instance : StandardMethodDecoratorStackGeneric
+>new StandardMethodDecoratorStackGeneric() : StandardMethodDecoratorStackGeneric
+>StandardMethodDecoratorStackGeneric : typeof StandardMethodDecoratorStackGeneric
+
+export const inferredString: string = instance.method({ value: "value" });
+>inferredString : string
+>instance.method({ value: "value" }) : string
+>instance.method : ReplacementGenericCallable
+>instance : StandardMethodDecoratorStackGeneric
+>method : ReplacementGenericCallable
+>{ value: "value" } : { value: string; }
+>value : string
+>"value" : "value"
+
+export const inferredNumber: number = instance.method({ value: 1 });
+>inferredNumber : number
+>instance.method({ value: 1 }) : number
+>instance.method : ReplacementGenericCallable
+>instance : StandardMethodDecoratorStackGeneric
+>method : ReplacementGenericCallable
+>{ value: 1 } : { value: number; }
+>value : number
+>1 : 1
+
+export const genericCallable = instance.method;
+>genericCallable : ReplacementGenericCallable
+>instance.method : ReplacementGenericCallable
+>instance : StandardMethodDecoratorStackGeneric
+>method : ReplacementGenericCallable
+
+export const extractedInferredBoolean: boolean = genericCallable({ value: true });
+>extractedInferredBoolean : boolean
+>genericCallable({ value: true }) : boolean
+>genericCallable : ReplacementGenericCallable
+>{ value: true } : { value: true; }
+>value : true
+>true : true
+

@@ -1,0 +1,177 @@
+//// [tests/cases/compiler/standardMethodDecoratorStackCrossMethodThis.ts] ////
+
+=== standardMethodDecoratorStackCrossMethodThis.ts ===
+type FirstOriginalCallable = (value: number) => number;
+>FirstOriginalCallable : FirstOriginalCallable
+>value : number
+
+type FirstInnerCallable = (value: string) => boolean;
+>FirstInnerCallable : FirstInnerCallable
+>value : string
+
+type FirstFinalCallable = (value: Date) => "first";
+>FirstFinalCallable : FirstFinalCallable
+>value : Date
+
+type SecondOriginalCallable = (value: boolean) => boolean;
+>SecondOriginalCallable : SecondOriginalCallable
+>value : boolean
+
+type SecondInnerCallable = (value: number) => string;
+>SecondInnerCallable : SecondInnerCallable
+>value : number
+
+type SecondFinalCallable = (value: { readonly id: string }) => "second";
+>SecondFinalCallable : SecondFinalCallable
+>value : { readonly id: string; }
+>id : string
+
+interface RequiresOriginalFirst {
+  first(value: number): number;
+>first : (value: number) => number
+>value : number
+}
+
+interface RequiresOriginalSecond {
+  second(value: boolean): boolean;
+>second : (value: boolean) => boolean
+>value : boolean
+}
+
+function firstInnerDecorator<This extends RequiresOriginalSecond>(
+>firstInnerDecorator : <This extends RequiresOriginalSecond>(value: FirstOriginalCallable, context: ClassMethodDecoratorContext<This, FirstOriginalCallable>) => FirstInnerCallable
+
+  value: FirstOriginalCallable,
+>value : FirstOriginalCallable
+
+  context: ClassMethodDecoratorContext<This, FirstOriginalCallable>,
+>context : ClassMethodDecoratorContext<This, FirstOriginalCallable>
+
+): FirstInnerCallable {
+  return (value) => value.length > 0;
+>(value) => value.length > 0 : (value: string) => boolean
+>value : string
+>value.length > 0 : boolean
+>value.length : number
+>value : string
+>length : number
+>0 : 0
+}
+
+function firstOuterDecorator<This extends RequiresOriginalSecond>(
+>firstOuterDecorator : <This extends RequiresOriginalSecond>(value: FirstInnerCallable, context: ClassMethodDecoratorContext<This, FirstInnerCallable>) => FirstFinalCallable
+
+  value: FirstInnerCallable,
+>value : FirstInnerCallable
+
+  context: ClassMethodDecoratorContext<This, FirstInnerCallable>,
+>context : ClassMethodDecoratorContext<This, FirstInnerCallable>
+
+): FirstFinalCallable {
+  return () => "first";
+>() => "first" : () => "first"
+>"first" : "first"
+}
+
+function secondInnerDecorator<This extends RequiresOriginalFirst>(
+>secondInnerDecorator : <This extends RequiresOriginalFirst>(value: SecondOriginalCallable, context: ClassMethodDecoratorContext<This, SecondOriginalCallable>) => SecondInnerCallable
+
+  value: SecondOriginalCallable,
+>value : SecondOriginalCallable
+
+  context: ClassMethodDecoratorContext<This, SecondOriginalCallable>,
+>context : ClassMethodDecoratorContext<This, SecondOriginalCallable>
+
+): SecondInnerCallable {
+  return (value) => value.toString();
+>(value) => value.toString() : (value: number) => string
+>value : number
+>value.toString() : string
+>value.toString : (radix?: number) => string
+>value : number
+>toString : (radix?: number) => string
+}
+
+function secondOuterDecorator<This extends RequiresOriginalFirst>(
+>secondOuterDecorator : <This extends RequiresOriginalFirst>(value: SecondInnerCallable, context: ClassMethodDecoratorContext<This, SecondInnerCallable>) => SecondFinalCallable
+
+  value: SecondInnerCallable,
+>value : SecondInnerCallable
+
+  context: ClassMethodDecoratorContext<This, SecondInnerCallable>,
+>context : ClassMethodDecoratorContext<This, SecondInnerCallable>
+
+): SecondFinalCallable {
+  return () => "second";
+>() => "second" : () => "second"
+>"second" : "second"
+}
+
+export class StandardMethodDecoratorStackCrossMethodThis {
+>StandardMethodDecoratorStackCrossMethodThis : StandardMethodDecoratorStackCrossMethodThis
+
+  @firstOuterDecorator
+>firstOuterDecorator : <This extends RequiresOriginalSecond>(value: FirstInnerCallable, context: ClassMethodDecoratorContext<This, FirstInnerCallable>) => FirstFinalCallable
+
+  @firstInnerDecorator
+>firstInnerDecorator : <This extends RequiresOriginalSecond>(value: FirstOriginalCallable, context: ClassMethodDecoratorContext<This, FirstOriginalCallable>) => FirstInnerCallable
+
+  first(value: number): number {
+>first : FirstFinalCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @secondOuterDecorator
+>secondOuterDecorator : <This extends RequiresOriginalFirst>(value: SecondInnerCallable, context: ClassMethodDecoratorContext<This, SecondInnerCallable>) => SecondFinalCallable
+
+  @secondInnerDecorator
+>secondInnerDecorator : <This extends RequiresOriginalFirst>(value: SecondOriginalCallable, context: ClassMethodDecoratorContext<This, SecondOriginalCallable>) => SecondInnerCallable
+
+  second(value: boolean): boolean {
+>second : SecondFinalCallable
+>value : boolean
+
+    return value;
+>value : boolean
+  }
+}
+
+const instance = new StandardMethodDecoratorStackCrossMethodThis();
+>instance : StandardMethodDecoratorStackCrossMethodThis
+>new StandardMethodDecoratorStackCrossMethodThis() : StandardMethodDecoratorStackCrossMethodThis
+>StandardMethodDecoratorStackCrossMethodThis : typeof StandardMethodDecoratorStackCrossMethodThis
+
+export const firstDirect: "first" = instance.first(new Date());
+>firstDirect : "first"
+>instance.first(new Date()) : "first"
+>instance.first : FirstFinalCallable
+>instance : StandardMethodDecoratorStackCrossMethodThis
+>first : FirstFinalCallable
+>new Date() : Date
+>Date : DateConstructor
+
+export const secondDirect: "second" = instance.second({ id: "second" });
+>secondDirect : "second"
+>instance.second({ id: "second" }) : "second"
+>instance.second : SecondFinalCallable
+>instance : StandardMethodDecoratorStackCrossMethodThis
+>second : SecondFinalCallable
+>{ id: "second" } : { id: string; }
+>id : string
+>"second" : "second"
+
+export const firstCallable: FirstFinalCallable = instance.first;
+>firstCallable : FirstFinalCallable
+>instance.first : FirstFinalCallable
+>instance : StandardMethodDecoratorStackCrossMethodThis
+>first : FirstFinalCallable
+
+export const secondCallable: SecondFinalCallable = instance.second;
+>secondCallable : SecondFinalCallable
+>instance.second : SecondFinalCallable
+>instance : StandardMethodDecoratorStackCrossMethodThis
+>second : SecondFinalCallable
+

@@ -1,0 +1,426 @@
+//// [tests/cases/compiler/standardMethodDecoratorStackComposition.ts] ////
+
+=== standardMethodDecoratorStackComposition.ts ===
+type OriginalCallable = (value: number) => number;
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorStackComposition.ts, 0, 0))
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 0, 25))
+
+type InnerCallable = (value: string) => boolean;
+>InnerCallable : Symbol(InnerCallable, Decl(standardMethodDecoratorStackComposition.ts, 0, 50))
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 1, 22))
+
+type OuterCallable = (value: Date) => "outer";
+>OuterCallable : Symbol(OuterCallable, Decl(standardMethodDecoratorStackComposition.ts, 1, 48))
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 2, 22))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+type OptionalCallable = (value?: string) => number;
+>OptionalCallable : Symbol(OptionalCallable, Decl(standardMethodDecoratorStackComposition.ts, 2, 46))
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 3, 25))
+
+type NumberCallable = () => number;
+>NumberCallable : Symbol(NumberCallable, Decl(standardMethodDecoratorStackComposition.ts, 3, 51))
+
+type SingletonCallable = () => 1;
+>SingletonCallable : Symbol(SingletonCallable, Decl(standardMethodDecoratorStackComposition.ts, 4, 35))
+
+type ExplicitThisOriginal = (
+>ExplicitThisOriginal : Symbol(ExplicitThisOriginal, Decl(standardMethodDecoratorStackComposition.ts, 5, 33))
+
+  this: StandardMethodDecoratorStackComposition,
+>this : Symbol(this, Decl(standardMethodDecoratorStackComposition.ts, 6, 29))
+>StandardMethodDecoratorStackComposition : Symbol(StandardMethodDecoratorStackComposition, Decl(standardMethodDecoratorStackComposition.ts, 82, 1))
+
+  value: number,
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 7, 48))
+
+) => number;
+type ExplicitThisInner = (
+>ExplicitThisInner : Symbol(ExplicitThisInner, Decl(standardMethodDecoratorStackComposition.ts, 9, 12))
+
+  this: StandardMethodDecoratorStackComposition,
+>this : Symbol(this, Decl(standardMethodDecoratorStackComposition.ts, 10, 26))
+>StandardMethodDecoratorStackComposition : Symbol(StandardMethodDecoratorStackComposition, Decl(standardMethodDecoratorStackComposition.ts, 82, 1))
+
+  value: string,
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 11, 48))
+
+) => boolean;
+type ExplicitThisOuter = (
+>ExplicitThisOuter : Symbol(ExplicitThisOuter, Decl(standardMethodDecoratorStackComposition.ts, 13, 13))
+
+  this: StandardMethodDecoratorStackComposition,
+>this : Symbol(this, Decl(standardMethodDecoratorStackComposition.ts, 14, 26))
+>StandardMethodDecoratorStackComposition : Symbol(StandardMethodDecoratorStackComposition, Decl(standardMethodDecoratorStackComposition.ts, 82, 1))
+
+  value: Date,
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 15, 48))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+) => "explicit";
+
+function innerCallableDecorator<This>(
+>innerCallableDecorator : Symbol(innerCallableDecorator, Decl(standardMethodDecoratorStackComposition.ts, 17, 16))
+>This : Symbol(This, Decl(standardMethodDecoratorStackComposition.ts, 19, 32))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 19, 38))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorStackComposition.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorStackComposition.ts, 20, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorStackComposition.ts, 19, 32))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorStackComposition.ts, 0, 0))
+
+): InnerCallable {
+>InnerCallable : Symbol(InnerCallable, Decl(standardMethodDecoratorStackComposition.ts, 0, 50))
+
+  return (value) => value.length > 0;
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 23, 10))
+>value.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 23, 10))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+}
+
+function outerCallableDecorator<This>(
+>outerCallableDecorator : Symbol(outerCallableDecorator, Decl(standardMethodDecoratorStackComposition.ts, 24, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorStackComposition.ts, 26, 32))
+
+  value: InnerCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 26, 38))
+>InnerCallable : Symbol(InnerCallable, Decl(standardMethodDecoratorStackComposition.ts, 0, 50))
+
+  context: ClassMethodDecoratorContext<This, InnerCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorStackComposition.ts, 27, 23))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorStackComposition.ts, 26, 32))
+>InnerCallable : Symbol(InnerCallable, Decl(standardMethodDecoratorStackComposition.ts, 0, 50))
+
+): OuterCallable {
+>OuterCallable : Symbol(OuterCallable, Decl(standardMethodDecoratorStackComposition.ts, 1, 48))
+
+  return () => "outer";
+}
+
+function voidOuterDecorator<This>(
+>voidOuterDecorator : Symbol(voidOuterDecorator, Decl(standardMethodDecoratorStackComposition.ts, 31, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorStackComposition.ts, 33, 28))
+
+  value: InnerCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 33, 34))
+>InnerCallable : Symbol(InnerCallable, Decl(standardMethodDecoratorStackComposition.ts, 0, 50))
+
+  context: ClassMethodDecoratorContext<This, InnerCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorStackComposition.ts, 34, 23))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorStackComposition.ts, 33, 28))
+>InnerCallable : Symbol(InnerCallable, Decl(standardMethodDecoratorStackComposition.ts, 0, 50))
+
+): void {
+}
+
+function undefinedInnerDecorator<This>(
+>undefinedInnerDecorator : Symbol(undefinedInnerDecorator, Decl(standardMethodDecoratorStackComposition.ts, 37, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorStackComposition.ts, 39, 33))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 39, 39))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorStackComposition.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorStackComposition.ts, 40, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorStackComposition.ts, 39, 33))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorStackComposition.ts, 0, 0))
+
+): undefined {
+  return undefined;
+>undefined : Symbol(undefined)
+}
+
+function optionalOuterDecorator<This>(
+>optionalOuterDecorator : Symbol(optionalOuterDecorator, Decl(standardMethodDecoratorStackComposition.ts, 44, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorStackComposition.ts, 46, 32))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 46, 38))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorStackComposition.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorStackComposition.ts, 47, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorStackComposition.ts, 46, 32))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorStackComposition.ts, 0, 0))
+
+): OptionalCallable {
+>OptionalCallable : Symbol(OptionalCallable, Decl(standardMethodDecoratorStackComposition.ts, 2, 46))
+
+  return (value) => value?.length ?? 0;
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 50, 10))
+>value?.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 50, 10))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+}
+
+function strictInnerDecorator<This>(
+>strictInnerDecorator : Symbol(strictInnerDecorator, Decl(standardMethodDecoratorStackComposition.ts, 51, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorStackComposition.ts, 53, 30))
+
+  value: NumberCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 53, 36))
+>NumberCallable : Symbol(NumberCallable, Decl(standardMethodDecoratorStackComposition.ts, 3, 51))
+
+  context: ClassMethodDecoratorContext<This, NumberCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorStackComposition.ts, 54, 24))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorStackComposition.ts, 53, 30))
+>NumberCallable : Symbol(NumberCallable, Decl(standardMethodDecoratorStackComposition.ts, 3, 51))
+
+): SingletonCallable {
+>SingletonCallable : Symbol(SingletonCallable, Decl(standardMethodDecoratorStackComposition.ts, 4, 35))
+
+  return () => 1;
+}
+
+function voidStrictOuterDecorator<This>(
+>voidStrictOuterDecorator : Symbol(voidStrictOuterDecorator, Decl(standardMethodDecoratorStackComposition.ts, 58, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorStackComposition.ts, 60, 34))
+
+  value: SingletonCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 60, 40))
+>SingletonCallable : Symbol(SingletonCallable, Decl(standardMethodDecoratorStackComposition.ts, 4, 35))
+
+  context: ClassMethodDecoratorContext<This, SingletonCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorStackComposition.ts, 61, 27))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorStackComposition.ts, 60, 34))
+>SingletonCallable : Symbol(SingletonCallable, Decl(standardMethodDecoratorStackComposition.ts, 4, 35))
+
+): void {
+}
+
+function explicitThisInnerDecorator(
+>explicitThisInnerDecorator : Symbol(explicitThisInnerDecorator, Decl(standardMethodDecoratorStackComposition.ts, 64, 1))
+
+  value: ExplicitThisOriginal,
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 66, 36))
+>ExplicitThisOriginal : Symbol(ExplicitThisOriginal, Decl(standardMethodDecoratorStackComposition.ts, 5, 33))
+
+  context: ClassMethodDecoratorContext<StandardMethodDecoratorStackComposition, ExplicitThisOriginal>,
+>context : Symbol(context, Decl(standardMethodDecoratorStackComposition.ts, 67, 30))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>StandardMethodDecoratorStackComposition : Symbol(StandardMethodDecoratorStackComposition, Decl(standardMethodDecoratorStackComposition.ts, 82, 1))
+>ExplicitThisOriginal : Symbol(ExplicitThisOriginal, Decl(standardMethodDecoratorStackComposition.ts, 5, 33))
+
+): ExplicitThisInner {
+>ExplicitThisInner : Symbol(ExplicitThisInner, Decl(standardMethodDecoratorStackComposition.ts, 9, 12))
+
+  return function (this: StandardMethodDecoratorStackComposition, value: string): boolean {
+>this : Symbol(this, Decl(standardMethodDecoratorStackComposition.ts, 70, 19))
+>StandardMethodDecoratorStackComposition : Symbol(StandardMethodDecoratorStackComposition, Decl(standardMethodDecoratorStackComposition.ts, 82, 1))
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 70, 65))
+
+    return this.marker === "explicit" && value.length > 0;
+>this.marker : Symbol(StandardMethodDecoratorStackComposition.marker, Decl(standardMethodDecoratorStackComposition.ts, 84, 54))
+>this : Symbol(this, Decl(standardMethodDecoratorStackComposition.ts, 70, 19))
+>marker : Symbol(StandardMethodDecoratorStackComposition.marker, Decl(standardMethodDecoratorStackComposition.ts, 84, 54))
+>value.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 70, 65))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+
+  };
+}
+
+function explicitThisOuterDecorator(
+>explicitThisOuterDecorator : Symbol(explicitThisOuterDecorator, Decl(standardMethodDecoratorStackComposition.ts, 73, 1))
+
+  value: ExplicitThisInner,
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 75, 36))
+>ExplicitThisInner : Symbol(ExplicitThisInner, Decl(standardMethodDecoratorStackComposition.ts, 9, 12))
+
+  context: ClassMethodDecoratorContext<StandardMethodDecoratorStackComposition, ExplicitThisInner>,
+>context : Symbol(context, Decl(standardMethodDecoratorStackComposition.ts, 76, 27))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>StandardMethodDecoratorStackComposition : Symbol(StandardMethodDecoratorStackComposition, Decl(standardMethodDecoratorStackComposition.ts, 82, 1))
+>ExplicitThisInner : Symbol(ExplicitThisInner, Decl(standardMethodDecoratorStackComposition.ts, 9, 12))
+
+): ExplicitThisOuter {
+>ExplicitThisOuter : Symbol(ExplicitThisOuter, Decl(standardMethodDecoratorStackComposition.ts, 13, 13))
+
+  return function (this: StandardMethodDecoratorStackComposition, value: Date): "explicit" {
+>this : Symbol(this, Decl(standardMethodDecoratorStackComposition.ts, 79, 19))
+>StandardMethodDecoratorStackComposition : Symbol(StandardMethodDecoratorStackComposition, Decl(standardMethodDecoratorStackComposition.ts, 82, 1))
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 79, 65))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+    return this.marker;
+>this.marker : Symbol(StandardMethodDecoratorStackComposition.marker, Decl(standardMethodDecoratorStackComposition.ts, 84, 54))
+>this : Symbol(this, Decl(standardMethodDecoratorStackComposition.ts, 79, 19))
+>marker : Symbol(StandardMethodDecoratorStackComposition.marker, Decl(standardMethodDecoratorStackComposition.ts, 84, 54))
+
+  };
+}
+
+export class StandardMethodDecoratorStackComposition {
+>StandardMethodDecoratorStackComposition : Symbol(StandardMethodDecoratorStackComposition, Decl(standardMethodDecoratorStackComposition.ts, 82, 1))
+
+  readonly marker: "explicit" = "explicit";
+>marker : Symbol(StandardMethodDecoratorStackComposition.marker, Decl(standardMethodDecoratorStackComposition.ts, 84, 54))
+
+  @outerCallableDecorator
+>outerCallableDecorator : Symbol(outerCallableDecorator, Decl(standardMethodDecoratorStackComposition.ts, 24, 1))
+
+  @innerCallableDecorator
+>innerCallableDecorator : Symbol(innerCallableDecorator, Decl(standardMethodDecoratorStackComposition.ts, 17, 16))
+
+  composed(value: number): number {
+>composed : Symbol(StandardMethodDecoratorStackComposition.composed, Decl(standardMethodDecoratorStackComposition.ts, 85, 43))
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 89, 11))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 89, 11))
+  }
+
+  @voidOuterDecorator
+>voidOuterDecorator : Symbol(voidOuterDecorator, Decl(standardMethodDecoratorStackComposition.ts, 31, 1))
+
+  @innerCallableDecorator
+>innerCallableDecorator : Symbol(innerCallableDecorator, Decl(standardMethodDecoratorStackComposition.ts, 17, 16))
+
+  voidPreservesInner(value: number): number {
+>voidPreservesInner : Symbol(StandardMethodDecoratorStackComposition.voidPreservesInner, Decl(standardMethodDecoratorStackComposition.ts, 91, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 95, 21))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 95, 21))
+  }
+
+  @optionalOuterDecorator
+>optionalOuterDecorator : Symbol(optionalOuterDecorator, Decl(standardMethodDecoratorStackComposition.ts, 44, 1))
+
+  @undefinedInnerDecorator
+>undefinedInnerDecorator : Symbol(undefinedInnerDecorator, Decl(standardMethodDecoratorStackComposition.ts, 37, 1))
+
+  optionalParameter(value: number): number {
+>optionalParameter : Symbol(StandardMethodDecoratorStackComposition.optionalParameter, Decl(standardMethodDecoratorStackComposition.ts, 97, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 101, 20))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 101, 20))
+  }
+
+  @voidStrictOuterDecorator
+>voidStrictOuterDecorator : Symbol(voidStrictOuterDecorator, Decl(standardMethodDecoratorStackComposition.ts, 58, 1))
+
+  @strictInnerDecorator
+>strictInnerDecorator : Symbol(strictInnerDecorator, Decl(standardMethodDecoratorStackComposition.ts, 51, 1))
+
+  strictSubtype(): number {
+>strictSubtype : Symbol(StandardMethodDecoratorStackComposition.strictSubtype, Decl(standardMethodDecoratorStackComposition.ts, 103, 3))
+
+    return 0;
+  }
+
+  @explicitThisOuterDecorator
+>explicitThisOuterDecorator : Symbol(explicitThisOuterDecorator, Decl(standardMethodDecoratorStackComposition.ts, 73, 1))
+
+  @explicitThisInnerDecorator
+>explicitThisInnerDecorator : Symbol(explicitThisInnerDecorator, Decl(standardMethodDecoratorStackComposition.ts, 64, 1))
+
+  explicitThis(this: StandardMethodDecoratorStackComposition, value: number): number {
+>explicitThis : Symbol(StandardMethodDecoratorStackComposition.explicitThis, Decl(standardMethodDecoratorStackComposition.ts, 109, 3))
+>this : Symbol(this, Decl(standardMethodDecoratorStackComposition.ts, 113, 15))
+>StandardMethodDecoratorStackComposition : Symbol(StandardMethodDecoratorStackComposition, Decl(standardMethodDecoratorStackComposition.ts, 82, 1))
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 113, 61))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorStackComposition.ts, 113, 61))
+  }
+}
+
+const instance = new StandardMethodDecoratorStackComposition();
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackComposition.ts, 118, 5))
+>StandardMethodDecoratorStackComposition : Symbol(StandardMethodDecoratorStackComposition, Decl(standardMethodDecoratorStackComposition.ts, 82, 1))
+
+export const composedDirect: "outer" = instance.composed(new Date());
+>composedDirect : Symbol(composedDirect, Decl(standardMethodDecoratorStackComposition.ts, 120, 12))
+>instance.composed : Symbol(StandardMethodDecoratorStackComposition.composed, Decl(standardMethodDecoratorStackComposition.ts, 85, 43))
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackComposition.ts, 118, 5))
+>composed : Symbol(StandardMethodDecoratorStackComposition.composed, Decl(standardMethodDecoratorStackComposition.ts, 85, 43))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+export const voidPreservesInnerDirect: boolean = instance.voidPreservesInner("value");
+>voidPreservesInnerDirect : Symbol(voidPreservesInnerDirect, Decl(standardMethodDecoratorStackComposition.ts, 121, 12))
+>instance.voidPreservesInner : Symbol(StandardMethodDecoratorStackComposition.voidPreservesInner, Decl(standardMethodDecoratorStackComposition.ts, 91, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackComposition.ts, 118, 5))
+>voidPreservesInner : Symbol(StandardMethodDecoratorStackComposition.voidPreservesInner, Decl(standardMethodDecoratorStackComposition.ts, 91, 3))
+
+export const optionalParameterWithoutArgument: number = instance.optionalParameter();
+>optionalParameterWithoutArgument : Symbol(optionalParameterWithoutArgument, Decl(standardMethodDecoratorStackComposition.ts, 122, 12))
+>instance.optionalParameter : Symbol(StandardMethodDecoratorStackComposition.optionalParameter, Decl(standardMethodDecoratorStackComposition.ts, 97, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackComposition.ts, 118, 5))
+>optionalParameter : Symbol(StandardMethodDecoratorStackComposition.optionalParameter, Decl(standardMethodDecoratorStackComposition.ts, 97, 3))
+
+export const optionalParameterWithArgument: number = instance.optionalParameter("value");
+>optionalParameterWithArgument : Symbol(optionalParameterWithArgument, Decl(standardMethodDecoratorStackComposition.ts, 123, 12))
+>instance.optionalParameter : Symbol(StandardMethodDecoratorStackComposition.optionalParameter, Decl(standardMethodDecoratorStackComposition.ts, 97, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackComposition.ts, 118, 5))
+>optionalParameter : Symbol(StandardMethodDecoratorStackComposition.optionalParameter, Decl(standardMethodDecoratorStackComposition.ts, 97, 3))
+
+export const strictSubtypeDirect: 1 = instance.strictSubtype();
+>strictSubtypeDirect : Symbol(strictSubtypeDirect, Decl(standardMethodDecoratorStackComposition.ts, 124, 12))
+>instance.strictSubtype : Symbol(StandardMethodDecoratorStackComposition.strictSubtype, Decl(standardMethodDecoratorStackComposition.ts, 103, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackComposition.ts, 118, 5))
+>strictSubtype : Symbol(StandardMethodDecoratorStackComposition.strictSubtype, Decl(standardMethodDecoratorStackComposition.ts, 103, 3))
+
+export const explicitThisDirect: "explicit" = instance.explicitThis(new Date());
+>explicitThisDirect : Symbol(explicitThisDirect, Decl(standardMethodDecoratorStackComposition.ts, 125, 12))
+>instance.explicitThis : Symbol(StandardMethodDecoratorStackComposition.explicitThis, Decl(standardMethodDecoratorStackComposition.ts, 109, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackComposition.ts, 118, 5))
+>explicitThis : Symbol(StandardMethodDecoratorStackComposition.explicitThis, Decl(standardMethodDecoratorStackComposition.ts, 109, 3))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+export const composedCallable: OuterCallable = instance.composed;
+>composedCallable : Symbol(composedCallable, Decl(standardMethodDecoratorStackComposition.ts, 127, 12))
+>OuterCallable : Symbol(OuterCallable, Decl(standardMethodDecoratorStackComposition.ts, 1, 48))
+>instance.composed : Symbol(StandardMethodDecoratorStackComposition.composed, Decl(standardMethodDecoratorStackComposition.ts, 85, 43))
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackComposition.ts, 118, 5))
+>composed : Symbol(StandardMethodDecoratorStackComposition.composed, Decl(standardMethodDecoratorStackComposition.ts, 85, 43))
+
+export const voidPreservesInnerCallable: InnerCallable = instance.voidPreservesInner;
+>voidPreservesInnerCallable : Symbol(voidPreservesInnerCallable, Decl(standardMethodDecoratorStackComposition.ts, 128, 12))
+>InnerCallable : Symbol(InnerCallable, Decl(standardMethodDecoratorStackComposition.ts, 0, 50))
+>instance.voidPreservesInner : Symbol(StandardMethodDecoratorStackComposition.voidPreservesInner, Decl(standardMethodDecoratorStackComposition.ts, 91, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackComposition.ts, 118, 5))
+>voidPreservesInner : Symbol(StandardMethodDecoratorStackComposition.voidPreservesInner, Decl(standardMethodDecoratorStackComposition.ts, 91, 3))
+
+export const optionalParameterCallable: OptionalCallable = instance.optionalParameter;
+>optionalParameterCallable : Symbol(optionalParameterCallable, Decl(standardMethodDecoratorStackComposition.ts, 129, 12))
+>OptionalCallable : Symbol(OptionalCallable, Decl(standardMethodDecoratorStackComposition.ts, 2, 46))
+>instance.optionalParameter : Symbol(StandardMethodDecoratorStackComposition.optionalParameter, Decl(standardMethodDecoratorStackComposition.ts, 97, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackComposition.ts, 118, 5))
+>optionalParameter : Symbol(StandardMethodDecoratorStackComposition.optionalParameter, Decl(standardMethodDecoratorStackComposition.ts, 97, 3))
+
+export const strictSubtypeCallable: SingletonCallable = instance.strictSubtype;
+>strictSubtypeCallable : Symbol(strictSubtypeCallable, Decl(standardMethodDecoratorStackComposition.ts, 130, 12))
+>SingletonCallable : Symbol(SingletonCallable, Decl(standardMethodDecoratorStackComposition.ts, 4, 35))
+>instance.strictSubtype : Symbol(StandardMethodDecoratorStackComposition.strictSubtype, Decl(standardMethodDecoratorStackComposition.ts, 103, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackComposition.ts, 118, 5))
+>strictSubtype : Symbol(StandardMethodDecoratorStackComposition.strictSubtype, Decl(standardMethodDecoratorStackComposition.ts, 103, 3))
+
+export const explicitThisCallable: ExplicitThisOuter = instance.explicitThis;
+>explicitThisCallable : Symbol(explicitThisCallable, Decl(standardMethodDecoratorStackComposition.ts, 131, 12))
+>ExplicitThisOuter : Symbol(ExplicitThisOuter, Decl(standardMethodDecoratorStackComposition.ts, 13, 13))
+>instance.explicitThis : Symbol(StandardMethodDecoratorStackComposition.explicitThis, Decl(standardMethodDecoratorStackComposition.ts, 109, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackComposition.ts, 118, 5))
+>explicitThis : Symbol(StandardMethodDecoratorStackComposition.explicitThis, Decl(standardMethodDecoratorStackComposition.ts, 109, 3))
+
+export const extractedExplicitThisCall: "explicit" = explicitThisCallable.call(instance, new Date());
+>extractedExplicitThisCall : Symbol(extractedExplicitThisCall, Decl(standardMethodDecoratorStackComposition.ts, 132, 12))
+>explicitThisCallable.call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>explicitThisCallable : Symbol(explicitThisCallable, Decl(standardMethodDecoratorStackComposition.ts, 131, 12))
+>call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackComposition.ts, 118, 5))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+

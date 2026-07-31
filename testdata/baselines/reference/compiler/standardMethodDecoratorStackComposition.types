@@ -1,0 +1,389 @@
+//// [tests/cases/compiler/standardMethodDecoratorStackComposition.ts] ////
+
+=== standardMethodDecoratorStackComposition.ts ===
+type OriginalCallable = (value: number) => number;
+>OriginalCallable : OriginalCallable
+>value : number
+
+type InnerCallable = (value: string) => boolean;
+>InnerCallable : InnerCallable
+>value : string
+
+type OuterCallable = (value: Date) => "outer";
+>OuterCallable : OuterCallable
+>value : Date
+
+type OptionalCallable = (value?: string) => number;
+>OptionalCallable : OptionalCallable
+>value : string | undefined
+
+type NumberCallable = () => number;
+>NumberCallable : NumberCallable
+
+type SingletonCallable = () => 1;
+>SingletonCallable : SingletonCallable
+
+type ExplicitThisOriginal = (
+>ExplicitThisOriginal : ExplicitThisOriginal
+
+  this: StandardMethodDecoratorStackComposition,
+>this : StandardMethodDecoratorStackComposition
+
+  value: number,
+>value : number
+
+) => number;
+type ExplicitThisInner = (
+>ExplicitThisInner : ExplicitThisInner
+
+  this: StandardMethodDecoratorStackComposition,
+>this : StandardMethodDecoratorStackComposition
+
+  value: string,
+>value : string
+
+) => boolean;
+type ExplicitThisOuter = (
+>ExplicitThisOuter : ExplicitThisOuter
+
+  this: StandardMethodDecoratorStackComposition,
+>this : StandardMethodDecoratorStackComposition
+
+  value: Date,
+>value : Date
+
+) => "explicit";
+
+function innerCallableDecorator<This>(
+>innerCallableDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => InnerCallable
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): InnerCallable {
+  return (value) => value.length > 0;
+>(value) => value.length > 0 : (value: string) => boolean
+>value : string
+>value.length > 0 : boolean
+>value.length : number
+>value : string
+>length : number
+>0 : 0
+}
+
+function outerCallableDecorator<This>(
+>outerCallableDecorator : <This>(value: InnerCallable, context: ClassMethodDecoratorContext<This, InnerCallable>) => OuterCallable
+
+  value: InnerCallable,
+>value : InnerCallable
+
+  context: ClassMethodDecoratorContext<This, InnerCallable>,
+>context : ClassMethodDecoratorContext<This, InnerCallable>
+
+): OuterCallable {
+  return () => "outer";
+>() => "outer" : () => "outer"
+>"outer" : "outer"
+}
+
+function voidOuterDecorator<This>(
+>voidOuterDecorator : <This>(value: InnerCallable, context: ClassMethodDecoratorContext<This, InnerCallable>) => void
+
+  value: InnerCallable,
+>value : InnerCallable
+
+  context: ClassMethodDecoratorContext<This, InnerCallable>,
+>context : ClassMethodDecoratorContext<This, InnerCallable>
+
+): void {
+}
+
+function undefinedInnerDecorator<This>(
+>undefinedInnerDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => undefined
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): undefined {
+  return undefined;
+>undefined : undefined
+}
+
+function optionalOuterDecorator<This>(
+>optionalOuterDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => OptionalCallable
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): OptionalCallable {
+  return (value) => value?.length ?? 0;
+>(value) => value?.length ?? 0 : (value: string | undefined) => number
+>value : string | undefined
+>value?.length ?? 0 : number
+>value?.length : number | undefined
+>value : string | undefined
+>length : number | undefined
+>0 : 0
+}
+
+function strictInnerDecorator<This>(
+>strictInnerDecorator : <This>(value: NumberCallable, context: ClassMethodDecoratorContext<This, NumberCallable>) => SingletonCallable
+
+  value: NumberCallable,
+>value : NumberCallable
+
+  context: ClassMethodDecoratorContext<This, NumberCallable>,
+>context : ClassMethodDecoratorContext<This, NumberCallable>
+
+): SingletonCallable {
+  return () => 1;
+>() => 1 : () => 1
+>1 : 1
+}
+
+function voidStrictOuterDecorator<This>(
+>voidStrictOuterDecorator : <This>(value: SingletonCallable, context: ClassMethodDecoratorContext<This, SingletonCallable>) => void
+
+  value: SingletonCallable,
+>value : SingletonCallable
+
+  context: ClassMethodDecoratorContext<This, SingletonCallable>,
+>context : ClassMethodDecoratorContext<This, SingletonCallable>
+
+): void {
+}
+
+function explicitThisInnerDecorator(
+>explicitThisInnerDecorator : (value: ExplicitThisOriginal, context: ClassMethodDecoratorContext<StandardMethodDecoratorStackComposition, ExplicitThisOriginal>) => ExplicitThisInner
+
+  value: ExplicitThisOriginal,
+>value : ExplicitThisOriginal
+
+  context: ClassMethodDecoratorContext<StandardMethodDecoratorStackComposition, ExplicitThisOriginal>,
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorStackComposition, ExplicitThisOriginal>
+
+): ExplicitThisInner {
+  return function (this: StandardMethodDecoratorStackComposition, value: string): boolean {
+>function (this: StandardMethodDecoratorStackComposition, value: string): boolean {    return this.marker === "explicit" && value.length > 0;  } : (this: StandardMethodDecoratorStackComposition, value: string) => boolean
+>this : StandardMethodDecoratorStackComposition
+>value : string
+
+    return this.marker === "explicit" && value.length > 0;
+>this.marker === "explicit" && value.length > 0 : boolean
+>this.marker === "explicit" : boolean
+>this.marker : "explicit"
+>this : StandardMethodDecoratorStackComposition
+>marker : "explicit"
+>"explicit" : "explicit"
+>value.length > 0 : boolean
+>value.length : number
+>value : string
+>length : number
+>0 : 0
+
+  };
+}
+
+function explicitThisOuterDecorator(
+>explicitThisOuterDecorator : (value: ExplicitThisInner, context: ClassMethodDecoratorContext<StandardMethodDecoratorStackComposition, ExplicitThisInner>) => ExplicitThisOuter
+
+  value: ExplicitThisInner,
+>value : ExplicitThisInner
+
+  context: ClassMethodDecoratorContext<StandardMethodDecoratorStackComposition, ExplicitThisInner>,
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorStackComposition, ExplicitThisInner>
+
+): ExplicitThisOuter {
+  return function (this: StandardMethodDecoratorStackComposition, value: Date): "explicit" {
+>function (this: StandardMethodDecoratorStackComposition, value: Date): "explicit" {    return this.marker;  } : (this: StandardMethodDecoratorStackComposition, value: Date) => "explicit"
+>this : StandardMethodDecoratorStackComposition
+>value : Date
+
+    return this.marker;
+>this.marker : "explicit"
+>this : StandardMethodDecoratorStackComposition
+>marker : "explicit"
+
+  };
+}
+
+export class StandardMethodDecoratorStackComposition {
+>StandardMethodDecoratorStackComposition : StandardMethodDecoratorStackComposition
+
+  readonly marker: "explicit" = "explicit";
+>marker : "explicit"
+>"explicit" : "explicit"
+
+  @outerCallableDecorator
+>outerCallableDecorator : <This>(value: InnerCallable, context: ClassMethodDecoratorContext<This, InnerCallable>) => OuterCallable
+
+  @innerCallableDecorator
+>innerCallableDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => InnerCallable
+
+  composed(value: number): number {
+>composed : OuterCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @voidOuterDecorator
+>voidOuterDecorator : <This>(value: InnerCallable, context: ClassMethodDecoratorContext<This, InnerCallable>) => void
+
+  @innerCallableDecorator
+>innerCallableDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => InnerCallable
+
+  voidPreservesInner(value: number): number {
+>voidPreservesInner : InnerCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @optionalOuterDecorator
+>optionalOuterDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => OptionalCallable
+
+  @undefinedInnerDecorator
+>undefinedInnerDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => undefined
+
+  optionalParameter(value: number): number {
+>optionalParameter : OptionalCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @voidStrictOuterDecorator
+>voidStrictOuterDecorator : <This>(value: SingletonCallable, context: ClassMethodDecoratorContext<This, SingletonCallable>) => void
+
+  @strictInnerDecorator
+>strictInnerDecorator : <This>(value: NumberCallable, context: ClassMethodDecoratorContext<This, NumberCallable>) => SingletonCallable
+
+  strictSubtype(): number {
+>strictSubtype : SingletonCallable
+
+    return 0;
+>0 : 0
+  }
+
+  @explicitThisOuterDecorator
+>explicitThisOuterDecorator : (value: ExplicitThisInner, context: ClassMethodDecoratorContext<StandardMethodDecoratorStackComposition, ExplicitThisInner>) => ExplicitThisOuter
+
+  @explicitThisInnerDecorator
+>explicitThisInnerDecorator : (value: ExplicitThisOriginal, context: ClassMethodDecoratorContext<StandardMethodDecoratorStackComposition, ExplicitThisOriginal>) => ExplicitThisInner
+
+  explicitThis(this: StandardMethodDecoratorStackComposition, value: number): number {
+>explicitThis : ExplicitThisOuter
+>this : StandardMethodDecoratorStackComposition
+>value : number
+
+    return value;
+>value : number
+  }
+}
+
+const instance = new StandardMethodDecoratorStackComposition();
+>instance : StandardMethodDecoratorStackComposition
+>new StandardMethodDecoratorStackComposition() : StandardMethodDecoratorStackComposition
+>StandardMethodDecoratorStackComposition : typeof StandardMethodDecoratorStackComposition
+
+export const composedDirect: "outer" = instance.composed(new Date());
+>composedDirect : "outer"
+>instance.composed(new Date()) : "outer"
+>instance.composed : OuterCallable
+>instance : StandardMethodDecoratorStackComposition
+>composed : OuterCallable
+>new Date() : Date
+>Date : DateConstructor
+
+export const voidPreservesInnerDirect: boolean = instance.voidPreservesInner("value");
+>voidPreservesInnerDirect : boolean
+>instance.voidPreservesInner("value") : boolean
+>instance.voidPreservesInner : InnerCallable
+>instance : StandardMethodDecoratorStackComposition
+>voidPreservesInner : InnerCallable
+>"value" : "value"
+
+export const optionalParameterWithoutArgument: number = instance.optionalParameter();
+>optionalParameterWithoutArgument : number
+>instance.optionalParameter() : number
+>instance.optionalParameter : OptionalCallable
+>instance : StandardMethodDecoratorStackComposition
+>optionalParameter : OptionalCallable
+
+export const optionalParameterWithArgument: number = instance.optionalParameter("value");
+>optionalParameterWithArgument : number
+>instance.optionalParameter("value") : number
+>instance.optionalParameter : OptionalCallable
+>instance : StandardMethodDecoratorStackComposition
+>optionalParameter : OptionalCallable
+>"value" : "value"
+
+export const strictSubtypeDirect: 1 = instance.strictSubtype();
+>strictSubtypeDirect : 1
+>instance.strictSubtype() : 1
+>instance.strictSubtype : SingletonCallable
+>instance : StandardMethodDecoratorStackComposition
+>strictSubtype : SingletonCallable
+
+export const explicitThisDirect: "explicit" = instance.explicitThis(new Date());
+>explicitThisDirect : "explicit"
+>instance.explicitThis(new Date()) : "explicit"
+>instance.explicitThis : ExplicitThisOuter
+>instance : StandardMethodDecoratorStackComposition
+>explicitThis : ExplicitThisOuter
+>new Date() : Date
+>Date : DateConstructor
+
+export const composedCallable: OuterCallable = instance.composed;
+>composedCallable : OuterCallable
+>instance.composed : OuterCallable
+>instance : StandardMethodDecoratorStackComposition
+>composed : OuterCallable
+
+export const voidPreservesInnerCallable: InnerCallable = instance.voidPreservesInner;
+>voidPreservesInnerCallable : InnerCallable
+>instance.voidPreservesInner : InnerCallable
+>instance : StandardMethodDecoratorStackComposition
+>voidPreservesInner : InnerCallable
+
+export const optionalParameterCallable: OptionalCallable = instance.optionalParameter;
+>optionalParameterCallable : OptionalCallable
+>instance.optionalParameter : OptionalCallable
+>instance : StandardMethodDecoratorStackComposition
+>optionalParameter : OptionalCallable
+
+export const strictSubtypeCallable: SingletonCallable = instance.strictSubtype;
+>strictSubtypeCallable : SingletonCallable
+>instance.strictSubtype : SingletonCallable
+>instance : StandardMethodDecoratorStackComposition
+>strictSubtype : SingletonCallable
+
+export const explicitThisCallable: ExplicitThisOuter = instance.explicitThis;
+>explicitThisCallable : ExplicitThisOuter
+>instance.explicitThis : ExplicitThisOuter
+>instance : StandardMethodDecoratorStackComposition
+>explicitThis : ExplicitThisOuter
+
+export const extractedExplicitThisCall: "explicit" = explicitThisCallable.call(instance, new Date());
+>extractedExplicitThisCall : "explicit"
+>explicitThisCallable.call(instance, new Date()) : "explicit"
+>explicitThisCallable.call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>explicitThisCallable : ExplicitThisOuter
+>call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>instance : StandardMethodDecoratorStackComposition
+>new Date() : Date
+>Date : DateConstructor
+
