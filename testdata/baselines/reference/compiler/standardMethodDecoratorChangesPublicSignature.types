@@ -1,0 +1,154 @@
+//// [tests/cases/compiler/standardMethodDecoratorChangesPublicSignature.ts] ////
+
+=== standardMethodDecoratorChangesPublicSignature.ts ===
+type OriginalCallable = (value: number) => number;
+>OriginalCallable : OriginalCallable
+>value : number
+
+export class StandardMethodDecoratorChangesPublicSignature {
+>StandardMethodDecoratorChangesPublicSignature : StandardMethodDecoratorChangesPublicSignature
+
+  @standardMethodDecorator
+>standardMethodDecorator : (value: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorChangesPublicSignature, OriginalCallable>) => (value: string) => boolean
+
+  method(value: number): number {
+>method : (value: string) => boolean
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @strictSubtypeMethodDecorator
+>strictSubtypeMethodDecorator : (value: () => number, context: ClassMethodDecoratorContext<StandardMethodDecoratorChangesPublicSignature, () => number>) => () => 1
+
+  strictSubtypeMethod(): number {
+>strictSubtypeMethod : () => 1
+
+    return 0;
+>0 : 0
+  }
+
+  @optionalParameterMethodDecorator
+>optionalParameterMethodDecorator : (value: () => number, context: ClassMethodDecoratorContext<StandardMethodDecoratorChangesPublicSignature, () => number>) => (value?: string) => number
+
+  optionalParameterMethod(): number {
+>optionalParameterMethod : (value?: string) => number
+
+    return 0;
+>0 : 0
+  }
+}
+
+function standardMethodDecorator(
+>standardMethodDecorator : (value: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorChangesPublicSignature, OriginalCallable>) => (value: string) => boolean
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<StandardMethodDecoratorChangesPublicSignature, OriginalCallable>,
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorChangesPublicSignature, OriginalCallable>
+
+): (value: string) => boolean {
+>value : string
+
+  return (value) => value.length > 0;
+>(value) => value.length > 0 : (value: string) => boolean
+>value : string
+>value.length > 0 : boolean
+>value.length : number
+>value : string
+>length : number
+>0 : 0
+}
+
+function strictSubtypeMethodDecorator(
+>strictSubtypeMethodDecorator : (value: () => number, context: ClassMethodDecoratorContext<StandardMethodDecoratorChangesPublicSignature, () => number>) => () => 1
+
+  value: () => number,
+>value : () => number
+
+  context: ClassMethodDecoratorContext<StandardMethodDecoratorChangesPublicSignature, () => number>,
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorChangesPublicSignature, () => number>
+
+): () => 1 {
+  return () => 1;
+>() => 1 : () => 1
+>1 : 1
+}
+
+function optionalParameterMethodDecorator(
+>optionalParameterMethodDecorator : (value: () => number, context: ClassMethodDecoratorContext<StandardMethodDecoratorChangesPublicSignature, () => number>) => (value?: string) => number
+
+  value: () => number,
+>value : () => number
+
+  context: ClassMethodDecoratorContext<StandardMethodDecoratorChangesPublicSignature, () => number>,
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorChangesPublicSignature, () => number>
+
+): (value?: string) => number {
+>value : string | undefined
+
+  return (value) => value?.length ?? 0;
+>(value) => value?.length ?? 0 : (value: string | undefined) => number
+>value : string | undefined
+>value?.length ?? 0 : number
+>value?.length : number | undefined
+>value : string | undefined
+>length : number | undefined
+>0 : 0
+}
+
+const instance = new StandardMethodDecoratorChangesPublicSignature();
+>instance : StandardMethodDecoratorChangesPublicSignature
+>new StandardMethodDecoratorChangesPublicSignature() : StandardMethodDecoratorChangesPublicSignature
+>StandardMethodDecoratorChangesPublicSignature : typeof StandardMethodDecoratorChangesPublicSignature
+
+const stringCall: boolean = instance.method("value");
+>stringCall : boolean
+>instance.method("value") : boolean
+>instance.method : (value: string) => boolean
+>instance : StandardMethodDecoratorChangesPublicSignature
+>method : (value: string) => boolean
+>"value" : "value"
+
+instance.method(1);
+>instance.method(1) : boolean
+>instance.method : (value: string) => boolean
+>instance : StandardMethodDecoratorChangesPublicSignature
+>method : (value: string) => boolean
+>1 : 1
+
+const strictSubtypeCall: 1 = instance.strictSubtypeMethod();
+>strictSubtypeCall : 1
+>instance.strictSubtypeMethod() : 1
+>instance.strictSubtypeMethod : () => 1
+>instance : StandardMethodDecoratorChangesPublicSignature
+>strictSubtypeMethod : () => 1
+
+const optionalParameterCall: number = instance.optionalParameterMethod("value");
+>optionalParameterCall : number
+>instance.optionalParameterMethod("value") : number
+>instance.optionalParameterMethod : (value?: string) => number
+>instance : StandardMethodDecoratorChangesPublicSignature
+>optionalParameterMethod : (value?: string) => number
+>"value" : "value"
+
+export const publicCallable = instance.method;
+>publicCallable : (value: string) => boolean
+>instance.method : (value: string) => boolean
+>instance : StandardMethodDecoratorChangesPublicSignature
+>method : (value: string) => boolean
+
+export const strictSubtypePublicCallable = instance.strictSubtypeMethod;
+>strictSubtypePublicCallable : () => 1
+>instance.strictSubtypeMethod : () => 1
+>instance : StandardMethodDecoratorChangesPublicSignature
+>strictSubtypeMethod : () => 1
+
+export const optionalParameterPublicCallable = instance.optionalParameterMethod;
+>optionalParameterPublicCallable : (value?: string) => number
+>instance.optionalParameterMethod : (value?: string) => number
+>instance : StandardMethodDecoratorChangesPublicSignature
+>optionalParameterMethod : (value?: string) => number
+

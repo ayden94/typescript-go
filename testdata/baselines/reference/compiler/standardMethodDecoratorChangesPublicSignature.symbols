@@ -1,0 +1,144 @@
+//// [tests/cases/compiler/standardMethodDecoratorChangesPublicSignature.ts] ////
+
+=== standardMethodDecoratorChangesPublicSignature.ts ===
+type OriginalCallable = (value: number) => number;
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorChangesPublicSignature.ts, 0, 0))
+>value : Symbol(value, Decl(standardMethodDecoratorChangesPublicSignature.ts, 0, 25))
+
+export class StandardMethodDecoratorChangesPublicSignature {
+>StandardMethodDecoratorChangesPublicSignature : Symbol(StandardMethodDecoratorChangesPublicSignature, Decl(standardMethodDecoratorChangesPublicSignature.ts, 0, 50))
+
+  @standardMethodDecorator
+>standardMethodDecorator : Symbol(standardMethodDecorator, Decl(standardMethodDecoratorChangesPublicSignature.ts, 17, 1))
+
+  method(value: number): number {
+>method : Symbol(StandardMethodDecoratorChangesPublicSignature.method, Decl(standardMethodDecoratorChangesPublicSignature.ts, 2, 60))
+>value : Symbol(value, Decl(standardMethodDecoratorChangesPublicSignature.ts, 4, 9))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorChangesPublicSignature.ts, 4, 9))
+  }
+
+  @strictSubtypeMethodDecorator
+>strictSubtypeMethodDecorator : Symbol(strictSubtypeMethodDecorator, Decl(standardMethodDecoratorChangesPublicSignature.ts, 24, 1))
+
+  strictSubtypeMethod(): number {
+>strictSubtypeMethod : Symbol(StandardMethodDecoratorChangesPublicSignature.strictSubtypeMethod, Decl(standardMethodDecoratorChangesPublicSignature.ts, 6, 3))
+
+    return 0;
+  }
+
+  @optionalParameterMethodDecorator
+>optionalParameterMethodDecorator : Symbol(optionalParameterMethodDecorator, Decl(standardMethodDecoratorChangesPublicSignature.ts, 31, 1))
+
+  optionalParameterMethod(): number {
+>optionalParameterMethod : Symbol(StandardMethodDecoratorChangesPublicSignature.optionalParameterMethod, Decl(standardMethodDecoratorChangesPublicSignature.ts, 11, 3))
+
+    return 0;
+  }
+}
+
+function standardMethodDecorator(
+>standardMethodDecorator : Symbol(standardMethodDecorator, Decl(standardMethodDecoratorChangesPublicSignature.ts, 17, 1))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorChangesPublicSignature.ts, 19, 33))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorChangesPublicSignature.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<StandardMethodDecoratorChangesPublicSignature, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorChangesPublicSignature.ts, 20, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>StandardMethodDecoratorChangesPublicSignature : Symbol(StandardMethodDecoratorChangesPublicSignature, Decl(standardMethodDecoratorChangesPublicSignature.ts, 0, 50))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorChangesPublicSignature.ts, 0, 0))
+
+): (value: string) => boolean {
+>value : Symbol(value, Decl(standardMethodDecoratorChangesPublicSignature.ts, 22, 4))
+
+  return (value) => value.length > 0;
+>value : Symbol(value, Decl(standardMethodDecoratorChangesPublicSignature.ts, 23, 10))
+>value.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorChangesPublicSignature.ts, 23, 10))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+}
+
+function strictSubtypeMethodDecorator(
+>strictSubtypeMethodDecorator : Symbol(strictSubtypeMethodDecorator, Decl(standardMethodDecoratorChangesPublicSignature.ts, 24, 1))
+
+  value: () => number,
+>value : Symbol(value, Decl(standardMethodDecoratorChangesPublicSignature.ts, 26, 38))
+
+  context: ClassMethodDecoratorContext<StandardMethodDecoratorChangesPublicSignature, () => number>,
+>context : Symbol(context, Decl(standardMethodDecoratorChangesPublicSignature.ts, 27, 22))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>StandardMethodDecoratorChangesPublicSignature : Symbol(StandardMethodDecoratorChangesPublicSignature, Decl(standardMethodDecoratorChangesPublicSignature.ts, 0, 50))
+
+): () => 1 {
+  return () => 1;
+}
+
+function optionalParameterMethodDecorator(
+>optionalParameterMethodDecorator : Symbol(optionalParameterMethodDecorator, Decl(standardMethodDecoratorChangesPublicSignature.ts, 31, 1))
+
+  value: () => number,
+>value : Symbol(value, Decl(standardMethodDecoratorChangesPublicSignature.ts, 33, 42))
+
+  context: ClassMethodDecoratorContext<StandardMethodDecoratorChangesPublicSignature, () => number>,
+>context : Symbol(context, Decl(standardMethodDecoratorChangesPublicSignature.ts, 34, 22))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>StandardMethodDecoratorChangesPublicSignature : Symbol(StandardMethodDecoratorChangesPublicSignature, Decl(standardMethodDecoratorChangesPublicSignature.ts, 0, 50))
+
+): (value?: string) => number {
+>value : Symbol(value, Decl(standardMethodDecoratorChangesPublicSignature.ts, 36, 4))
+
+  return (value) => value?.length ?? 0;
+>value : Symbol(value, Decl(standardMethodDecoratorChangesPublicSignature.ts, 37, 10))
+>value?.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorChangesPublicSignature.ts, 37, 10))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+}
+
+const instance = new StandardMethodDecoratorChangesPublicSignature();
+>instance : Symbol(instance, Decl(standardMethodDecoratorChangesPublicSignature.ts, 40, 5))
+>StandardMethodDecoratorChangesPublicSignature : Symbol(StandardMethodDecoratorChangesPublicSignature, Decl(standardMethodDecoratorChangesPublicSignature.ts, 0, 50))
+
+const stringCall: boolean = instance.method("value");
+>stringCall : Symbol(stringCall, Decl(standardMethodDecoratorChangesPublicSignature.ts, 42, 5))
+>instance.method : Symbol(StandardMethodDecoratorChangesPublicSignature.method, Decl(standardMethodDecoratorChangesPublicSignature.ts, 2, 60))
+>instance : Symbol(instance, Decl(standardMethodDecoratorChangesPublicSignature.ts, 40, 5))
+>method : Symbol(StandardMethodDecoratorChangesPublicSignature.method, Decl(standardMethodDecoratorChangesPublicSignature.ts, 2, 60))
+
+instance.method(1);
+>instance.method : Symbol(StandardMethodDecoratorChangesPublicSignature.method, Decl(standardMethodDecoratorChangesPublicSignature.ts, 2, 60))
+>instance : Symbol(instance, Decl(standardMethodDecoratorChangesPublicSignature.ts, 40, 5))
+>method : Symbol(StandardMethodDecoratorChangesPublicSignature.method, Decl(standardMethodDecoratorChangesPublicSignature.ts, 2, 60))
+
+const strictSubtypeCall: 1 = instance.strictSubtypeMethod();
+>strictSubtypeCall : Symbol(strictSubtypeCall, Decl(standardMethodDecoratorChangesPublicSignature.ts, 45, 5))
+>instance.strictSubtypeMethod : Symbol(StandardMethodDecoratorChangesPublicSignature.strictSubtypeMethod, Decl(standardMethodDecoratorChangesPublicSignature.ts, 6, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorChangesPublicSignature.ts, 40, 5))
+>strictSubtypeMethod : Symbol(StandardMethodDecoratorChangesPublicSignature.strictSubtypeMethod, Decl(standardMethodDecoratorChangesPublicSignature.ts, 6, 3))
+
+const optionalParameterCall: number = instance.optionalParameterMethod("value");
+>optionalParameterCall : Symbol(optionalParameterCall, Decl(standardMethodDecoratorChangesPublicSignature.ts, 46, 5))
+>instance.optionalParameterMethod : Symbol(StandardMethodDecoratorChangesPublicSignature.optionalParameterMethod, Decl(standardMethodDecoratorChangesPublicSignature.ts, 11, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorChangesPublicSignature.ts, 40, 5))
+>optionalParameterMethod : Symbol(StandardMethodDecoratorChangesPublicSignature.optionalParameterMethod, Decl(standardMethodDecoratorChangesPublicSignature.ts, 11, 3))
+
+export const publicCallable = instance.method;
+>publicCallable : Symbol(publicCallable, Decl(standardMethodDecoratorChangesPublicSignature.ts, 48, 12))
+>instance.method : Symbol(StandardMethodDecoratorChangesPublicSignature.method, Decl(standardMethodDecoratorChangesPublicSignature.ts, 2, 60))
+>instance : Symbol(instance, Decl(standardMethodDecoratorChangesPublicSignature.ts, 40, 5))
+>method : Symbol(StandardMethodDecoratorChangesPublicSignature.method, Decl(standardMethodDecoratorChangesPublicSignature.ts, 2, 60))
+
+export const strictSubtypePublicCallable = instance.strictSubtypeMethod;
+>strictSubtypePublicCallable : Symbol(strictSubtypePublicCallable, Decl(standardMethodDecoratorChangesPublicSignature.ts, 49, 12))
+>instance.strictSubtypeMethod : Symbol(StandardMethodDecoratorChangesPublicSignature.strictSubtypeMethod, Decl(standardMethodDecoratorChangesPublicSignature.ts, 6, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorChangesPublicSignature.ts, 40, 5))
+>strictSubtypeMethod : Symbol(StandardMethodDecoratorChangesPublicSignature.strictSubtypeMethod, Decl(standardMethodDecoratorChangesPublicSignature.ts, 6, 3))
+
+export const optionalParameterPublicCallable = instance.optionalParameterMethod;
+>optionalParameterPublicCallable : Symbol(optionalParameterPublicCallable, Decl(standardMethodDecoratorChangesPublicSignature.ts, 50, 12))
+>instance.optionalParameterMethod : Symbol(StandardMethodDecoratorChangesPublicSignature.optionalParameterMethod, Decl(standardMethodDecoratorChangesPublicSignature.ts, 11, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorChangesPublicSignature.ts, 40, 5))
+>optionalParameterMethod : Symbol(StandardMethodDecoratorChangesPublicSignature.optionalParameterMethod, Decl(standardMethodDecoratorChangesPublicSignature.ts, 11, 3))
+

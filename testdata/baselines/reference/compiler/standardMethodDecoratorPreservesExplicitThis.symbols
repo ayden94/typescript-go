@@ -1,0 +1,94 @@
+//// [tests/cases/compiler/standardMethodDecoratorPreservesExplicitThis.ts] ////
+
+=== standardMethodDecoratorPreservesExplicitThis.ts ===
+type OriginalCallable = (value: number) => number;
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 0, 0))
+>value : Symbol(value, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 0, 25))
+
+type ReplacementCallable = (
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 0, 50))
+
+  this: { readonly brand: "required" },
+>this : Symbol(this, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 1, 28))
+>brand : Symbol(brand, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 2, 9))
+
+  value: string,
+>value : Symbol(value, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 2, 39))
+
+) => boolean;
+
+function explicitThisMethodDecorator(
+>explicitThisMethodDecorator : Symbol(explicitThisMethodDecorator, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 4, 13))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 6, 37))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<StandardMethodDecoratorPreservesExplicitThis, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 7, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>StandardMethodDecoratorPreservesExplicitThis : Symbol(StandardMethodDecoratorPreservesExplicitThis, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 16, 1))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 0, 0))
+
+): ReplacementCallable {
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 0, 50))
+
+  return function (
+    this: { readonly brand: "required" },
+>this : Symbol(this, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 10, 19))
+>brand : Symbol(brand, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 11, 11))
+
+    value: string,
+>value : Symbol(value, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 11, 41))
+
+  ): boolean {
+    return value.length > 0;
+>value.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 11, 41))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+
+  };
+}
+
+export class StandardMethodDecoratorPreservesExplicitThis {
+>StandardMethodDecoratorPreservesExplicitThis : Symbol(StandardMethodDecoratorPreservesExplicitThis, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 16, 1))
+
+  @explicitThisMethodDecorator
+>explicitThisMethodDecorator : Symbol(explicitThisMethodDecorator, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 4, 13))
+
+  public method(value: number): number {
+>method : Symbol(StandardMethodDecoratorPreservesExplicitThis.method, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 18, 59))
+>value : Symbol(value, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 20, 16))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 20, 16))
+  }
+}
+
+const instance = new StandardMethodDecoratorPreservesExplicitThis();
+>instance : Symbol(instance, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 25, 5))
+>StandardMethodDecoratorPreservesExplicitThis : Symbol(StandardMethodDecoratorPreservesExplicitThis, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 16, 1))
+
+instance.method("x");
+>instance.method : Symbol(StandardMethodDecoratorPreservesExplicitThis.method, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 18, 59))
+>instance : Symbol(instance, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 25, 5))
+>method : Symbol(StandardMethodDecoratorPreservesExplicitThis.method, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 18, 59))
+
+export const replacementCallable = instance.method;
+>replacementCallable : Symbol(replacementCallable, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 29, 12))
+>instance.method : Symbol(StandardMethodDecoratorPreservesExplicitThis.method, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 18, 59))
+>instance : Symbol(instance, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 25, 5))
+>method : Symbol(StandardMethodDecoratorPreservesExplicitThis.method, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 18, 59))
+
+export const validCall: boolean = replacementCallable.call(
+>validCall : Symbol(validCall, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 30, 12))
+>replacementCallable.call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>replacementCallable : Symbol(replacementCallable, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 29, 12))
+>call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+
+  { brand: "required" },
+>brand : Symbol(brand, Decl(standardMethodDecoratorPreservesExplicitThis.ts, 31, 3))
+
+  "x",
+);
+

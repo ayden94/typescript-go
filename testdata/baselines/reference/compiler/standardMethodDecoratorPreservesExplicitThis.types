@@ -1,0 +1,100 @@
+//// [tests/cases/compiler/standardMethodDecoratorPreservesExplicitThis.ts] ////
+
+=== standardMethodDecoratorPreservesExplicitThis.ts ===
+type OriginalCallable = (value: number) => number;
+>OriginalCallable : OriginalCallable
+>value : number
+
+type ReplacementCallable = (
+>ReplacementCallable : ReplacementCallable
+
+  this: { readonly brand: "required" },
+>this : { readonly brand: "required"; }
+>brand : "required"
+
+  value: string,
+>value : string
+
+) => boolean;
+
+function explicitThisMethodDecorator(
+>explicitThisMethodDecorator : (value: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorPreservesExplicitThis, OriginalCallable>) => ReplacementCallable
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<StandardMethodDecoratorPreservesExplicitThis, OriginalCallable>,
+>context : ClassMethodDecoratorContext<StandardMethodDecoratorPreservesExplicitThis, OriginalCallable>
+
+): ReplacementCallable {
+  return function (
+>function (    this: { readonly brand: "required" },    value: string,  ): boolean {    return value.length > 0;  } : (this: { readonly brand: "required"; }, value: string) => boolean
+
+    this: { readonly brand: "required" },
+>this : { readonly brand: "required"; }
+>brand : "required"
+
+    value: string,
+>value : string
+
+  ): boolean {
+    return value.length > 0;
+>value.length > 0 : boolean
+>value.length : number
+>value : string
+>length : number
+>0 : 0
+
+  };
+}
+
+export class StandardMethodDecoratorPreservesExplicitThis {
+>StandardMethodDecoratorPreservesExplicitThis : StandardMethodDecoratorPreservesExplicitThis
+
+  @explicitThisMethodDecorator
+>explicitThisMethodDecorator : (value: OriginalCallable, context: ClassMethodDecoratorContext<StandardMethodDecoratorPreservesExplicitThis, OriginalCallable>) => ReplacementCallable
+
+  public method(value: number): number {
+>method : ReplacementCallable
+>value : number
+
+    return value;
+>value : number
+  }
+}
+
+const instance = new StandardMethodDecoratorPreservesExplicitThis();
+>instance : StandardMethodDecoratorPreservesExplicitThis
+>new StandardMethodDecoratorPreservesExplicitThis() : StandardMethodDecoratorPreservesExplicitThis
+>StandardMethodDecoratorPreservesExplicitThis : typeof StandardMethodDecoratorPreservesExplicitThis
+
+instance.method("x");
+>instance.method("x") : boolean
+>instance.method : ReplacementCallable
+>instance : StandardMethodDecoratorPreservesExplicitThis
+>method : ReplacementCallable
+>"x" : "x"
+
+export const replacementCallable = instance.method;
+>replacementCallable : ReplacementCallable
+>instance.method : ReplacementCallable
+>instance : StandardMethodDecoratorPreservesExplicitThis
+>method : ReplacementCallable
+
+export const validCall: boolean = replacementCallable.call(
+>validCall : boolean
+>replacementCallable.call(  { brand: "required" },  "x",) : boolean
+>replacementCallable.call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>replacementCallable : ReplacementCallable
+>call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+
+  { brand: "required" },
+>{ brand: "required" } : { brand: "required"; }
+>brand : "required"
+>"required" : "required"
+
+  "x",
+>"x" : "x"
+
+);
+

@@ -1,0 +1,42 @@
+standardMethodDecoratorPreservesExplicitThis.ts(28,1): error TS2741: Property 'brand' is missing in type 'StandardMethodDecoratorPreservesExplicitThis' but required in type '{ readonly brand: "required"; }'.
+
+
+==== standardMethodDecoratorPreservesExplicitThis.ts (1 errors) ====
+    type OriginalCallable = (value: number) => number;
+    type ReplacementCallable = (
+      this: { readonly brand: "required" },
+      value: string,
+    ) => boolean;
+    
+    function explicitThisMethodDecorator(
+      value: OriginalCallable,
+      context: ClassMethodDecoratorContext<StandardMethodDecoratorPreservesExplicitThis, OriginalCallable>,
+    ): ReplacementCallable {
+      return function (
+        this: { readonly brand: "required" },
+        value: string,
+      ): boolean {
+        return value.length > 0;
+      };
+    }
+    
+    export class StandardMethodDecoratorPreservesExplicitThis {
+      @explicitThisMethodDecorator
+      public method(value: number): number {
+        return value;
+      }
+    }
+    
+    const instance = new StandardMethodDecoratorPreservesExplicitThis();
+    
+    instance.method("x");
+    ~~~~~~~~
+!!! error TS2741: Property 'brand' is missing in type 'StandardMethodDecoratorPreservesExplicitThis' but required in type '{ readonly brand: "required"; }'.
+!!! related TS2728 standardMethodDecoratorPreservesExplicitThis.ts:3:20: 'brand' is declared here.
+    
+    export const replacementCallable = instance.method;
+    export const validCall: boolean = replacementCallable.call(
+      { brand: "required" },
+      "x",
+    );
+    
