@@ -1,0 +1,157 @@
+standardMethodDecoratorStackDiagnostics.ts(64,4): error TS1241: Unable to resolve signature of method decorator when called as an expression.
+  Argument of type 'InnerCallable' is not assignable to parameter of type 'MismatchedOuterCallable'.
+    Types of parameters 'value' and 'value' are incompatible.
+      Type 'Date' is not assignable to type 'string'.
+standardMethodDecoratorStackDiagnostics.ts(70,4): error TS1241: Unable to resolve signature of method decorator when called as an expression.
+  Argument of type 'ClassMethodDecoratorContext<StandardMethodDecoratorStackDiagnostics, InnerCallable> & { name: "contextMismatch"; private: false; static: false; }' is not assignable to parameter of type 'ClassMethodDecoratorContext<StandardMethodDecoratorStackDiagnostics, OriginalCallable>'.
+    The types of 'access.get(...)' are incompatible between these types.
+      Type 'InnerCallable' is not assignable to type 'OriginalCallable'.
+        Types of parameters 'value' and 'value' are incompatible.
+          Type 'number' is not assignable to type 'string'.
+standardMethodDecoratorStackDiagnostics.ts(83,4): error TS1270: Decorator function return type 'UnsupportedInnerOutput' is not assignable to type 'void | ((value: number) => number)'.
+standardMethodDecoratorStackDiagnostics.ts(88,4): error TS1241: Unable to resolve signature of method decorator when called as an expression.
+  Argument of type 'InnerCallable' is not assignable to parameter of type 'MismatchedOuterCallable'.
+    Types of parameters 'value' and 'value' are incompatible.
+      Type 'Date' is not assignable to type 'string'.
+standardMethodDecoratorStackDiagnostics.ts(95,4): error TS1241: Unable to resolve signature of method decorator when called as an expression.
+  Argument of type 'InnerCallable' is not assignable to parameter of type 'MismatchedOuterCallable'.
+    Types of parameters 'value' and 'value' are incompatible.
+      Type 'Date' is not assignable to type 'string'.
+standardMethodDecoratorStackDiagnostics.ts(104,28): error TS2345: Argument of type 'number' is not assignable to parameter of type 'string'.
+
+
+==== standardMethodDecoratorStackDiagnostics.ts (6 errors) ====
+    type OriginalCallable = (value: number) => number;
+    type InnerCallable = (value: string) => boolean;
+    type InvalidStageCallable = (value: bigint) => symbol;
+    type FinalCallable = (value: boolean) => "final";
+    type MismatchedOuterCallable = (value: Date) => Date;
+    type UnsupportedInnerOutput = { readonly unsupported: true };
+    
+    function validInnerDecorator<This>(
+      value: OriginalCallable,
+      context: ClassMethodDecoratorContext<This, OriginalCallable>,
+    ): InnerCallable {
+      return (value) => value.length > 0;
+    }
+    
+    function mismatchedOuterTargetDecorator<This>(
+      value: MismatchedOuterCallable,
+      context: ClassMethodDecoratorContext<This, MismatchedOuterCallable>,
+    ): FinalCallable {
+      return () => "final";
+    }
+    
+    function mismatchedOuterContextDecorator<This>(
+      value: InnerCallable,
+      context: ClassMethodDecoratorContext<This, OriginalCallable>,
+    ): FinalCallable {
+      return () => "final";
+    }
+    
+    function voidOuterDecorator<This>(
+      value: InnerCallable,
+      context: ClassMethodDecoratorContext<This, InnerCallable>,
+    ): void {
+    }
+    
+    function unsupportedInnerDecorator<This>(
+      value: OriginalCallable,
+      context: ClassMethodDecoratorContext<This, OriginalCallable>,
+    ): UnsupportedInnerOutput {
+      return { unsupported: true };
+    }
+    
+    function unsupportedRecoveryOuterDecorator<This>(
+      value: OriginalCallable,
+      context: ClassMethodDecoratorContext<This, OriginalCallable>,
+    ): FinalCallable {
+      return () => "final";
+    }
+    
+    function invalidStageDecorator<This>(
+      value: MismatchedOuterCallable,
+      context: ClassMethodDecoratorContext<This, MismatchedOuterCallable>,
+    ): InvalidStageCallable {
+      return (value) => Symbol(value.toString());
+    }
+    
+    function recoveryOuterDecorator<This>(
+      value: InnerCallable,
+      context: ClassMethodDecoratorContext<This, InnerCallable>,
+    ): FinalCallable {
+      return () => "final";
+    }
+    
+    export class StandardMethodDecoratorStackDiagnostics {
+      @mismatchedOuterTargetDecorator
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS1241: Unable to resolve signature of method decorator when called as an expression.
+!!! error TS1241:   Argument of type 'InnerCallable' is not assignable to parameter of type 'MismatchedOuterCallable'.
+!!! error TS1241:     Types of parameters 'value' and 'value' are incompatible.
+!!! error TS1241:       Type 'Date' is not assignable to type 'string'.
+      @validInnerDecorator
+      targetMismatch(value: number): number {
+        return value;
+      }
+    
+      @mismatchedOuterContextDecorator
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS1241: Unable to resolve signature of method decorator when called as an expression.
+!!! error TS1241:   Argument of type 'ClassMethodDecoratorContext<StandardMethodDecoratorStackDiagnostics, InnerCallable> & { name: "contextMismatch"; private: false; static: false; }' is not assignable to parameter of type 'ClassMethodDecoratorContext<StandardMethodDecoratorStackDiagnostics, OriginalCallable>'.
+!!! error TS1241:     The types of 'access.get(...)' are incompatible between these types.
+!!! error TS1241:       Type 'InnerCallable' is not assignable to type 'OriginalCallable'.
+!!! error TS1241:         Types of parameters 'value' and 'value' are incompatible.
+!!! error TS1241:           Type 'number' is not assignable to type 'string'.
+      @validInnerDecorator
+      contextMismatch(value: number): number {
+        return value;
+      }
+    
+      @voidOuterDecorator
+      @validInnerDecorator
+      changedPublicType(value: number): number {
+        return value;
+      }
+    
+      @unsupportedRecoveryOuterDecorator
+      @unsupportedInnerDecorator
+       ~~~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS1270: Decorator function return type 'UnsupportedInnerOutput' is not assignable to type 'void | ((value: number) => number)'.
+      unsupportedRecovery(value: number): number {
+        return value;
+      }
+    
+      @invalidStageDecorator
+       ~~~~~~~~~~~~~~~~~~~~~
+!!! error TS1241: Unable to resolve signature of method decorator when called as an expression.
+!!! error TS1241:   Argument of type 'InnerCallable' is not assignable to parameter of type 'MismatchedOuterCallable'.
+!!! error TS1241:     Types of parameters 'value' and 'value' are incompatible.
+!!! error TS1241:       Type 'Date' is not assignable to type 'string'.
+      @validInnerDecorator
+      invalidFinal(value: number): number {
+        return value;
+      }
+    
+      @recoveryOuterDecorator
+      @invalidStageDecorator
+       ~~~~~~~~~~~~~~~~~~~~~
+!!! error TS1241: Unable to resolve signature of method decorator when called as an expression.
+!!! error TS1241:   Argument of type 'InnerCallable' is not assignable to parameter of type 'MismatchedOuterCallable'.
+!!! error TS1241:     Types of parameters 'value' and 'value' are incompatible.
+!!! error TS1241:       Type 'Date' is not assignable to type 'string'.
+      @validInnerDecorator
+      recovery(value: number): number {
+        return value;
+      }
+    }
+    
+    const instance = new StandardMethodDecoratorStackDiagnostics();
+    
+    instance.changedPublicType(1);
+                               ~
+!!! error TS2345: Argument of type 'number' is not assignable to parameter of type 'string'.
+    export const invalidFinalCallable: InnerCallable = instance.invalidFinal;
+    export const recoveredCallable: FinalCallable = instance.recovery;
+    export const recoveredCall: "final" = instance.recovery(true);
+    

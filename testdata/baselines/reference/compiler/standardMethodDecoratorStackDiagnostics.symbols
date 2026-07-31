@@ -1,0 +1,316 @@
+//// [tests/cases/compiler/standardMethodDecoratorStackDiagnostics.ts] ////
+
+=== standardMethodDecoratorStackDiagnostics.ts ===
+type OriginalCallable = (value: number) => number;
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 0, 0))
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 0, 25))
+
+type InnerCallable = (value: string) => boolean;
+>InnerCallable : Symbol(InnerCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 0, 50))
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 1, 22))
+
+type InvalidStageCallable = (value: bigint) => symbol;
+>InvalidStageCallable : Symbol(InvalidStageCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 1, 48))
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 2, 29))
+
+type FinalCallable = (value: boolean) => "final";
+>FinalCallable : Symbol(FinalCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 2, 54))
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 3, 22))
+
+type MismatchedOuterCallable = (value: Date) => Date;
+>MismatchedOuterCallable : Symbol(MismatchedOuterCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 3, 49))
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 4, 32))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+type UnsupportedInnerOutput = { readonly unsupported: true };
+>UnsupportedInnerOutput : Symbol(UnsupportedInnerOutput, Decl(standardMethodDecoratorStackDiagnostics.ts, 4, 53))
+>unsupported : Symbol(unsupported, Decl(standardMethodDecoratorStackDiagnostics.ts, 5, 31))
+
+function validInnerDecorator<This>(
+>validInnerDecorator : Symbol(validInnerDecorator, Decl(standardMethodDecoratorStackDiagnostics.ts, 5, 61))
+>This : Symbol(This, Decl(standardMethodDecoratorStackDiagnostics.ts, 7, 29))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 7, 35))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorStackDiagnostics.ts, 8, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorStackDiagnostics.ts, 7, 29))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 0, 0))
+
+): InnerCallable {
+>InnerCallable : Symbol(InnerCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 0, 50))
+
+  return (value) => value.length > 0;
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 11, 10))
+>value.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 11, 10))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+}
+
+function mismatchedOuterTargetDecorator<This>(
+>mismatchedOuterTargetDecorator : Symbol(mismatchedOuterTargetDecorator, Decl(standardMethodDecoratorStackDiagnostics.ts, 12, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorStackDiagnostics.ts, 14, 40))
+
+  value: MismatchedOuterCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 14, 46))
+>MismatchedOuterCallable : Symbol(MismatchedOuterCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 3, 49))
+
+  context: ClassMethodDecoratorContext<This, MismatchedOuterCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorStackDiagnostics.ts, 15, 33))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorStackDiagnostics.ts, 14, 40))
+>MismatchedOuterCallable : Symbol(MismatchedOuterCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 3, 49))
+
+): FinalCallable {
+>FinalCallable : Symbol(FinalCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 2, 54))
+
+  return () => "final";
+}
+
+function mismatchedOuterContextDecorator<This>(
+>mismatchedOuterContextDecorator : Symbol(mismatchedOuterContextDecorator, Decl(standardMethodDecoratorStackDiagnostics.ts, 19, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorStackDiagnostics.ts, 21, 41))
+
+  value: InnerCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 21, 47))
+>InnerCallable : Symbol(InnerCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 0, 50))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorStackDiagnostics.ts, 22, 23))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorStackDiagnostics.ts, 21, 41))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 0, 0))
+
+): FinalCallable {
+>FinalCallable : Symbol(FinalCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 2, 54))
+
+  return () => "final";
+}
+
+function voidOuterDecorator<This>(
+>voidOuterDecorator : Symbol(voidOuterDecorator, Decl(standardMethodDecoratorStackDiagnostics.ts, 26, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorStackDiagnostics.ts, 28, 28))
+
+  value: InnerCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 28, 34))
+>InnerCallable : Symbol(InnerCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 0, 50))
+
+  context: ClassMethodDecoratorContext<This, InnerCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorStackDiagnostics.ts, 29, 23))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorStackDiagnostics.ts, 28, 28))
+>InnerCallable : Symbol(InnerCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 0, 50))
+
+): void {
+}
+
+function unsupportedInnerDecorator<This>(
+>unsupportedInnerDecorator : Symbol(unsupportedInnerDecorator, Decl(standardMethodDecoratorStackDiagnostics.ts, 32, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorStackDiagnostics.ts, 34, 35))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 34, 41))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorStackDiagnostics.ts, 35, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorStackDiagnostics.ts, 34, 35))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 0, 0))
+
+): UnsupportedInnerOutput {
+>UnsupportedInnerOutput : Symbol(UnsupportedInnerOutput, Decl(standardMethodDecoratorStackDiagnostics.ts, 4, 53))
+
+  return { unsupported: true };
+>unsupported : Symbol(unsupported, Decl(standardMethodDecoratorStackDiagnostics.ts, 38, 10))
+}
+
+function unsupportedRecoveryOuterDecorator<This>(
+>unsupportedRecoveryOuterDecorator : Symbol(unsupportedRecoveryOuterDecorator, Decl(standardMethodDecoratorStackDiagnostics.ts, 39, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorStackDiagnostics.ts, 41, 43))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 41, 49))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorStackDiagnostics.ts, 42, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorStackDiagnostics.ts, 41, 43))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 0, 0))
+
+): FinalCallable {
+>FinalCallable : Symbol(FinalCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 2, 54))
+
+  return () => "final";
+}
+
+function invalidStageDecorator<This>(
+>invalidStageDecorator : Symbol(invalidStageDecorator, Decl(standardMethodDecoratorStackDiagnostics.ts, 46, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorStackDiagnostics.ts, 48, 31))
+
+  value: MismatchedOuterCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 48, 37))
+>MismatchedOuterCallable : Symbol(MismatchedOuterCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 3, 49))
+
+  context: ClassMethodDecoratorContext<This, MismatchedOuterCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorStackDiagnostics.ts, 49, 33))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorStackDiagnostics.ts, 48, 31))
+>MismatchedOuterCallable : Symbol(MismatchedOuterCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 3, 49))
+
+): InvalidStageCallable {
+>InvalidStageCallable : Symbol(InvalidStageCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 1, 48))
+
+  return (value) => Symbol(value.toString());
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 52, 10))
+>Symbol : Symbol(Symbol, Decl(lib.es5.d.ts, --, --), Decl(lib.es2015.symbol.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --), Decl(lib.es2019.symbol.d.ts, --, --))
+>value.toString : Symbol(BigInt.toString, Decl(lib.es2020.bigint.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 52, 10))
+>toString : Symbol(BigInt.toString, Decl(lib.es2020.bigint.d.ts, --, --))
+}
+
+function recoveryOuterDecorator<This>(
+>recoveryOuterDecorator : Symbol(recoveryOuterDecorator, Decl(standardMethodDecoratorStackDiagnostics.ts, 53, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorStackDiagnostics.ts, 55, 32))
+
+  value: InnerCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 55, 38))
+>InnerCallable : Symbol(InnerCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 0, 50))
+
+  context: ClassMethodDecoratorContext<This, InnerCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorStackDiagnostics.ts, 56, 23))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorStackDiagnostics.ts, 55, 32))
+>InnerCallable : Symbol(InnerCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 0, 50))
+
+): FinalCallable {
+>FinalCallable : Symbol(FinalCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 2, 54))
+
+  return () => "final";
+}
+
+export class StandardMethodDecoratorStackDiagnostics {
+>StandardMethodDecoratorStackDiagnostics : Symbol(StandardMethodDecoratorStackDiagnostics, Decl(standardMethodDecoratorStackDiagnostics.ts, 60, 1))
+
+  @mismatchedOuterTargetDecorator
+>mismatchedOuterTargetDecorator : Symbol(mismatchedOuterTargetDecorator, Decl(standardMethodDecoratorStackDiagnostics.ts, 12, 1))
+
+  @validInnerDecorator
+>validInnerDecorator : Symbol(validInnerDecorator, Decl(standardMethodDecoratorStackDiagnostics.ts, 5, 61))
+
+  targetMismatch(value: number): number {
+>targetMismatch : Symbol(StandardMethodDecoratorStackDiagnostics.targetMismatch, Decl(standardMethodDecoratorStackDiagnostics.ts, 62, 54))
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 65, 17))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 65, 17))
+  }
+
+  @mismatchedOuterContextDecorator
+>mismatchedOuterContextDecorator : Symbol(mismatchedOuterContextDecorator, Decl(standardMethodDecoratorStackDiagnostics.ts, 19, 1))
+
+  @validInnerDecorator
+>validInnerDecorator : Symbol(validInnerDecorator, Decl(standardMethodDecoratorStackDiagnostics.ts, 5, 61))
+
+  contextMismatch(value: number): number {
+>contextMismatch : Symbol(StandardMethodDecoratorStackDiagnostics.contextMismatch, Decl(standardMethodDecoratorStackDiagnostics.ts, 67, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 71, 18))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 71, 18))
+  }
+
+  @voidOuterDecorator
+>voidOuterDecorator : Symbol(voidOuterDecorator, Decl(standardMethodDecoratorStackDiagnostics.ts, 26, 1))
+
+  @validInnerDecorator
+>validInnerDecorator : Symbol(validInnerDecorator, Decl(standardMethodDecoratorStackDiagnostics.ts, 5, 61))
+
+  changedPublicType(value: number): number {
+>changedPublicType : Symbol(StandardMethodDecoratorStackDiagnostics.changedPublicType, Decl(standardMethodDecoratorStackDiagnostics.ts, 73, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 77, 20))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 77, 20))
+  }
+
+  @unsupportedRecoveryOuterDecorator
+>unsupportedRecoveryOuterDecorator : Symbol(unsupportedRecoveryOuterDecorator, Decl(standardMethodDecoratorStackDiagnostics.ts, 39, 1))
+
+  @unsupportedInnerDecorator
+>unsupportedInnerDecorator : Symbol(unsupportedInnerDecorator, Decl(standardMethodDecoratorStackDiagnostics.ts, 32, 1))
+
+  unsupportedRecovery(value: number): number {
+>unsupportedRecovery : Symbol(StandardMethodDecoratorStackDiagnostics.unsupportedRecovery, Decl(standardMethodDecoratorStackDiagnostics.ts, 79, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 83, 22))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 83, 22))
+  }
+
+  @invalidStageDecorator
+>invalidStageDecorator : Symbol(invalidStageDecorator, Decl(standardMethodDecoratorStackDiagnostics.ts, 46, 1))
+
+  @validInnerDecorator
+>validInnerDecorator : Symbol(validInnerDecorator, Decl(standardMethodDecoratorStackDiagnostics.ts, 5, 61))
+
+  invalidFinal(value: number): number {
+>invalidFinal : Symbol(StandardMethodDecoratorStackDiagnostics.invalidFinal, Decl(standardMethodDecoratorStackDiagnostics.ts, 85, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 89, 15))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 89, 15))
+  }
+
+  @recoveryOuterDecorator
+>recoveryOuterDecorator : Symbol(recoveryOuterDecorator, Decl(standardMethodDecoratorStackDiagnostics.ts, 53, 1))
+
+  @invalidStageDecorator
+>invalidStageDecorator : Symbol(invalidStageDecorator, Decl(standardMethodDecoratorStackDiagnostics.ts, 46, 1))
+
+  @validInnerDecorator
+>validInnerDecorator : Symbol(validInnerDecorator, Decl(standardMethodDecoratorStackDiagnostics.ts, 5, 61))
+
+  recovery(value: number): number {
+>recovery : Symbol(StandardMethodDecoratorStackDiagnostics.recovery, Decl(standardMethodDecoratorStackDiagnostics.ts, 91, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 96, 11))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorStackDiagnostics.ts, 96, 11))
+  }
+}
+
+const instance = new StandardMethodDecoratorStackDiagnostics();
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackDiagnostics.ts, 101, 5))
+>StandardMethodDecoratorStackDiagnostics : Symbol(StandardMethodDecoratorStackDiagnostics, Decl(standardMethodDecoratorStackDiagnostics.ts, 60, 1))
+
+instance.changedPublicType(1);
+>instance.changedPublicType : Symbol(StandardMethodDecoratorStackDiagnostics.changedPublicType, Decl(standardMethodDecoratorStackDiagnostics.ts, 73, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackDiagnostics.ts, 101, 5))
+>changedPublicType : Symbol(StandardMethodDecoratorStackDiagnostics.changedPublicType, Decl(standardMethodDecoratorStackDiagnostics.ts, 73, 3))
+
+export const invalidFinalCallable: InnerCallable = instance.invalidFinal;
+>invalidFinalCallable : Symbol(invalidFinalCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 104, 12))
+>InnerCallable : Symbol(InnerCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 0, 50))
+>instance.invalidFinal : Symbol(StandardMethodDecoratorStackDiagnostics.invalidFinal, Decl(standardMethodDecoratorStackDiagnostics.ts, 85, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackDiagnostics.ts, 101, 5))
+>invalidFinal : Symbol(StandardMethodDecoratorStackDiagnostics.invalidFinal, Decl(standardMethodDecoratorStackDiagnostics.ts, 85, 3))
+
+export const recoveredCallable: FinalCallable = instance.recovery;
+>recoveredCallable : Symbol(recoveredCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 105, 12))
+>FinalCallable : Symbol(FinalCallable, Decl(standardMethodDecoratorStackDiagnostics.ts, 2, 54))
+>instance.recovery : Symbol(StandardMethodDecoratorStackDiagnostics.recovery, Decl(standardMethodDecoratorStackDiagnostics.ts, 91, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackDiagnostics.ts, 101, 5))
+>recovery : Symbol(StandardMethodDecoratorStackDiagnostics.recovery, Decl(standardMethodDecoratorStackDiagnostics.ts, 91, 3))
+
+export const recoveredCall: "final" = instance.recovery(true);
+>recoveredCall : Symbol(recoveredCall, Decl(standardMethodDecoratorStackDiagnostics.ts, 106, 12))
+>instance.recovery : Symbol(StandardMethodDecoratorStackDiagnostics.recovery, Decl(standardMethodDecoratorStackDiagnostics.ts, 91, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorStackDiagnostics.ts, 101, 5))
+>recovery : Symbol(StandardMethodDecoratorStackDiagnostics.recovery, Decl(standardMethodDecoratorStackDiagnostics.ts, 91, 3))
+

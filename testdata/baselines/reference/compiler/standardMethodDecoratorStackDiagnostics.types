@@ -1,0 +1,280 @@
+//// [tests/cases/compiler/standardMethodDecoratorStackDiagnostics.ts] ////
+
+=== standardMethodDecoratorStackDiagnostics.ts ===
+type OriginalCallable = (value: number) => number;
+>OriginalCallable : OriginalCallable
+>value : number
+
+type InnerCallable = (value: string) => boolean;
+>InnerCallable : InnerCallable
+>value : string
+
+type InvalidStageCallable = (value: bigint) => symbol;
+>InvalidStageCallable : InvalidStageCallable
+>value : bigint
+
+type FinalCallable = (value: boolean) => "final";
+>FinalCallable : FinalCallable
+>value : boolean
+
+type MismatchedOuterCallable = (value: Date) => Date;
+>MismatchedOuterCallable : MismatchedOuterCallable
+>value : Date
+
+type UnsupportedInnerOutput = { readonly unsupported: true };
+>UnsupportedInnerOutput : UnsupportedInnerOutput
+>unsupported : true
+>true : true
+
+function validInnerDecorator<This>(
+>validInnerDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => InnerCallable
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): InnerCallable {
+  return (value) => value.length > 0;
+>(value) => value.length > 0 : (value: string) => boolean
+>value : string
+>value.length > 0 : boolean
+>value.length : number
+>value : string
+>length : number
+>0 : 0
+}
+
+function mismatchedOuterTargetDecorator<This>(
+>mismatchedOuterTargetDecorator : <This>(value: MismatchedOuterCallable, context: ClassMethodDecoratorContext<This, MismatchedOuterCallable>) => FinalCallable
+
+  value: MismatchedOuterCallable,
+>value : MismatchedOuterCallable
+
+  context: ClassMethodDecoratorContext<This, MismatchedOuterCallable>,
+>context : ClassMethodDecoratorContext<This, MismatchedOuterCallable>
+
+): FinalCallable {
+  return () => "final";
+>() => "final" : () => "final"
+>"final" : "final"
+}
+
+function mismatchedOuterContextDecorator<This>(
+>mismatchedOuterContextDecorator : <This>(value: InnerCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => FinalCallable
+
+  value: InnerCallable,
+>value : InnerCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): FinalCallable {
+  return () => "final";
+>() => "final" : () => "final"
+>"final" : "final"
+}
+
+function voidOuterDecorator<This>(
+>voidOuterDecorator : <This>(value: InnerCallable, context: ClassMethodDecoratorContext<This, InnerCallable>) => void
+
+  value: InnerCallable,
+>value : InnerCallable
+
+  context: ClassMethodDecoratorContext<This, InnerCallable>,
+>context : ClassMethodDecoratorContext<This, InnerCallable>
+
+): void {
+}
+
+function unsupportedInnerDecorator<This>(
+>unsupportedInnerDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => UnsupportedInnerOutput
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): UnsupportedInnerOutput {
+  return { unsupported: true };
+>{ unsupported: true } : { unsupported: true; }
+>unsupported : true
+>true : true
+}
+
+function unsupportedRecoveryOuterDecorator<This>(
+>unsupportedRecoveryOuterDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => FinalCallable
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): FinalCallable {
+  return () => "final";
+>() => "final" : () => "final"
+>"final" : "final"
+}
+
+function invalidStageDecorator<This>(
+>invalidStageDecorator : <This>(value: MismatchedOuterCallable, context: ClassMethodDecoratorContext<This, MismatchedOuterCallable>) => InvalidStageCallable
+
+  value: MismatchedOuterCallable,
+>value : MismatchedOuterCallable
+
+  context: ClassMethodDecoratorContext<This, MismatchedOuterCallable>,
+>context : ClassMethodDecoratorContext<This, MismatchedOuterCallable>
+
+): InvalidStageCallable {
+  return (value) => Symbol(value.toString());
+>(value) => Symbol(value.toString()) : (value: bigint) => symbol
+>value : bigint
+>Symbol(value.toString()) : symbol
+>Symbol : SymbolConstructor
+>value.toString() : string
+>value.toString : (radix?: number) => string
+>value : bigint
+>toString : (radix?: number) => string
+}
+
+function recoveryOuterDecorator<This>(
+>recoveryOuterDecorator : <This>(value: InnerCallable, context: ClassMethodDecoratorContext<This, InnerCallable>) => FinalCallable
+
+  value: InnerCallable,
+>value : InnerCallable
+
+  context: ClassMethodDecoratorContext<This, InnerCallable>,
+>context : ClassMethodDecoratorContext<This, InnerCallable>
+
+): FinalCallable {
+  return () => "final";
+>() => "final" : () => "final"
+>"final" : "final"
+}
+
+export class StandardMethodDecoratorStackDiagnostics {
+>StandardMethodDecoratorStackDiagnostics : StandardMethodDecoratorStackDiagnostics
+
+  @mismatchedOuterTargetDecorator
+>mismatchedOuterTargetDecorator : <This>(value: MismatchedOuterCallable, context: ClassMethodDecoratorContext<This, MismatchedOuterCallable>) => FinalCallable
+
+  @validInnerDecorator
+>validInnerDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => InnerCallable
+
+  targetMismatch(value: number): number {
+>targetMismatch : InnerCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @mismatchedOuterContextDecorator
+>mismatchedOuterContextDecorator : <This>(value: InnerCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => FinalCallable
+
+  @validInnerDecorator
+>validInnerDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => InnerCallable
+
+  contextMismatch(value: number): number {
+>contextMismatch : InnerCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @voidOuterDecorator
+>voidOuterDecorator : <This>(value: InnerCallable, context: ClassMethodDecoratorContext<This, InnerCallable>) => void
+
+  @validInnerDecorator
+>validInnerDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => InnerCallable
+
+  changedPublicType(value: number): number {
+>changedPublicType : InnerCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @unsupportedRecoveryOuterDecorator
+>unsupportedRecoveryOuterDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => FinalCallable
+
+  @unsupportedInnerDecorator
+>unsupportedInnerDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => UnsupportedInnerOutput
+
+  unsupportedRecovery(value: number): number {
+>unsupportedRecovery : FinalCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @invalidStageDecorator
+>invalidStageDecorator : <This>(value: MismatchedOuterCallable, context: ClassMethodDecoratorContext<This, MismatchedOuterCallable>) => InvalidStageCallable
+
+  @validInnerDecorator
+>validInnerDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => InnerCallable
+
+  invalidFinal(value: number): number {
+>invalidFinal : InnerCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @recoveryOuterDecorator
+>recoveryOuterDecorator : <This>(value: InnerCallable, context: ClassMethodDecoratorContext<This, InnerCallable>) => FinalCallable
+
+  @invalidStageDecorator
+>invalidStageDecorator : <This>(value: MismatchedOuterCallable, context: ClassMethodDecoratorContext<This, MismatchedOuterCallable>) => InvalidStageCallable
+
+  @validInnerDecorator
+>validInnerDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => InnerCallable
+
+  recovery(value: number): number {
+>recovery : FinalCallable
+>value : number
+
+    return value;
+>value : number
+  }
+}
+
+const instance = new StandardMethodDecoratorStackDiagnostics();
+>instance : StandardMethodDecoratorStackDiagnostics
+>new StandardMethodDecoratorStackDiagnostics() : StandardMethodDecoratorStackDiagnostics
+>StandardMethodDecoratorStackDiagnostics : typeof StandardMethodDecoratorStackDiagnostics
+
+instance.changedPublicType(1);
+>instance.changedPublicType(1) : boolean
+>instance.changedPublicType : InnerCallable
+>instance : StandardMethodDecoratorStackDiagnostics
+>changedPublicType : InnerCallable
+>1 : 1
+
+export const invalidFinalCallable: InnerCallable = instance.invalidFinal;
+>invalidFinalCallable : InnerCallable
+>instance.invalidFinal : InnerCallable
+>instance : StandardMethodDecoratorStackDiagnostics
+>invalidFinal : InnerCallable
+
+export const recoveredCallable: FinalCallable = instance.recovery;
+>recoveredCallable : FinalCallable
+>instance.recovery : FinalCallable
+>instance : StandardMethodDecoratorStackDiagnostics
+>recovery : FinalCallable
+
+export const recoveredCall: "final" = instance.recovery(true);
+>recoveredCall : "final"
+>instance.recovery(true) : "final"
+>instance.recovery : FinalCallable
+>instance : StandardMethodDecoratorStackDiagnostics
+>recovery : FinalCallable
+>true : true
+

@@ -1,0 +1,91 @@
+//// [tests/cases/compiler/standardMethodDecoratorStackUnresolved.ts] ////
+
+=== standardMethodDecoratorStackUnresolved.ts ===
+export type OriginalCallable = (value: number) => number;
+>OriginalCallable : OriginalCallable
+>value : number
+
+export type IntermediateCallable = (value: string) => boolean;
+>IntermediateCallable : IntermediateCallable
+>value : string
+
+export type FinalCallable = (value: Date) => "final";
+>FinalCallable : FinalCallable
+>value : Date
+
+function validInner<This>(
+>validInner : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => IntermediateCallable
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): IntermediateCallable {
+  return (value) => value.length > 0;
+>(value) => value.length > 0 : (value: string) => boolean
+>value : string
+>value.length > 0 : boolean
+>value.length : number
+>value : string
+>length : number
+>0 : 0
+}
+
+function validOuter<This>(
+>validOuter : <This>(value: IntermediateCallable, context: ClassMethodDecoratorContext<This, IntermediateCallable>) => FinalCallable
+
+  value: IntermediateCallable,
+>value : IntermediateCallable
+
+  context: ClassMethodDecoratorContext<This, IntermediateCallable>,
+>context : ClassMethodDecoratorContext<This, IntermediateCallable>
+
+): FinalCallable {
+  return () => "final";
+>() => "final" : () => "final"
+>"final" : "final"
+}
+
+export class StandardMethodDecoratorStackUnresolved {
+>StandardMethodDecoratorStackUnresolved : StandardMethodDecoratorStackUnresolved
+
+  @validOuter
+>validOuter : <This>(value: IntermediateCallable, context: ClassMethodDecoratorContext<This, IntermediateCallable>) => FinalCallable
+
+  @unresolvedDecorator
+>unresolvedDecorator : any
+
+  @validInner
+>validInner : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => IntermediateCallable
+
+  method(value: number): number {
+>method : FinalCallable
+>value : number
+
+    return value;
+>value : number
+  }
+}
+
+const instance = new StandardMethodDecoratorStackUnresolved();
+>instance : StandardMethodDecoratorStackUnresolved
+>new StandardMethodDecoratorStackUnresolved() : StandardMethodDecoratorStackUnresolved
+>StandardMethodDecoratorStackUnresolved : typeof StandardMethodDecoratorStackUnresolved
+
+export const directFinalCall: "final" = instance.method(new Date());
+>directFinalCall : "final"
+>instance.method(new Date()) : "final"
+>instance.method : FinalCallable
+>instance : StandardMethodDecoratorStackUnresolved
+>method : FinalCallable
+>new Date() : Date
+>Date : DateConstructor
+
+export const finalCallable: FinalCallable = instance.method;
+>finalCallable : FinalCallable
+>instance.method : FinalCallable
+>instance : StandardMethodDecoratorStackUnresolved
+>method : FinalCallable
+
