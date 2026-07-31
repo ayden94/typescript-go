@@ -1,0 +1,234 @@
+//// [tests/cases/compiler/standardMethodDecoratorInheritance.ts] ////
+
+=== standardMethodDecoratorInheritance.ts ===
+type NumberSelfMethod<This> = (this: This, value: number) => This;
+>NumberSelfMethod : NumberSelfMethod<This>
+>this : This
+>value : number
+
+type PolymorphicStringSelfMethod<This> = <Receiver extends This>(
+>PolymorphicStringSelfMethod : PolymorphicStringSelfMethod<This>
+
+  this: Receiver,
+>this : Receiver
+
+  value: string,
+>value : string
+
+) => Receiver;
+
+function polymorphicThisMethodDecorator<This>(
+>polymorphicThisMethodDecorator : <This>(value: NumberSelfMethod<This>, context: ClassMethodDecoratorContext<This, NumberSelfMethod<This>>) => PolymorphicStringSelfMethod<This>
+
+  value: NumberSelfMethod<This>,
+>value : NumberSelfMethod<This>
+
+  context: ClassMethodDecoratorContext<This, NumberSelfMethod<This>>,
+>context : ClassMethodDecoratorContext<This, NumberSelfMethod<This>>
+
+): PolymorphicStringSelfMethod<This> {
+  return function <Receiver extends This>(this: Receiver, value: string): Receiver {
+>function <Receiver extends This>(this: Receiver, value: string): Receiver {    return this;  } : <Receiver extends This>(this: Receiver, value: string) => Receiver
+>this : Receiver
+>value : string
+
+    return this;
+>this : Receiver
+
+  };
+}
+
+export class PolymorphicThisBase {
+>PolymorphicThisBase : PolymorphicThisBase
+
+  @polymorphicThisMethodDecorator
+>polymorphicThisMethodDecorator : <This>(value: NumberSelfMethod<This>, context: ClassMethodDecoratorContext<This, NumberSelfMethod<This>>) => PolymorphicStringSelfMethod<This>
+
+  public method(this: this, value: number): this {
+>method : PolymorphicStringSelfMethod<this>
+>this : this
+>value : number
+
+    return this;
+>this : this
+  }
+}
+
+export class PolymorphicThisDerived extends PolymorphicThisBase {
+>PolymorphicThisDerived : PolymorphicThisDerived
+>PolymorphicThisBase : PolymorphicThisBase
+
+  public readonly derived = true;
+>derived : true
+>true : true
+}
+
+export const polymorphicBaseResult: PolymorphicThisBase = new PolymorphicThisBase().method("base");
+>polymorphicBaseResult : PolymorphicThisBase
+>new PolymorphicThisBase().method("base") : PolymorphicThisBase
+>new PolymorphicThisBase().method : PolymorphicStringSelfMethod<PolymorphicThisBase>
+>new PolymorphicThisBase() : PolymorphicThisBase
+>PolymorphicThisBase : typeof PolymorphicThisBase
+>method : PolymorphicStringSelfMethod<PolymorphicThisBase>
+>"base" : "base"
+
+export const polymorphicDerivedResult: PolymorphicThisDerived = new PolymorphicThisDerived().method("derived");
+>polymorphicDerivedResult : PolymorphicThisDerived
+>new PolymorphicThisDerived().method("derived") : PolymorphicThisDerived
+>new PolymorphicThisDerived().method : PolymorphicStringSelfMethod<PolymorphicThisDerived>
+>new PolymorphicThisDerived() : PolymorphicThisDerived
+>PolymorphicThisDerived : typeof PolymorphicThisDerived
+>method : PolymorphicStringSelfMethod<PolymorphicThisDerived>
+>"derived" : "derived"
+
+export const extractedPolymorphicMethod = new PolymorphicThisDerived().method;
+>extractedPolymorphicMethod : PolymorphicStringSelfMethod<PolymorphicThisDerived>
+>new PolymorphicThisDerived().method : PolymorphicStringSelfMethod<PolymorphicThisDerived>
+>new PolymorphicThisDerived() : PolymorphicThisDerived
+>PolymorphicThisDerived : typeof PolymorphicThisDerived
+>method : PolymorphicStringSelfMethod<PolymorphicThisDerived>
+
+export const extractedPolymorphicCallResult: PolymorphicThisDerived = extractedPolymorphicMethod.call(
+>extractedPolymorphicCallResult : PolymorphicThisDerived
+>extractedPolymorphicMethod.call(  new PolymorphicThisDerived(),  "call",) : PolymorphicThisDerived
+>extractedPolymorphicMethod.call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+>extractedPolymorphicMethod : PolymorphicStringSelfMethod<PolymorphicThisDerived>
+>call : <T, A extends any[], R>(this: (this: T, ...args: A) => R, thisArg: T, ...args: A) => R
+
+  new PolymorphicThisDerived(),
+>new PolymorphicThisDerived() : PolymorphicThisDerived
+>PolymorphicThisDerived : typeof PolymorphicThisDerived
+
+  "call",
+>"call" : "call"
+
+);
+
+type NumberToNumber = (value: number) => number;
+>NumberToNumber : NumberToNumber
+>value : number
+
+export type StringToBoolean = (value: string) => boolean;
+>StringToBoolean : StringToBoolean
+>value : string
+
+function stringToBooleanMethodDecorator<This>(
+>stringToBooleanMethodDecorator : <This>(value: NumberToNumber, context: ClassMethodDecoratorContext<This, NumberToNumber>) => StringToBoolean
+
+  value: NumberToNumber,
+>value : NumberToNumber
+
+  context: ClassMethodDecoratorContext<This, NumberToNumber>,
+>context : ClassMethodDecoratorContext<This, NumberToNumber>
+
+): StringToBoolean {
+  return (value) => value.length > 0;
+>(value) => value.length > 0 : (value: string) => boolean
+>value : string
+>value.length > 0 : boolean
+>value.length : number
+>value : string
+>length : number
+>0 : 0
+}
+
+export interface StringToBooleanContract {
+  method(value: string): boolean;
+>method : (value: string) => boolean
+>value : string
+}
+
+export class DecoratedBase implements StringToBooleanContract {
+>DecoratedBase : DecoratedBase
+
+  @stringToBooleanMethodDecorator
+>stringToBooleanMethodDecorator : <This>(value: NumberToNumber, context: ClassMethodDecoratorContext<This, NumberToNumber>) => StringToBoolean
+
+  public method(value: number): number {
+>method : StringToBoolean
+>value : number
+
+    return value;
+>value : number
+  }
+}
+
+export class DecoratedDerived extends DecoratedBase {}
+>DecoratedDerived : DecoratedDerived
+>DecoratedBase : DecoratedBase
+
+export const inheritedDecoratedMethod = new DecoratedDerived().method;
+>inheritedDecoratedMethod : StringToBoolean
+>new DecoratedDerived().method : StringToBoolean
+>new DecoratedDerived() : DecoratedDerived
+>DecoratedDerived : typeof DecoratedDerived
+>method : StringToBoolean
+
+export const inheritedDecoratedResult: boolean = inheritedDecoratedMethod("inherited");
+>inheritedDecoratedResult : boolean
+>inheritedDecoratedMethod("inherited") : boolean
+>inheritedDecoratedMethod : StringToBoolean
+>"inherited" : "inherited"
+
+export const implementedContract: StringToBooleanContract = new DecoratedBase();
+>implementedContract : StringToBooleanContract
+>new DecoratedBase() : DecoratedBase
+>DecoratedBase : typeof DecoratedBase
+
+export const implementedContractResult: boolean = implementedContract.method("implemented");
+>implementedContractResult : boolean
+>implementedContract.method("implemented") : boolean
+>implementedContract.method : (value: string) => boolean
+>implementedContract : StringToBooleanContract
+>method : (value: string) => boolean
+>"implemented" : "implemented"
+
+export class DecoratedOverride extends DecoratedBase {
+>DecoratedOverride : DecoratedOverride
+>DecoratedBase : DecoratedBase
+
+  @stringToBooleanMethodDecorator
+>stringToBooleanMethodDecorator : <This>(value: NumberToNumber, context: ClassMethodDecoratorContext<This, NumberToNumber>) => StringToBoolean
+
+  public override method(value: number): number {
+>method : StringToBoolean
+>value : number
+
+    return value;
+>value : number
+  }
+}
+
+export const decoratedOverride = new DecoratedOverride();
+>decoratedOverride : DecoratedOverride
+>new DecoratedOverride() : DecoratedOverride
+>DecoratedOverride : typeof DecoratedOverride
+
+export const overrideDerivedMethod = decoratedOverride.method;
+>overrideDerivedMethod : StringToBoolean
+>decoratedOverride.method : StringToBoolean
+>decoratedOverride : DecoratedOverride
+>method : StringToBoolean
+
+export const overrideDerivedResult: boolean = overrideDerivedMethod("derived");
+>overrideDerivedResult : boolean
+>overrideDerivedMethod("derived") : boolean
+>overrideDerivedMethod : StringToBoolean
+>"derived" : "derived"
+
+export const overrideAsBase: DecoratedBase = decoratedOverride;
+>overrideAsBase : DecoratedBase
+>decoratedOverride : DecoratedOverride
+
+export const overrideBaseMethod = overrideAsBase.method;
+>overrideBaseMethod : StringToBoolean
+>overrideAsBase.method : StringToBoolean
+>overrideAsBase : DecoratedBase
+>method : StringToBoolean
+
+export const overrideBaseResult: boolean = overrideBaseMethod("base");
+>overrideBaseResult : boolean
+>overrideBaseMethod("base") : boolean
+>overrideBaseMethod : StringToBoolean
+>"base" : "base"
+

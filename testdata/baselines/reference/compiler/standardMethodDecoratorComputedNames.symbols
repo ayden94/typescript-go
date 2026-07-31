@@ -1,0 +1,170 @@
+//// [tests/cases/compiler/standardMethodDecoratorComputedNames.ts] ////
+
+=== standardMethodDecoratorComputedNames.ts ===
+export const computedName = "computed" as const;
+>computedName : Symbol(computedName, Decl(standardMethodDecoratorComputedNames.ts, 0, 12))
+>const : Symbol(const)
+
+export const symbolMethod: unique symbol = Symbol();
+>symbolMethod : Symbol(symbolMethod, Decl(standardMethodDecoratorComputedNames.ts, 1, 12))
+>Symbol : Symbol(Symbol, Decl(lib.es5.d.ts, --, --), Decl(lib.es2015.symbol.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --), Decl(lib.es2019.symbol.d.ts, --, --))
+
+type ComputedSourceCallable = (value: number) => number;
+>ComputedSourceCallable : Symbol(ComputedSourceCallable, Decl(standardMethodDecoratorComputedNames.ts, 1, 52))
+>value : Symbol(value, Decl(standardMethodDecoratorComputedNames.ts, 3, 31))
+
+type ComputedReplacementCallable = (value: string) => boolean;
+>ComputedReplacementCallable : Symbol(ComputedReplacementCallable, Decl(standardMethodDecoratorComputedNames.ts, 3, 56))
+>value : Symbol(value, Decl(standardMethodDecoratorComputedNames.ts, 4, 36))
+
+type SymbolSourceCallable = (value: string) => string;
+>SymbolSourceCallable : Symbol(SymbolSourceCallable, Decl(standardMethodDecoratorComputedNames.ts, 4, 62))
+>value : Symbol(value, Decl(standardMethodDecoratorComputedNames.ts, 5, 29))
+
+type SymbolReplacementCallable = (value: number) => Date;
+>SymbolReplacementCallable : Symbol(SymbolReplacementCallable, Decl(standardMethodDecoratorComputedNames.ts, 5, 54))
+>value : Symbol(value, Decl(standardMethodDecoratorComputedNames.ts, 6, 34))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+type ComputedMethodContext = ClassMethodDecoratorContext<
+>ComputedMethodContext : Symbol(ComputedMethodContext, Decl(standardMethodDecoratorComputedNames.ts, 6, 57))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+
+  StandardMethodDecoratorComputedNames,
+>StandardMethodDecoratorComputedNames : Symbol(StandardMethodDecoratorComputedNames, Decl(standardMethodDecoratorComputedNames.ts, 34, 1))
+
+  ComputedSourceCallable
+>ComputedSourceCallable : Symbol(ComputedSourceCallable, Decl(standardMethodDecoratorComputedNames.ts, 1, 52))
+
+> & {
+  readonly name: typeof computedName;
+>name : Symbol(name, Decl(standardMethodDecoratorComputedNames.ts, 11, 5))
+>computedName : Symbol(computedName, Decl(standardMethodDecoratorComputedNames.ts, 0, 12))
+
+};
+
+type SymbolMethodContext = ClassMethodDecoratorContext<
+>SymbolMethodContext : Symbol(SymbolMethodContext, Decl(standardMethodDecoratorComputedNames.ts, 13, 2))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+
+  StandardMethodDecoratorComputedNames,
+>StandardMethodDecoratorComputedNames : Symbol(StandardMethodDecoratorComputedNames, Decl(standardMethodDecoratorComputedNames.ts, 34, 1))
+
+  SymbolSourceCallable
+>SymbolSourceCallable : Symbol(SymbolSourceCallable, Decl(standardMethodDecoratorComputedNames.ts, 4, 62))
+
+> & {
+  readonly name: typeof symbolMethod;
+>name : Symbol(name, Decl(standardMethodDecoratorComputedNames.ts, 18, 5))
+>symbolMethod : Symbol(symbolMethod, Decl(standardMethodDecoratorComputedNames.ts, 1, 12))
+
+};
+
+function computedMethodDecorator(
+>computedMethodDecorator : Symbol(computedMethodDecorator, Decl(standardMethodDecoratorComputedNames.ts, 20, 2))
+
+  value: ComputedSourceCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorComputedNames.ts, 22, 33))
+>ComputedSourceCallable : Symbol(ComputedSourceCallable, Decl(standardMethodDecoratorComputedNames.ts, 1, 52))
+
+  context: ComputedMethodContext,
+>context : Symbol(context, Decl(standardMethodDecoratorComputedNames.ts, 23, 32))
+>ComputedMethodContext : Symbol(ComputedMethodContext, Decl(standardMethodDecoratorComputedNames.ts, 6, 57))
+
+): ComputedReplacementCallable {
+>ComputedReplacementCallable : Symbol(ComputedReplacementCallable, Decl(standardMethodDecoratorComputedNames.ts, 3, 56))
+
+  return (input) => context.name === computedName && value(input.length) > 0;
+>input : Symbol(input, Decl(standardMethodDecoratorComputedNames.ts, 26, 10))
+>context.name : Symbol(name, Decl(lib.decorators.d.ts, --, --), Decl(standardMethodDecoratorComputedNames.ts, 11, 5))
+>context : Symbol(context, Decl(standardMethodDecoratorComputedNames.ts, 23, 32))
+>name : Symbol(name, Decl(lib.decorators.d.ts, --, --), Decl(standardMethodDecoratorComputedNames.ts, 11, 5))
+>computedName : Symbol(computedName, Decl(standardMethodDecoratorComputedNames.ts, 0, 12))
+>value : Symbol(value, Decl(standardMethodDecoratorComputedNames.ts, 22, 33))
+>input.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>input : Symbol(input, Decl(standardMethodDecoratorComputedNames.ts, 26, 10))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+}
+
+function symbolMethodDecorator(
+>symbolMethodDecorator : Symbol(symbolMethodDecorator, Decl(standardMethodDecoratorComputedNames.ts, 27, 1))
+
+  value: SymbolSourceCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorComputedNames.ts, 29, 31))
+>SymbolSourceCallable : Symbol(SymbolSourceCallable, Decl(standardMethodDecoratorComputedNames.ts, 4, 62))
+
+  context: SymbolMethodContext,
+>context : Symbol(context, Decl(standardMethodDecoratorComputedNames.ts, 30, 30))
+>SymbolMethodContext : Symbol(SymbolMethodContext, Decl(standardMethodDecoratorComputedNames.ts, 13, 2))
+
+): SymbolReplacementCallable {
+>SymbolReplacementCallable : Symbol(SymbolReplacementCallable, Decl(standardMethodDecoratorComputedNames.ts, 5, 54))
+
+  return (input) => new Date(value(`${String(context.name)}:${input}`).length);
+>input : Symbol(input, Decl(standardMethodDecoratorComputedNames.ts, 33, 10))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+>value(`${String(context.name)}:${input}`).length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorComputedNames.ts, 29, 31))
+>String : Symbol(String, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es2015.core.d.ts, --, --), Decl(lib.es2015.iterable.d.ts, --, --) ... and 6 more)
+>context.name : Symbol(name, Decl(lib.decorators.d.ts, --, --), Decl(standardMethodDecoratorComputedNames.ts, 18, 5))
+>context : Symbol(context, Decl(standardMethodDecoratorComputedNames.ts, 30, 30))
+>name : Symbol(name, Decl(lib.decorators.d.ts, --, --), Decl(standardMethodDecoratorComputedNames.ts, 18, 5))
+>input : Symbol(input, Decl(standardMethodDecoratorComputedNames.ts, 33, 10))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+}
+
+export class StandardMethodDecoratorComputedNames {
+>StandardMethodDecoratorComputedNames : Symbol(StandardMethodDecoratorComputedNames, Decl(standardMethodDecoratorComputedNames.ts, 34, 1))
+
+  @computedMethodDecorator
+>computedMethodDecorator : Symbol(computedMethodDecorator, Decl(standardMethodDecoratorComputedNames.ts, 20, 2))
+
+  [computedName](value: number): number {
+>[computedName] : Symbol(StandardMethodDecoratorComputedNames[computedName], Decl(standardMethodDecoratorComputedNames.ts, 36, 51))
+>computedName : Symbol(computedName, Decl(standardMethodDecoratorComputedNames.ts, 0, 12))
+>value : Symbol(value, Decl(standardMethodDecoratorComputedNames.ts, 38, 17))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorComputedNames.ts, 38, 17))
+  }
+
+  @symbolMethodDecorator
+>symbolMethodDecorator : Symbol(symbolMethodDecorator, Decl(standardMethodDecoratorComputedNames.ts, 27, 1))
+
+  [symbolMethod](value: string): string {
+>[symbolMethod] : Symbol(StandardMethodDecoratorComputedNames[symbolMethod], Decl(standardMethodDecoratorComputedNames.ts, 40, 3))
+>symbolMethod : Symbol(symbolMethod, Decl(standardMethodDecoratorComputedNames.ts, 1, 12))
+>value : Symbol(value, Decl(standardMethodDecoratorComputedNames.ts, 43, 17))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorComputedNames.ts, 43, 17))
+  }
+}
+
+export const instance = new StandardMethodDecoratorComputedNames();
+>instance : Symbol(instance, Decl(standardMethodDecoratorComputedNames.ts, 48, 12))
+>StandardMethodDecoratorComputedNames : Symbol(StandardMethodDecoratorComputedNames, Decl(standardMethodDecoratorComputedNames.ts, 34, 1))
+
+export const computedResult: boolean = instance[computedName]("value");
+>computedResult : Symbol(computedResult, Decl(standardMethodDecoratorComputedNames.ts, 49, 12))
+>instance : Symbol(instance, Decl(standardMethodDecoratorComputedNames.ts, 48, 12))
+>computedName : Symbol(computedName, Decl(standardMethodDecoratorComputedNames.ts, 0, 12))
+
+export const symbolResult: Date = instance[symbolMethod](0);
+>symbolResult : Symbol(symbolResult, Decl(standardMethodDecoratorComputedNames.ts, 50, 12))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+>instance : Symbol(instance, Decl(standardMethodDecoratorComputedNames.ts, 48, 12))
+>symbolMethod : Symbol(symbolMethod, Decl(standardMethodDecoratorComputedNames.ts, 1, 12))
+
+export const computedCallable: ComputedReplacementCallable = instance[computedName];
+>computedCallable : Symbol(computedCallable, Decl(standardMethodDecoratorComputedNames.ts, 51, 12))
+>ComputedReplacementCallable : Symbol(ComputedReplacementCallable, Decl(standardMethodDecoratorComputedNames.ts, 3, 56))
+>instance : Symbol(instance, Decl(standardMethodDecoratorComputedNames.ts, 48, 12))
+>computedName : Symbol(computedName, Decl(standardMethodDecoratorComputedNames.ts, 0, 12))
+
+export const symbolCallable: SymbolReplacementCallable = instance[symbolMethod];
+>symbolCallable : Symbol(symbolCallable, Decl(standardMethodDecoratorComputedNames.ts, 52, 12))
+>SymbolReplacementCallable : Symbol(SymbolReplacementCallable, Decl(standardMethodDecoratorComputedNames.ts, 5, 54))
+>instance : Symbol(instance, Decl(standardMethodDecoratorComputedNames.ts, 48, 12))
+>symbolMethod : Symbol(symbolMethod, Decl(standardMethodDecoratorComputedNames.ts, 1, 12))
+

@@ -1,0 +1,244 @@
+//// [tests/cases/compiler/standardMethodDecoratorInheritance.ts] ////
+
+=== standardMethodDecoratorInheritance.ts ===
+type NumberSelfMethod<This> = (this: This, value: number) => This;
+>NumberSelfMethod : Symbol(NumberSelfMethod, Decl(standardMethodDecoratorInheritance.ts, 0, 0))
+>This : Symbol(This, Decl(standardMethodDecoratorInheritance.ts, 0, 22))
+>this : Symbol(this, Decl(standardMethodDecoratorInheritance.ts, 0, 31))
+>This : Symbol(This, Decl(standardMethodDecoratorInheritance.ts, 0, 22))
+>value : Symbol(value, Decl(standardMethodDecoratorInheritance.ts, 0, 42))
+>This : Symbol(This, Decl(standardMethodDecoratorInheritance.ts, 0, 22))
+
+type PolymorphicStringSelfMethod<This> = <Receiver extends This>(
+>PolymorphicStringSelfMethod : Symbol(PolymorphicStringSelfMethod, Decl(standardMethodDecoratorInheritance.ts, 0, 66))
+>This : Symbol(This, Decl(standardMethodDecoratorInheritance.ts, 1, 33))
+>Receiver : Symbol(Receiver, Decl(standardMethodDecoratorInheritance.ts, 1, 42))
+>This : Symbol(This, Decl(standardMethodDecoratorInheritance.ts, 1, 33))
+
+  this: Receiver,
+>this : Symbol(this, Decl(standardMethodDecoratorInheritance.ts, 1, 65))
+>Receiver : Symbol(Receiver, Decl(standardMethodDecoratorInheritance.ts, 1, 42))
+
+  value: string,
+>value : Symbol(value, Decl(standardMethodDecoratorInheritance.ts, 2, 17))
+
+) => Receiver;
+>Receiver : Symbol(Receiver, Decl(standardMethodDecoratorInheritance.ts, 1, 42))
+
+function polymorphicThisMethodDecorator<This>(
+>polymorphicThisMethodDecorator : Symbol(polymorphicThisMethodDecorator, Decl(standardMethodDecoratorInheritance.ts, 4, 14))
+>This : Symbol(This, Decl(standardMethodDecoratorInheritance.ts, 6, 40))
+
+  value: NumberSelfMethod<This>,
+>value : Symbol(value, Decl(standardMethodDecoratorInheritance.ts, 6, 46))
+>NumberSelfMethod : Symbol(NumberSelfMethod, Decl(standardMethodDecoratorInheritance.ts, 0, 0))
+>This : Symbol(This, Decl(standardMethodDecoratorInheritance.ts, 6, 40))
+
+  context: ClassMethodDecoratorContext<This, NumberSelfMethod<This>>,
+>context : Symbol(context, Decl(standardMethodDecoratorInheritance.ts, 7, 32))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorInheritance.ts, 6, 40))
+>NumberSelfMethod : Symbol(NumberSelfMethod, Decl(standardMethodDecoratorInheritance.ts, 0, 0))
+>This : Symbol(This, Decl(standardMethodDecoratorInheritance.ts, 6, 40))
+
+): PolymorphicStringSelfMethod<This> {
+>PolymorphicStringSelfMethod : Symbol(PolymorphicStringSelfMethod, Decl(standardMethodDecoratorInheritance.ts, 0, 66))
+>This : Symbol(This, Decl(standardMethodDecoratorInheritance.ts, 6, 40))
+
+  return function <Receiver extends This>(this: Receiver, value: string): Receiver {
+>Receiver : Symbol(Receiver, Decl(standardMethodDecoratorInheritance.ts, 10, 19))
+>This : Symbol(This, Decl(standardMethodDecoratorInheritance.ts, 6, 40))
+>this : Symbol(this, Decl(standardMethodDecoratorInheritance.ts, 10, 42))
+>Receiver : Symbol(Receiver, Decl(standardMethodDecoratorInheritance.ts, 10, 19))
+>value : Symbol(value, Decl(standardMethodDecoratorInheritance.ts, 10, 57))
+>Receiver : Symbol(Receiver, Decl(standardMethodDecoratorInheritance.ts, 10, 19))
+
+    return this;
+>this : Symbol(this, Decl(standardMethodDecoratorInheritance.ts, 10, 42))
+
+  };
+}
+
+export class PolymorphicThisBase {
+>PolymorphicThisBase : Symbol(PolymorphicThisBase, Decl(standardMethodDecoratorInheritance.ts, 13, 1))
+
+  @polymorphicThisMethodDecorator
+>polymorphicThisMethodDecorator : Symbol(polymorphicThisMethodDecorator, Decl(standardMethodDecoratorInheritance.ts, 4, 14))
+
+  public method(this: this, value: number): this {
+>method : Symbol(PolymorphicThisBase.method, Decl(standardMethodDecoratorInheritance.ts, 15, 34))
+>this : Symbol(this, Decl(standardMethodDecoratorInheritance.ts, 17, 16))
+>value : Symbol(value, Decl(standardMethodDecoratorInheritance.ts, 17, 27))
+
+    return this;
+>this : Symbol(this, Decl(standardMethodDecoratorInheritance.ts, 17, 16))
+  }
+}
+
+export class PolymorphicThisDerived extends PolymorphicThisBase {
+>PolymorphicThisDerived : Symbol(PolymorphicThisDerived, Decl(standardMethodDecoratorInheritance.ts, 20, 1))
+>PolymorphicThisBase : Symbol(PolymorphicThisBase, Decl(standardMethodDecoratorInheritance.ts, 13, 1))
+
+  public readonly derived = true;
+>derived : Symbol(PolymorphicThisDerived.derived, Decl(standardMethodDecoratorInheritance.ts, 22, 65))
+}
+
+export const polymorphicBaseResult: PolymorphicThisBase = new PolymorphicThisBase().method("base");
+>polymorphicBaseResult : Symbol(polymorphicBaseResult, Decl(standardMethodDecoratorInheritance.ts, 26, 12))
+>PolymorphicThisBase : Symbol(PolymorphicThisBase, Decl(standardMethodDecoratorInheritance.ts, 13, 1))
+>new PolymorphicThisBase().method : Symbol(PolymorphicThisBase.method, Decl(standardMethodDecoratorInheritance.ts, 15, 34))
+>PolymorphicThisBase : Symbol(PolymorphicThisBase, Decl(standardMethodDecoratorInheritance.ts, 13, 1))
+>method : Symbol(PolymorphicThisBase.method, Decl(standardMethodDecoratorInheritance.ts, 15, 34))
+
+export const polymorphicDerivedResult: PolymorphicThisDerived = new PolymorphicThisDerived().method("derived");
+>polymorphicDerivedResult : Symbol(polymorphicDerivedResult, Decl(standardMethodDecoratorInheritance.ts, 27, 12))
+>PolymorphicThisDerived : Symbol(PolymorphicThisDerived, Decl(standardMethodDecoratorInheritance.ts, 20, 1))
+>new PolymorphicThisDerived().method : Symbol(PolymorphicThisBase.method, Decl(standardMethodDecoratorInheritance.ts, 15, 34))
+>PolymorphicThisDerived : Symbol(PolymorphicThisDerived, Decl(standardMethodDecoratorInheritance.ts, 20, 1))
+>method : Symbol(PolymorphicThisBase.method, Decl(standardMethodDecoratorInheritance.ts, 15, 34))
+
+export const extractedPolymorphicMethod = new PolymorphicThisDerived().method;
+>extractedPolymorphicMethod : Symbol(extractedPolymorphicMethod, Decl(standardMethodDecoratorInheritance.ts, 28, 12))
+>new PolymorphicThisDerived().method : Symbol(PolymorphicThisBase.method, Decl(standardMethodDecoratorInheritance.ts, 15, 34))
+>PolymorphicThisDerived : Symbol(PolymorphicThisDerived, Decl(standardMethodDecoratorInheritance.ts, 20, 1))
+>method : Symbol(PolymorphicThisBase.method, Decl(standardMethodDecoratorInheritance.ts, 15, 34))
+
+export const extractedPolymorphicCallResult: PolymorphicThisDerived = extractedPolymorphicMethod.call(
+>extractedPolymorphicCallResult : Symbol(extractedPolymorphicCallResult, Decl(standardMethodDecoratorInheritance.ts, 29, 12))
+>PolymorphicThisDerived : Symbol(PolymorphicThisDerived, Decl(standardMethodDecoratorInheritance.ts, 20, 1))
+>extractedPolymorphicMethod.call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+>extractedPolymorphicMethod : Symbol(extractedPolymorphicMethod, Decl(standardMethodDecoratorInheritance.ts, 28, 12))
+>call : Symbol(CallableFunction.call, Decl(lib.es5.d.ts, --, --))
+
+  new PolymorphicThisDerived(),
+>PolymorphicThisDerived : Symbol(PolymorphicThisDerived, Decl(standardMethodDecoratorInheritance.ts, 20, 1))
+
+  "call",
+);
+
+type NumberToNumber = (value: number) => number;
+>NumberToNumber : Symbol(NumberToNumber, Decl(standardMethodDecoratorInheritance.ts, 32, 2))
+>value : Symbol(value, Decl(standardMethodDecoratorInheritance.ts, 34, 23))
+
+export type StringToBoolean = (value: string) => boolean;
+>StringToBoolean : Symbol(StringToBoolean, Decl(standardMethodDecoratorInheritance.ts, 34, 48))
+>value : Symbol(value, Decl(standardMethodDecoratorInheritance.ts, 35, 31))
+
+function stringToBooleanMethodDecorator<This>(
+>stringToBooleanMethodDecorator : Symbol(stringToBooleanMethodDecorator, Decl(standardMethodDecoratorInheritance.ts, 35, 57))
+>This : Symbol(This, Decl(standardMethodDecoratorInheritance.ts, 37, 40))
+
+  value: NumberToNumber,
+>value : Symbol(value, Decl(standardMethodDecoratorInheritance.ts, 37, 46))
+>NumberToNumber : Symbol(NumberToNumber, Decl(standardMethodDecoratorInheritance.ts, 32, 2))
+
+  context: ClassMethodDecoratorContext<This, NumberToNumber>,
+>context : Symbol(context, Decl(standardMethodDecoratorInheritance.ts, 38, 24))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorInheritance.ts, 37, 40))
+>NumberToNumber : Symbol(NumberToNumber, Decl(standardMethodDecoratorInheritance.ts, 32, 2))
+
+): StringToBoolean {
+>StringToBoolean : Symbol(StringToBoolean, Decl(standardMethodDecoratorInheritance.ts, 34, 48))
+
+  return (value) => value.length > 0;
+>value : Symbol(value, Decl(standardMethodDecoratorInheritance.ts, 41, 10))
+>value.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorInheritance.ts, 41, 10))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+}
+
+export interface StringToBooleanContract {
+>StringToBooleanContract : Symbol(StringToBooleanContract, Decl(standardMethodDecoratorInheritance.ts, 42, 1))
+
+  method(value: string): boolean;
+>method : Symbol(StringToBooleanContract.method, Decl(standardMethodDecoratorInheritance.ts, 44, 42))
+>value : Symbol(value, Decl(standardMethodDecoratorInheritance.ts, 45, 9))
+}
+
+export class DecoratedBase implements StringToBooleanContract {
+>DecoratedBase : Symbol(DecoratedBase, Decl(standardMethodDecoratorInheritance.ts, 46, 1))
+>StringToBooleanContract : Symbol(StringToBooleanContract, Decl(standardMethodDecoratorInheritance.ts, 42, 1))
+
+  @stringToBooleanMethodDecorator
+>stringToBooleanMethodDecorator : Symbol(stringToBooleanMethodDecorator, Decl(standardMethodDecoratorInheritance.ts, 35, 57))
+
+  public method(value: number): number {
+>method : Symbol(DecoratedBase.method, Decl(standardMethodDecoratorInheritance.ts, 48, 63))
+>value : Symbol(value, Decl(standardMethodDecoratorInheritance.ts, 50, 16))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorInheritance.ts, 50, 16))
+  }
+}
+
+export class DecoratedDerived extends DecoratedBase {}
+>DecoratedDerived : Symbol(DecoratedDerived, Decl(standardMethodDecoratorInheritance.ts, 53, 1))
+>DecoratedBase : Symbol(DecoratedBase, Decl(standardMethodDecoratorInheritance.ts, 46, 1))
+
+export const inheritedDecoratedMethod = new DecoratedDerived().method;
+>inheritedDecoratedMethod : Symbol(inheritedDecoratedMethod, Decl(standardMethodDecoratorInheritance.ts, 57, 12))
+>new DecoratedDerived().method : Symbol(DecoratedBase.method, Decl(standardMethodDecoratorInheritance.ts, 48, 63))
+>DecoratedDerived : Symbol(DecoratedDerived, Decl(standardMethodDecoratorInheritance.ts, 53, 1))
+>method : Symbol(DecoratedBase.method, Decl(standardMethodDecoratorInheritance.ts, 48, 63))
+
+export const inheritedDecoratedResult: boolean = inheritedDecoratedMethod("inherited");
+>inheritedDecoratedResult : Symbol(inheritedDecoratedResult, Decl(standardMethodDecoratorInheritance.ts, 58, 12))
+>inheritedDecoratedMethod : Symbol(inheritedDecoratedMethod, Decl(standardMethodDecoratorInheritance.ts, 57, 12))
+
+export const implementedContract: StringToBooleanContract = new DecoratedBase();
+>implementedContract : Symbol(implementedContract, Decl(standardMethodDecoratorInheritance.ts, 59, 12))
+>StringToBooleanContract : Symbol(StringToBooleanContract, Decl(standardMethodDecoratorInheritance.ts, 42, 1))
+>DecoratedBase : Symbol(DecoratedBase, Decl(standardMethodDecoratorInheritance.ts, 46, 1))
+
+export const implementedContractResult: boolean = implementedContract.method("implemented");
+>implementedContractResult : Symbol(implementedContractResult, Decl(standardMethodDecoratorInheritance.ts, 60, 12))
+>implementedContract.method : Symbol(StringToBooleanContract.method, Decl(standardMethodDecoratorInheritance.ts, 44, 42))
+>implementedContract : Symbol(implementedContract, Decl(standardMethodDecoratorInheritance.ts, 59, 12))
+>method : Symbol(StringToBooleanContract.method, Decl(standardMethodDecoratorInheritance.ts, 44, 42))
+
+export class DecoratedOverride extends DecoratedBase {
+>DecoratedOverride : Symbol(DecoratedOverride, Decl(standardMethodDecoratorInheritance.ts, 60, 92))
+>DecoratedBase : Symbol(DecoratedBase, Decl(standardMethodDecoratorInheritance.ts, 46, 1))
+
+  @stringToBooleanMethodDecorator
+>stringToBooleanMethodDecorator : Symbol(stringToBooleanMethodDecorator, Decl(standardMethodDecoratorInheritance.ts, 35, 57))
+
+  public override method(value: number): number {
+>method : Symbol(DecoratedOverride.method, Decl(standardMethodDecoratorInheritance.ts, 62, 54))
+>value : Symbol(value, Decl(standardMethodDecoratorInheritance.ts, 64, 25))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorInheritance.ts, 64, 25))
+  }
+}
+
+export const decoratedOverride = new DecoratedOverride();
+>decoratedOverride : Symbol(decoratedOverride, Decl(standardMethodDecoratorInheritance.ts, 69, 12))
+>DecoratedOverride : Symbol(DecoratedOverride, Decl(standardMethodDecoratorInheritance.ts, 60, 92))
+
+export const overrideDerivedMethod = decoratedOverride.method;
+>overrideDerivedMethod : Symbol(overrideDerivedMethod, Decl(standardMethodDecoratorInheritance.ts, 70, 12))
+>decoratedOverride.method : Symbol(DecoratedOverride.method, Decl(standardMethodDecoratorInheritance.ts, 62, 54))
+>decoratedOverride : Symbol(decoratedOverride, Decl(standardMethodDecoratorInheritance.ts, 69, 12))
+>method : Symbol(DecoratedOverride.method, Decl(standardMethodDecoratorInheritance.ts, 62, 54))
+
+export const overrideDerivedResult: boolean = overrideDerivedMethod("derived");
+>overrideDerivedResult : Symbol(overrideDerivedResult, Decl(standardMethodDecoratorInheritance.ts, 71, 12))
+>overrideDerivedMethod : Symbol(overrideDerivedMethod, Decl(standardMethodDecoratorInheritance.ts, 70, 12))
+
+export const overrideAsBase: DecoratedBase = decoratedOverride;
+>overrideAsBase : Symbol(overrideAsBase, Decl(standardMethodDecoratorInheritance.ts, 72, 12))
+>DecoratedBase : Symbol(DecoratedBase, Decl(standardMethodDecoratorInheritance.ts, 46, 1))
+>decoratedOverride : Symbol(decoratedOverride, Decl(standardMethodDecoratorInheritance.ts, 69, 12))
+
+export const overrideBaseMethod = overrideAsBase.method;
+>overrideBaseMethod : Symbol(overrideBaseMethod, Decl(standardMethodDecoratorInheritance.ts, 73, 12))
+>overrideAsBase.method : Symbol(DecoratedBase.method, Decl(standardMethodDecoratorInheritance.ts, 48, 63))
+>overrideAsBase : Symbol(overrideAsBase, Decl(standardMethodDecoratorInheritance.ts, 72, 12))
+>method : Symbol(DecoratedBase.method, Decl(standardMethodDecoratorInheritance.ts, 48, 63))
+
+export const overrideBaseResult: boolean = overrideBaseMethod("base");
+>overrideBaseResult : Symbol(overrideBaseResult, Decl(standardMethodDecoratorInheritance.ts, 74, 12))
+>overrideBaseMethod : Symbol(overrideBaseMethod, Decl(standardMethodDecoratorInheritance.ts, 73, 12))
+
