@@ -666,6 +666,7 @@ type Checker struct {
 	factory                                     ast.NodeFactory
 	nodeLinks                                   core.LinkStore[*ast.Node, NodeLinks]
 	signatureLinks                              core.LinkStore[*ast.Node, SignatureLinks]
+	standardMethodDecoratorClassLinks           core.LinkStore[*ast.Node, StandardMethodDecoratorClassLinks]
 	symbolNodeLinks                             nodeLinkStore[SymbolNodeLinks]
 	typeNodeLinks                               core.LinkStore[*ast.Node, TypeNodeLinks]
 	enumMemberLinks                             core.LinkStore[*ast.Node, EnumMemberLinks]
@@ -6028,6 +6029,7 @@ func (c *Checker) checkDecorators(node *ast.Node) {
 	if firstDecorator == nil {
 		return
 	}
+	c.ensureStandardMethodDecoratorClassCompositionForMethod(node)
 	if c.legacyDecorators {
 		c.checkExternalEmitHelpers(firstDecorator, ExternalEmitHelpersDecorate)
 		if ast.IsParameterDeclaration(node) {
@@ -6087,6 +6089,11 @@ func (c *Checker) checkDecorator(node *ast.Node) {
 		headMessage = diagnostics.Decorator_function_return_type_0_is_not_assignable_to_type_1
 	default:
 		panic("Unhandled case in checkDecorator")
+	}
+	if ast.IsMethodDeclaration(node.Parent) {
+		if c.signatureLinks.Get(node).decoratorSignatureStageReady && c.getDefiniteSingleCallSignature(returnType) != nil {
+			return
+		}
 	}
 	c.checkTypeAssignableTo(returnType, expectedReturnType, node.Expression(), headMessage)
 }
@@ -8404,6 +8411,7 @@ func (c *Checker) isSymbolOrSymbolForCall(node *ast.Node) bool {
  * @return a signature of the call-like expression or undefined if one can't be found
  */
 func (c *Checker) getResolvedSignature(node *ast.Node, candidatesOutArray *[]*Signature, checkMode CheckMode) *Signature {
+	c.ensureStandardMethodDecoratorClassCompositionForDecorator(node)
 	links := c.signatureLinks.Get(node)
 	// If getResolvedSignature has already been called, we will have cached the resolvedSignature.
 	// However, it is possible that either candidatesOutArray was not passed in the first time,
@@ -8926,6 +8934,12 @@ func (c *Checker) resolveCall(node *ast.Node, signatures []*Signature, candidate
 		result = c.chooseOverload(&s, c.assignableRelation)
 	}
 	if result != nil {
+		if isDecorator {
+			links := c.signatureLinks.Get(node)
+			if links.decoratorSignatureStageReady && links.resolvedSignature == c.resolvingSignature {
+				links.decoratorSignatureApplicable = true
+			}
+		}
 		return result
 	}
 	result = c.getCandidateForOverloadFailure(s.node, s.candidates, s.args, candidatesOutArray != nil, checkMode)
@@ -8936,6 +8950,12 @@ func (c *Checker) resolveCall(node *ast.Node, signatures []*Signature, candidate
 	// don't hit this issue because they only observe this result after it's had a chance to
 	// be cached, but the error reporting code below executes before getResolvedSignature sets
 	// resolvedSignature.
+	if isDecorator {
+		links := c.signatureLinks.Get(node)
+		if links.decoratorSignatureStageReady {
+			links.decoratorSignatureApplicable = false
+		}
+	}
 	c.signatureLinks.Get(node).resolvedSignature = result
 	// No signatures were applicable. Now report errors based on the last applicable signature with
 	// no arguments excluded from assignability checks.
@@ -16493,7 +16513,11 @@ func (c *Checker) getTypeOfSymbol(symbol *ast.Symbol) *Type {
 		return c.getTypeOfVariableOrParameterOrProperty(symbol)
 	}
 	if symbol.Flags&(ast.SymbolFlagsFunction|ast.SymbolFlagsMethod|ast.SymbolFlagsClass|ast.SymbolFlagsEnum|ast.SymbolFlagsValueModule) != 0 {
-		return c.getTypeOfFuncClassEnumModule(symbol)
+		originalType := c.getTypeOfFuncClassEnumModule(symbol)
+		if symbol.Flags&ast.SymbolFlagsMethod != 0 {
+			return c.getDecoratedMethodTypeOfMethod(symbol, originalType)
+		}
+		return originalType
 	}
 	if symbol.Flags&ast.SymbolFlagsEnumMember != 0 {
 		return c.getTypeOfEnumMember(symbol)
@@ -16511,9 +16535,177 @@ func (c *Checker) getNonMissingTypeOfSymbol(symbol *ast.Symbol) *Type {
 func (c *Checker) getTypeOfInstantiatedSymbol(symbol *ast.Symbol) *Type {
 	links := c.valueSymbolLinks.Get(symbol)
 	if links.resolvedType == nil {
-		links.resolvedType = c.instantiateType(c.getTypeOfSymbol(links.target), links.mapper)
+		resolvedType := c.instantiateType(c.getTypeOfSymbol(links.target), links.mapper)
+		if c.valueSymbolLinks.Get(links.target).decoratedMethodType != c.unresolvedType {
+			links.resolvedType = resolvedType
+		}
+		return resolvedType
 	}
 	return links.resolvedType
+}
+
+func (c *Checker) getDecoratedMethodTypeOfMethod(symbol *ast.Symbol, originalType *Type) *Type {
+	if class := c.getEligibleStandardMethodDecoratorClassForMethod(symbol, originalType); class != nil {
+		c.ensureStandardMethodDecoratorClassComposition(class)
+	}
+	links := c.valueSymbolLinks.Get(symbol)
+	if links.decoratedMethodType == c.unresolvedType {
+		return originalType
+	}
+	if links.decoratedMethodType != nil {
+		return links.decoratedMethodType
+	}
+
+	links.decoratedMethodType = originalType
+	return originalType
+}
+
+func (c *Checker) getEligibleStandardMethodDecorators(symbol *ast.Symbol, originalType *Type) []*ast.Node {
+	if !c.isStandardMethodDecoratorCompositionCandidate(symbol) {
+		return nil
+	}
+	declaration := symbol.Declarations[0]
+	if len(c.getSignaturesOfType(originalType, SignatureKindCall)) != 1 {
+		return nil
+	}
+	return declaration.Decorators()
+}
+
+func (c *Checker) isStandardMethodDecoratorCompositionCandidate(symbol *ast.Symbol) bool {
+	if c.legacyDecorators || c.compilerOptions.IsolatedDeclarations.IsTrue() || len(symbol.Declarations) != 1 {
+		return false
+	}
+	declaration := symbol.Declarations[0]
+	if !ast.IsMethodDeclaration(declaration) || declaration.Body() == nil || !ast.IsClassLike(declaration.Parent) ||
+		declaration.Flags&ast.NodeFlagsAmbient != 0 ||
+		declaration.ModifierFlags()&(ast.ModifierFlagsAbstract|ast.ModifierFlagsAmbient) != 0 {
+		return false
+	}
+	return len(declaration.Decorators()) != 0
+}
+
+func (c *Checker) getEligibleStandardMethodDecoratorClassForMethod(symbol *ast.Symbol, originalType *Type) *ast.Node {
+	if c.getEligibleStandardMethodDecorators(symbol, originalType) == nil {
+		return nil
+	}
+	return symbol.Declarations[0].Parent
+}
+
+func (c *Checker) getEligibleStandardMethodDecoratorClass(decorator *ast.Node) *ast.Node {
+	if !ast.IsDecorator(decorator) || !ast.IsMethodDeclaration(decorator.Parent) || !ast.IsClassLike(decorator.Parent.Parent) {
+		return nil
+	}
+	method := decorator.Parent
+	symbol := c.getSymbolOfDeclaration(method)
+	originalType := c.getTypeOfFuncClassEnumModule(symbol)
+	return c.getEligibleStandardMethodDecoratorClassForMethod(symbol, originalType)
+}
+
+func (c *Checker) ensureStandardMethodDecoratorClassCompositionForDecorator(decorator *ast.Node) {
+	if !ast.IsDecorator(decorator) || c.signatureLinks.Get(decorator).decoratorSignatureStageReady {
+		return
+	}
+	if class := c.getEligibleStandardMethodDecoratorClass(decorator); class != nil {
+		c.ensureStandardMethodDecoratorClassComposition(class)
+	}
+}
+
+func (c *Checker) ensureStandardMethodDecoratorClassCompositionForMethod(method *ast.Node) {
+	if !ast.IsMethodDeclaration(method) || !ast.IsClassLike(method.Parent) {
+		return
+	}
+	symbol := c.getSymbolOfDeclaration(method)
+	originalType := c.getTypeOfFuncClassEnumModule(symbol)
+	if class := c.getEligibleStandardMethodDecoratorClassForMethod(symbol, originalType); class != nil {
+		c.ensureStandardMethodDecoratorClassComposition(class)
+	}
+}
+
+func (c *Checker) ensureStandardMethodDecoratorClassComposition(class *ast.Node) {
+	classLinks := c.standardMethodDecoratorClassLinks.Get(class)
+	if classLinks.state != StandardMethodDecoratorCompositionStateUncomputed {
+		return
+	}
+	classLinks.state = StandardMethodDecoratorCompositionStateComputing
+
+	type methodComposition struct {
+		declaration  *ast.Node
+		symbol       *ast.Symbol
+		originalType *Type
+		decorators   []*ast.Node
+	}
+	var methods []methodComposition
+	for _, member := range class.Members() {
+		if !ast.IsMethodDeclaration(member) {
+			continue
+		}
+		symbol := c.getSymbolOfDeclaration(member)
+		originalType := c.getTypeOfFuncClassEnumModule(symbol)
+		decorators := c.getEligibleStandardMethodDecorators(symbol, originalType)
+		if decorators == nil {
+			continue
+		}
+		methods = append(methods, methodComposition{
+			declaration:  member,
+			symbol:       symbol,
+			originalType: originalType,
+			decorators:   decorators,
+		})
+	}
+
+	classLinks.pending = make(map[*ast.Symbol]StandardMethodDecoratorCompositionResult, len(methods))
+	for _, method := range methods {
+		links := c.valueSymbolLinks.Get(method.symbol)
+		links.decoratedMethodType = c.unresolvedType
+		classLinks.pending[method.symbol] = StandardMethodDecoratorCompositionResult{links: links}
+	}
+
+	classSymbol := c.getSymbolOfDeclaration(class)
+	instanceThisType := c.getDeclaredTypeOfClassOrInterface(classSymbol)
+	staticThisType := c.getTypeOfSymbol(classSymbol)
+	for _, method := range methods {
+		thisType := instanceThisType
+		if ast.HasStaticModifier(method.declaration) {
+			thisType = staticThisType
+		}
+		currentType := method.originalType
+		for i := len(method.decorators) - 1; i >= 0; i-- {
+			decorator := method.decorators[i]
+			decoratorLinks := c.signatureLinks.Get(decorator)
+			debug.Assert(!decoratorLinks.decoratorSignatureStageReady)
+			debug.Assert(decoratorLinks.decoratorSignature == nil)
+			debug.Assert(decoratorLinks.resolvedSignature == nil)
+			contextType := c.newClassMemberDecoratorContextTypeForNode(method.declaration, thisType, currentType)
+			decoratorLinks.decoratorSignatureApplicable = false
+			decoratorLinks.decoratorSignature = c.newESDecoratorCallSignature(currentType, contextType, currentType)
+			decoratorLinks.decoratorSignatureStageReady = true
+			decoratorSignature := c.getResolvedSignature(decorator, nil, CheckModeNormal)
+			returnType := c.getReturnTypeOfSignature(decoratorSignature)
+			if decoratorLinks.decoratorSignatureApplicable && c.getDefiniteSingleCallSignature(returnType) != nil {
+				currentType = returnType
+			}
+		}
+		result := classLinks.pending[method.symbol]
+		result.decoratedMethodType = currentType
+		classLinks.pending[method.symbol] = result
+	}
+
+	for _, result := range classLinks.pending {
+		result.links.decoratedMethodType = result.decoratedMethodType
+	}
+	classLinks.pending = nil
+	classLinks.state = StandardMethodDecoratorCompositionStateComplete
+}
+
+func (c *Checker) getDefiniteSingleCallSignature(t *Type) *Signature {
+	if t.flags&(TypeFlagsAny|TypeFlagsVoidLike|TypeFlagsUnion) != 0 {
+		return nil
+	}
+	signatures := c.getSignaturesOfType(t, SignatureKindCall)
+	if len(signatures) != 1 {
+		return nil
+	}
+	return signatures[0]
 }
 
 func (c *Checker) getWriteTypeOfInstantiatedSymbol(symbol *ast.Symbol) *Type {
@@ -20738,12 +20930,33 @@ func (c *Checker) instantiateSymbol(symbol *ast.Symbol, m *TypeMapper) *ast.Symb
 		return nil
 	}
 	links := c.valueSymbolLinks.Get(symbol)
-	if m != nil && m.MapsThisOnly() && isThisless(symbol) {
+	effectiveResolvedType := links.resolvedType
+	decoratedTypeRequiresInstantiation := false
+	var decoratedMethodTypeToInstantiate *Type
+	decoratedTypeSymbol := symbol
+	decoratedTypeLinks := links
+	if symbol.CheckFlags&ast.CheckFlagsInstantiated != 0 {
+		decoratedTypeSymbol = links.target
+		decoratedTypeLinks = c.valueSymbolLinks.Get(decoratedTypeSymbol)
+	}
+	if decoratedTypeSymbol.Flags&ast.SymbolFlagsMethod != 0 && c.isStandardMethodDecoratorCompositionCandidate(decoratedTypeSymbol) {
+		originalType := c.getTypeOfFuncClassEnumModule(decoratedTypeSymbol)
+		if c.getEligibleStandardMethodDecoratorClassForMethod(decoratedTypeSymbol, originalType) != nil {
+			effectiveResolvedType = c.getDecoratedMethodTypeOfMethod(decoratedTypeSymbol, originalType)
+			if decoratedTypeLinks.decoratedMethodType == c.unresolvedType {
+				effectiveResolvedType = c.unresolvedType
+			} else {
+				decoratedMethodTypeToInstantiate = effectiveResolvedType
+			}
+			decoratedTypeRequiresInstantiation = effectiveResolvedType == c.unresolvedType || c.couldContainTypeVariables(effectiveResolvedType)
+		}
+	}
+	if m != nil && m.MapsThisOnly() && isThisless(symbol) && !decoratedTypeRequiresInstantiation {
 		return symbol
 	}
 	// If the type of the symbol is already resolved, and if that type could not possibly
 	// be affected by instantiation, simply return the symbol itself.
-	if links.resolvedType != nil && !c.couldContainTypeVariables(links.resolvedType) {
+	if effectiveResolvedType != nil && effectiveResolvedType != c.unresolvedType && !c.couldContainTypeVariables(effectiveResolvedType) {
 		if symbol.Flags&ast.SymbolFlagsSetAccessor == 0 {
 			return symbol
 		}
@@ -20770,6 +20983,9 @@ func (c *Checker) instantiateSymbol(symbol *ast.Symbol, m *TypeMapper) *ast.Symb
 	resultLinks.target = symbol
 	resultLinks.mapper = m
 	resultLinks.nameType = links.nameType
+	if decoratedMethodTypeToInstantiate != nil && m != nil {
+		resultLinks.resolvedType = c.instantiateType(decoratedMethodTypeToInstantiate, m)
+	}
 	return result
 }
 
@@ -30233,6 +30449,12 @@ func (c *Checker) getESDecoratorCallSignature(decorator *ast.Node) *Signature {
 	// `undefined` then the "output type" is the "input type").
 	node := decorator.Parent
 	links := c.signatureLinks.Get(node)
+	if class := c.getEligibleStandardMethodDecoratorClass(decorator); class != nil {
+		c.ensureStandardMethodDecoratorClassComposition(class)
+		links = c.signatureLinks.Get(decorator)
+		debug.Assert(links.decoratorSignatureStageReady)
+		debug.Assert(links.decoratorSignature != nil)
+	}
 	if links.decoratorSignature == nil {
 		links.decoratorSignature = c.anySignature
 		switch node.Kind {
