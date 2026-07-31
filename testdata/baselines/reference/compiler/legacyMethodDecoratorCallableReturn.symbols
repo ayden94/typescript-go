@@ -1,0 +1,65 @@
+//// [tests/cases/compiler/legacyMethodDecoratorCallableReturn.ts] ////
+
+=== legacyMethodDecoratorCallableReturn.ts ===
+type OriginalCallable = (value: number) => number;
+>OriginalCallable : Symbol(OriginalCallable, Decl(legacyMethodDecoratorCallableReturn.ts, 0, 0))
+>value : Symbol(value, Decl(legacyMethodDecoratorCallableReturn.ts, 0, 25))
+
+type ReplacementCallable = (value: string) => boolean;
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(legacyMethodDecoratorCallableReturn.ts, 0, 50))
+>value : Symbol(value, Decl(legacyMethodDecoratorCallableReturn.ts, 1, 28))
+
+function legacyCallableDecorator(
+>legacyCallableDecorator : Symbol(legacyCallableDecorator, Decl(legacyMethodDecoratorCallableReturn.ts, 1, 54))
+
+  target: LegacyMethodDecoratorCallableReturn,
+>target : Symbol(target, Decl(legacyMethodDecoratorCallableReturn.ts, 3, 33))
+>LegacyMethodDecoratorCallableReturn : Symbol(LegacyMethodDecoratorCallableReturn, Decl(legacyMethodDecoratorCallableReturn.ts, 9, 1))
+
+  propertyKey: string,
+>propertyKey : Symbol(propertyKey, Decl(legacyMethodDecoratorCallableReturn.ts, 4, 46))
+
+  descriptor: TypedPropertyDescriptor<OriginalCallable>,
+>descriptor : Symbol(descriptor, Decl(legacyMethodDecoratorCallableReturn.ts, 5, 22))
+>TypedPropertyDescriptor : Symbol(TypedPropertyDescriptor, Decl(lib.es5.d.ts, --, --))
+>OriginalCallable : Symbol(OriginalCallable, Decl(legacyMethodDecoratorCallableReturn.ts, 0, 0))
+
+): ReplacementCallable {
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(legacyMethodDecoratorCallableReturn.ts, 0, 50))
+
+  return (value) => value.length > 0;
+>value : Symbol(value, Decl(legacyMethodDecoratorCallableReturn.ts, 8, 10))
+>value.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>value : Symbol(value, Decl(legacyMethodDecoratorCallableReturn.ts, 8, 10))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+}
+
+export class LegacyMethodDecoratorCallableReturn {
+>LegacyMethodDecoratorCallableReturn : Symbol(LegacyMethodDecoratorCallableReturn, Decl(legacyMethodDecoratorCallableReturn.ts, 9, 1))
+
+  @legacyCallableDecorator
+>legacyCallableDecorator : Symbol(legacyCallableDecorator, Decl(legacyMethodDecoratorCallableReturn.ts, 1, 54))
+
+  method(value: number): number {
+>method : Symbol(LegacyMethodDecoratorCallableReturn.method, Decl(legacyMethodDecoratorCallableReturn.ts, 11, 50))
+>value : Symbol(value, Decl(legacyMethodDecoratorCallableReturn.ts, 13, 9))
+
+    return value;
+>value : Symbol(value, Decl(legacyMethodDecoratorCallableReturn.ts, 13, 9))
+  }
+}
+
+const instance = new LegacyMethodDecoratorCallableReturn();
+>instance : Symbol(instance, Decl(legacyMethodDecoratorCallableReturn.ts, 18, 5))
+>LegacyMethodDecoratorCallableReturn : Symbol(LegacyMethodDecoratorCallableReturn, Decl(legacyMethodDecoratorCallableReturn.ts, 9, 1))
+
+export const legacyCallable = instance.method;
+>legacyCallable : Symbol(legacyCallable, Decl(legacyMethodDecoratorCallableReturn.ts, 20, 12))
+>instance.method : Symbol(LegacyMethodDecoratorCallableReturn.method, Decl(legacyMethodDecoratorCallableReturn.ts, 11, 50))
+>instance : Symbol(instance, Decl(legacyMethodDecoratorCallableReturn.ts, 18, 5))
+>method : Symbol(LegacyMethodDecoratorCallableReturn.method, Decl(legacyMethodDecoratorCallableReturn.ts, 11, 50))
+
+export const legacyResult: number = legacyCallable(1);
+>legacyResult : Symbol(legacyResult, Decl(legacyMethodDecoratorCallableReturn.ts, 21, 12))
+>legacyCallable : Symbol(legacyCallable, Decl(legacyMethodDecoratorCallableReturn.ts, 20, 12))
+

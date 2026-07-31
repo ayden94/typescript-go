@@ -1,0 +1,29 @@
+legacyMethodDecoratorCallableReturn.ts(13,4): error TS1270: Decorator function return type 'ReplacementCallable' is not assignable to type 'void | TypedPropertyDescriptor<(value: number) => number>'.
+
+
+==== legacyMethodDecoratorCallableReturn.ts (1 errors) ====
+    type OriginalCallable = (value: number) => number;
+    type ReplacementCallable = (value: string) => boolean;
+    
+    function legacyCallableDecorator(
+      target: LegacyMethodDecoratorCallableReturn,
+      propertyKey: string,
+      descriptor: TypedPropertyDescriptor<OriginalCallable>,
+    ): ReplacementCallable {
+      return (value) => value.length > 0;
+    }
+    
+    export class LegacyMethodDecoratorCallableReturn {
+      @legacyCallableDecorator
+       ~~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS1270: Decorator function return type 'ReplacementCallable' is not assignable to type 'void | TypedPropertyDescriptor<(value: number) => number>'.
+      method(value: number): number {
+        return value;
+      }
+    }
+    
+    const instance = new LegacyMethodDecoratorCallableReturn();
+    
+    export const legacyCallable = instance.method;
+    export const legacyResult: number = legacyCallable(1);
+    

@@ -1,0 +1,66 @@
+//// [tests/cases/compiler/legacyMethodDecoratorCallableReturn.ts] ////
+
+=== legacyMethodDecoratorCallableReturn.ts ===
+type OriginalCallable = (value: number) => number;
+>OriginalCallable : OriginalCallable
+>value : number
+
+type ReplacementCallable = (value: string) => boolean;
+>ReplacementCallable : ReplacementCallable
+>value : string
+
+function legacyCallableDecorator(
+>legacyCallableDecorator : (target: LegacyMethodDecoratorCallableReturn, propertyKey: string, descriptor: TypedPropertyDescriptor<OriginalCallable>) => ReplacementCallable
+
+  target: LegacyMethodDecoratorCallableReturn,
+>target : LegacyMethodDecoratorCallableReturn
+
+  propertyKey: string,
+>propertyKey : string
+
+  descriptor: TypedPropertyDescriptor<OriginalCallable>,
+>descriptor : TypedPropertyDescriptor<OriginalCallable>
+
+): ReplacementCallable {
+  return (value) => value.length > 0;
+>(value) => value.length > 0 : (value: string) => boolean
+>value : string
+>value.length > 0 : boolean
+>value.length : number
+>value : string
+>length : number
+>0 : 0
+}
+
+export class LegacyMethodDecoratorCallableReturn {
+>LegacyMethodDecoratorCallableReturn : LegacyMethodDecoratorCallableReturn
+
+  @legacyCallableDecorator
+>legacyCallableDecorator : (target: LegacyMethodDecoratorCallableReturn, propertyKey: string, descriptor: TypedPropertyDescriptor<OriginalCallable>) => ReplacementCallable
+
+  method(value: number): number {
+>method : (value: number) => number
+>value : number
+
+    return value;
+>value : number
+  }
+}
+
+const instance = new LegacyMethodDecoratorCallableReturn();
+>instance : LegacyMethodDecoratorCallableReturn
+>new LegacyMethodDecoratorCallableReturn() : LegacyMethodDecoratorCallableReturn
+>LegacyMethodDecoratorCallableReturn : typeof LegacyMethodDecoratorCallableReturn
+
+export const legacyCallable = instance.method;
+>legacyCallable : (value: number) => number
+>instance.method : (value: number) => number
+>instance : LegacyMethodDecoratorCallableReturn
+>method : (value: number) => number
+
+export const legacyResult: number = legacyCallable(1);
+>legacyResult : number
+>legacyCallable(1) : number
+>legacyCallable : (value: number) => number
+>1 : 1
+

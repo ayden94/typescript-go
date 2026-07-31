@@ -1,0 +1,61 @@
+//// [tests/cases/compiler/standardMethodDecoratorCallableReturnIsolatedDeclarations.ts] ////
+
+=== standardMethodDecoratorCallableReturnIsolatedDeclarations.ts ===
+type OriginalCallable = (value: number) => number;
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 0, 0))
+>value : Symbol(value, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 0, 25))
+
+type ReplacementCallable = (value: string) => boolean;
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 0, 50))
+>value : Symbol(value, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 1, 28))
+
+function isolatedReplacementDecorator<This>(
+>isolatedReplacementDecorator : Symbol(isolatedReplacementDecorator, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 1, 54))
+>This : Symbol(This, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 3, 38))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 3, 44))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 4, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 3, 38))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 0, 0))
+
+): ReplacementCallable {
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 0, 50))
+
+  return (value) => value.length > 0;
+>value : Symbol(value, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 7, 10))
+>value.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 7, 10))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+}
+
+export class StandardMethodDecoratorCallableReturnIsolatedDeclarations {
+>StandardMethodDecoratorCallableReturnIsolatedDeclarations : Symbol(StandardMethodDecoratorCallableReturnIsolatedDeclarations, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 8, 1))
+
+  @isolatedReplacementDecorator
+>isolatedReplacementDecorator : Symbol(isolatedReplacementDecorator, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 1, 54))
+
+  method(value: number): number {
+>method : Symbol(StandardMethodDecoratorCallableReturnIsolatedDeclarations.method, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 10, 72))
+>value : Symbol(value, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 12, 9))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 12, 9))
+  }
+}
+
+export const isolatedCallable: OriginalCallable = new StandardMethodDecoratorCallableReturnIsolatedDeclarations().method;
+>isolatedCallable : Symbol(isolatedCallable, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 17, 12))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 0, 0))
+>new StandardMethodDecoratorCallableReturnIsolatedDeclarations().method : Symbol(StandardMethodDecoratorCallableReturnIsolatedDeclarations.method, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 10, 72))
+>StandardMethodDecoratorCallableReturnIsolatedDeclarations : Symbol(StandardMethodDecoratorCallableReturnIsolatedDeclarations, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 8, 1))
+>method : Symbol(StandardMethodDecoratorCallableReturnIsolatedDeclarations.method, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 10, 72))
+
+export const isolatedResult: number = isolatedCallable(1);
+>isolatedResult : Symbol(isolatedResult, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 18, 12))
+>isolatedCallable : Symbol(isolatedCallable, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 17, 12))
+

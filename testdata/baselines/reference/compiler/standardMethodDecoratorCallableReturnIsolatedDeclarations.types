@@ -1,0 +1,59 @@
+//// [tests/cases/compiler/standardMethodDecoratorCallableReturnIsolatedDeclarations.ts] ////
+
+=== standardMethodDecoratorCallableReturnIsolatedDeclarations.ts ===
+type OriginalCallable = (value: number) => number;
+>OriginalCallable : OriginalCallable
+>value : number
+
+type ReplacementCallable = (value: string) => boolean;
+>ReplacementCallable : ReplacementCallable
+>value : string
+
+function isolatedReplacementDecorator<This>(
+>isolatedReplacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): ReplacementCallable {
+  return (value) => value.length > 0;
+>(value) => value.length > 0 : (value: string) => boolean
+>value : string
+>value.length > 0 : boolean
+>value.length : number
+>value : string
+>length : number
+>0 : 0
+}
+
+export class StandardMethodDecoratorCallableReturnIsolatedDeclarations {
+>StandardMethodDecoratorCallableReturnIsolatedDeclarations : StandardMethodDecoratorCallableReturnIsolatedDeclarations
+
+  @isolatedReplacementDecorator
+>isolatedReplacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+  method(value: number): number {
+>method : (value: number) => number
+>value : number
+
+    return value;
+>value : number
+  }
+}
+
+export const isolatedCallable: OriginalCallable = new StandardMethodDecoratorCallableReturnIsolatedDeclarations().method;
+>isolatedCallable : OriginalCallable
+>new StandardMethodDecoratorCallableReturnIsolatedDeclarations().method : (value: number) => number
+>new StandardMethodDecoratorCallableReturnIsolatedDeclarations() : StandardMethodDecoratorCallableReturnIsolatedDeclarations
+>StandardMethodDecoratorCallableReturnIsolatedDeclarations : typeof StandardMethodDecoratorCallableReturnIsolatedDeclarations
+>method : (value: number) => number
+
+export const isolatedResult: number = isolatedCallable(1);
+>isolatedResult : number
+>isolatedCallable(1) : number
+>isolatedCallable : OriginalCallable
+>1 : 1
+
