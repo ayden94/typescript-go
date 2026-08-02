@@ -1,0 +1,247 @@
+//// [tests/cases/compiler/standardMethodDecoratorGenericForms.ts] ////
+
+=== standardMethodDecoratorGenericForms.ts ===
+type OriginalGenericCallable = <Value>(value: Value) => Value;
+>OriginalGenericCallable : Symbol(OriginalGenericCallable, Decl(standardMethodDecoratorGenericForms.ts, 0, 0))
+>Value : Symbol(Value, Decl(standardMethodDecoratorGenericForms.ts, 0, 32))
+>value : Symbol(value, Decl(standardMethodDecoratorGenericForms.ts, 0, 39))
+>Value : Symbol(Value, Decl(standardMethodDecoratorGenericForms.ts, 0, 32))
+>Value : Symbol(Value, Decl(standardMethodDecoratorGenericForms.ts, 0, 32))
+
+type GenericReplacementCallable = <Value>(values: readonly Value[]) => Value | undefined;
+>GenericReplacementCallable : Symbol(GenericReplacementCallable, Decl(standardMethodDecoratorGenericForms.ts, 0, 62))
+>Value : Symbol(Value, Decl(standardMethodDecoratorGenericForms.ts, 1, 35))
+>values : Symbol(values, Decl(standardMethodDecoratorGenericForms.ts, 1, 42))
+>Value : Symbol(Value, Decl(standardMethodDecoratorGenericForms.ts, 1, 35))
+>Value : Symbol(Value, Decl(standardMethodDecoratorGenericForms.ts, 1, 35))
+
+type OriginalCallable = (value: number) => number;
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorGenericForms.ts, 1, 89))
+>value : Symbol(value, Decl(standardMethodDecoratorGenericForms.ts, 2, 25))
+
+type StaticReplacementCallable = (value: boolean) => "static";
+>StaticReplacementCallable : Symbol(StaticReplacementCallable, Decl(standardMethodDecoratorGenericForms.ts, 2, 50))
+>value : Symbol(value, Decl(standardMethodDecoratorGenericForms.ts, 3, 34))
+
+declare function genericReplacementDecorator<This>(
+>genericReplacementDecorator : Symbol(genericReplacementDecorator, Decl(standardMethodDecoratorGenericForms.ts, 3, 62))
+>This : Symbol(This, Decl(standardMethodDecoratorGenericForms.ts, 5, 45))
+
+  value: OriginalGenericCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorGenericForms.ts, 5, 51))
+>OriginalGenericCallable : Symbol(OriginalGenericCallable, Decl(standardMethodDecoratorGenericForms.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalGenericCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorGenericForms.ts, 6, 33))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorGenericForms.ts, 5, 45))
+>OriginalGenericCallable : Symbol(OriginalGenericCallable, Decl(standardMethodDecoratorGenericForms.ts, 0, 0))
+
+): GenericReplacementCallable;
+>GenericReplacementCallable : Symbol(GenericReplacementCallable, Decl(standardMethodDecoratorGenericForms.ts, 0, 62))
+
+declare function constrainedGenericResultDecorator<
+>constrainedGenericResultDecorator : Symbol(constrainedGenericResultDecorator, Decl(standardMethodDecoratorGenericForms.ts, 8, 30))
+
+  This,
+>This : Symbol(This, Decl(standardMethodDecoratorGenericForms.ts, 10, 51))
+
+  Result extends GenericReplacementCallable,
+>Result : Symbol(Result, Decl(standardMethodDecoratorGenericForms.ts, 11, 7))
+>GenericReplacementCallable : Symbol(GenericReplacementCallable, Decl(standardMethodDecoratorGenericForms.ts, 0, 62))
+
+>(
+  value: OriginalGenericCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorGenericForms.ts, 13, 2))
+>OriginalGenericCallable : Symbol(OriginalGenericCallable, Decl(standardMethodDecoratorGenericForms.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalGenericCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorGenericForms.ts, 14, 33))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorGenericForms.ts, 10, 51))
+>OriginalGenericCallable : Symbol(OriginalGenericCallable, Decl(standardMethodDecoratorGenericForms.ts, 0, 0))
+
+): Result;
+>Result : Symbol(Result, Decl(standardMethodDecoratorGenericForms.ts, 11, 7))
+
+declare function classConditionalDecorator<This extends GenericContainer<unknown>>(
+>classConditionalDecorator : Symbol(classConditionalDecorator, Decl(standardMethodDecoratorGenericForms.ts, 16, 10))
+>This : Symbol(This, Decl(standardMethodDecoratorGenericForms.ts, 18, 43))
+>GenericContainer : Symbol(GenericContainer, Decl(standardMethodDecoratorGenericForms.ts, 38, 1))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorGenericForms.ts, 18, 83))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorGenericForms.ts, 1, 89))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorGenericForms.ts, 19, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorGenericForms.ts, 18, 43))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorGenericForms.ts, 1, 89))
+
+): This extends GenericContainer<infer Item> ? (value: Item) => Item : never;
+>This : Symbol(This, Decl(standardMethodDecoratorGenericForms.ts, 18, 43))
+>GenericContainer : Symbol(GenericContainer, Decl(standardMethodDecoratorGenericForms.ts, 38, 1))
+>Item : Symbol(Item, Decl(standardMethodDecoratorGenericForms.ts, 21, 38))
+>value : Symbol(value, Decl(standardMethodDecoratorGenericForms.ts, 21, 48))
+>Item : Symbol(Item, Decl(standardMethodDecoratorGenericForms.ts, 21, 38))
+>Item : Symbol(Item, Decl(standardMethodDecoratorGenericForms.ts, 21, 38))
+
+declare function staticReplacementDecorator<This>(
+>staticReplacementDecorator : Symbol(staticReplacementDecorator, Decl(standardMethodDecoratorGenericForms.ts, 21, 77))
+>This : Symbol(This, Decl(standardMethodDecoratorGenericForms.ts, 23, 44))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorGenericForms.ts, 23, 50))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorGenericForms.ts, 1, 89))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorGenericForms.ts, 24, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorGenericForms.ts, 23, 44))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorGenericForms.ts, 1, 89))
+
+): StaticReplacementCallable;
+>StaticReplacementCallable : Symbol(StaticReplacementCallable, Decl(standardMethodDecoratorGenericForms.ts, 2, 50))
+
+export class GenericMethodForms {
+>GenericMethodForms : Symbol(GenericMethodForms, Decl(standardMethodDecoratorGenericForms.ts, 26, 29))
+
+  @genericReplacementDecorator
+>genericReplacementDecorator : Symbol(genericReplacementDecorator, Decl(standardMethodDecoratorGenericForms.ts, 3, 62))
+
+  genericMethod<Value>(value: Value): Value {
+>genericMethod : Symbol(GenericMethodForms.genericMethod, Decl(standardMethodDecoratorGenericForms.ts, 28, 33))
+>Value : Symbol(Value, Decl(standardMethodDecoratorGenericForms.ts, 30, 16))
+>value : Symbol(value, Decl(standardMethodDecoratorGenericForms.ts, 30, 23))
+>Value : Symbol(Value, Decl(standardMethodDecoratorGenericForms.ts, 30, 16))
+>Value : Symbol(Value, Decl(standardMethodDecoratorGenericForms.ts, 30, 16))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorGenericForms.ts, 30, 23))
+  }
+
+  @constrainedGenericResultDecorator
+>constrainedGenericResultDecorator : Symbol(constrainedGenericResultDecorator, Decl(standardMethodDecoratorGenericForms.ts, 8, 30))
+
+  constrainedResult<Value>(value: Value): Value {
+>constrainedResult : Symbol(GenericMethodForms.constrainedResult, Decl(standardMethodDecoratorGenericForms.ts, 32, 3))
+>Value : Symbol(Value, Decl(standardMethodDecoratorGenericForms.ts, 35, 20))
+>value : Symbol(value, Decl(standardMethodDecoratorGenericForms.ts, 35, 27))
+>Value : Symbol(Value, Decl(standardMethodDecoratorGenericForms.ts, 35, 20))
+>Value : Symbol(Value, Decl(standardMethodDecoratorGenericForms.ts, 35, 20))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorGenericForms.ts, 35, 27))
+  }
+}
+
+export class GenericContainer<Item> {
+>GenericContainer : Symbol(GenericContainer, Decl(standardMethodDecoratorGenericForms.ts, 38, 1))
+>Item : Symbol(Item, Decl(standardMethodDecoratorGenericForms.ts, 40, 30))
+
+  @classConditionalDecorator
+>classConditionalDecorator : Symbol(classConditionalDecorator, Decl(standardMethodDecoratorGenericForms.ts, 16, 10))
+
+  method(value: number): number {
+>method : Symbol(GenericContainer.method, Decl(standardMethodDecoratorGenericForms.ts, 40, 37))
+>value : Symbol(value, Decl(standardMethodDecoratorGenericForms.ts, 42, 9))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorGenericForms.ts, 42, 9))
+  }
+
+  @staticReplacementDecorator
+>staticReplacementDecorator : Symbol(staticReplacementDecorator, Decl(standardMethodDecoratorGenericForms.ts, 21, 77))
+
+  static staticMethod(value: number): number {
+>staticMethod : Symbol(GenericContainer.staticMethod, Decl(standardMethodDecoratorGenericForms.ts, 44, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorGenericForms.ts, 47, 22))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorGenericForms.ts, 47, 22))
+  }
+}
+
+const genericMethods = new GenericMethodForms();
+>genericMethods : Symbol(genericMethods, Decl(standardMethodDecoratorGenericForms.ts, 52, 5))
+>GenericMethodForms : Symbol(GenericMethodForms, Decl(standardMethodDecoratorGenericForms.ts, 26, 29))
+
+const stringContainer = new GenericContainer<string>();
+>stringContainer : Symbol(stringContainer, Decl(standardMethodDecoratorGenericForms.ts, 53, 5))
+>GenericContainer : Symbol(GenericContainer, Decl(standardMethodDecoratorGenericForms.ts, 38, 1))
+
+const dateContainer = new GenericContainer<Date>();
+>dateContainer : Symbol(dateContainer, Decl(standardMethodDecoratorGenericForms.ts, 54, 5))
+>GenericContainer : Symbol(GenericContainer, Decl(standardMethodDecoratorGenericForms.ts, 38, 1))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+export const genericMethodResult: string | undefined = genericMethods.genericMethod(["value"]);
+>genericMethodResult : Symbol(genericMethodResult, Decl(standardMethodDecoratorGenericForms.ts, 56, 12))
+>genericMethods.genericMethod : Symbol(GenericMethodForms.genericMethod, Decl(standardMethodDecoratorGenericForms.ts, 28, 33))
+>genericMethods : Symbol(genericMethods, Decl(standardMethodDecoratorGenericForms.ts, 52, 5))
+>genericMethod : Symbol(GenericMethodForms.genericMethod, Decl(standardMethodDecoratorGenericForms.ts, 28, 33))
+
+export const genericMethodCallable: GenericReplacementCallable = genericMethods.genericMethod;
+>genericMethodCallable : Symbol(genericMethodCallable, Decl(standardMethodDecoratorGenericForms.ts, 57, 12))
+>GenericReplacementCallable : Symbol(GenericReplacementCallable, Decl(standardMethodDecoratorGenericForms.ts, 0, 62))
+>genericMethods.genericMethod : Symbol(GenericMethodForms.genericMethod, Decl(standardMethodDecoratorGenericForms.ts, 28, 33))
+>genericMethods : Symbol(genericMethods, Decl(standardMethodDecoratorGenericForms.ts, 52, 5))
+>genericMethod : Symbol(GenericMethodForms.genericMethod, Decl(standardMethodDecoratorGenericForms.ts, 28, 33))
+
+export const constrainedResult: number | undefined = genericMethods.constrainedResult([1]);
+>constrainedResult : Symbol(constrainedResult, Decl(standardMethodDecoratorGenericForms.ts, 58, 12))
+>genericMethods.constrainedResult : Symbol(GenericMethodForms.constrainedResult, Decl(standardMethodDecoratorGenericForms.ts, 32, 3))
+>genericMethods : Symbol(genericMethods, Decl(standardMethodDecoratorGenericForms.ts, 52, 5))
+>constrainedResult : Symbol(GenericMethodForms.constrainedResult, Decl(standardMethodDecoratorGenericForms.ts, 32, 3))
+
+export const constrainedCallable: GenericReplacementCallable = genericMethods.constrainedResult;
+>constrainedCallable : Symbol(constrainedCallable, Decl(standardMethodDecoratorGenericForms.ts, 59, 12))
+>GenericReplacementCallable : Symbol(GenericReplacementCallable, Decl(standardMethodDecoratorGenericForms.ts, 0, 62))
+>genericMethods.constrainedResult : Symbol(GenericMethodForms.constrainedResult, Decl(standardMethodDecoratorGenericForms.ts, 32, 3))
+>genericMethods : Symbol(genericMethods, Decl(standardMethodDecoratorGenericForms.ts, 52, 5))
+>constrainedResult : Symbol(GenericMethodForms.constrainedResult, Decl(standardMethodDecoratorGenericForms.ts, 32, 3))
+
+export const stringContainerResult: string = stringContainer.method("value");
+>stringContainerResult : Symbol(stringContainerResult, Decl(standardMethodDecoratorGenericForms.ts, 60, 12))
+>stringContainer.method : Symbol(GenericContainer.method, Decl(standardMethodDecoratorGenericForms.ts, 40, 37))
+>stringContainer : Symbol(stringContainer, Decl(standardMethodDecoratorGenericForms.ts, 53, 5))
+>method : Symbol(GenericContainer.method, Decl(standardMethodDecoratorGenericForms.ts, 40, 37))
+
+export const stringContainerCallable: (value: string) => string = stringContainer.method;
+>stringContainerCallable : Symbol(stringContainerCallable, Decl(standardMethodDecoratorGenericForms.ts, 61, 12))
+>value : Symbol(value, Decl(standardMethodDecoratorGenericForms.ts, 61, 39))
+>stringContainer.method : Symbol(GenericContainer.method, Decl(standardMethodDecoratorGenericForms.ts, 40, 37))
+>stringContainer : Symbol(stringContainer, Decl(standardMethodDecoratorGenericForms.ts, 53, 5))
+>method : Symbol(GenericContainer.method, Decl(standardMethodDecoratorGenericForms.ts, 40, 37))
+
+export const dateContainerResult: Date = dateContainer.method(new Date());
+>dateContainerResult : Symbol(dateContainerResult, Decl(standardMethodDecoratorGenericForms.ts, 62, 12))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+>dateContainer.method : Symbol(GenericContainer.method, Decl(standardMethodDecoratorGenericForms.ts, 40, 37))
+>dateContainer : Symbol(dateContainer, Decl(standardMethodDecoratorGenericForms.ts, 54, 5))
+>method : Symbol(GenericContainer.method, Decl(standardMethodDecoratorGenericForms.ts, 40, 37))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+export const dateContainerCallable: (value: Date) => Date = dateContainer.method;
+>dateContainerCallable : Symbol(dateContainerCallable, Decl(standardMethodDecoratorGenericForms.ts, 63, 12))
+>value : Symbol(value, Decl(standardMethodDecoratorGenericForms.ts, 63, 37))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+>dateContainer.method : Symbol(GenericContainer.method, Decl(standardMethodDecoratorGenericForms.ts, 40, 37))
+>dateContainer : Symbol(dateContainer, Decl(standardMethodDecoratorGenericForms.ts, 54, 5))
+>method : Symbol(GenericContainer.method, Decl(standardMethodDecoratorGenericForms.ts, 40, 37))
+
+export const staticResult: "static" = GenericContainer.staticMethod(true);
+>staticResult : Symbol(staticResult, Decl(standardMethodDecoratorGenericForms.ts, 64, 12))
+>GenericContainer.staticMethod : Symbol(GenericContainer.staticMethod, Decl(standardMethodDecoratorGenericForms.ts, 44, 3))
+>GenericContainer : Symbol(GenericContainer, Decl(standardMethodDecoratorGenericForms.ts, 38, 1))
+>staticMethod : Symbol(GenericContainer.staticMethod, Decl(standardMethodDecoratorGenericForms.ts, 44, 3))
+
+export const staticCallable: StaticReplacementCallable = GenericContainer.staticMethod;
+>staticCallable : Symbol(staticCallable, Decl(standardMethodDecoratorGenericForms.ts, 65, 12))
+>StaticReplacementCallable : Symbol(StaticReplacementCallable, Decl(standardMethodDecoratorGenericForms.ts, 2, 50))
+>GenericContainer.staticMethod : Symbol(GenericContainer.staticMethod, Decl(standardMethodDecoratorGenericForms.ts, 44, 3))
+>GenericContainer : Symbol(GenericContainer, Decl(standardMethodDecoratorGenericForms.ts, 38, 1))
+>staticMethod : Symbol(GenericContainer.staticMethod, Decl(standardMethodDecoratorGenericForms.ts, 44, 3))
+

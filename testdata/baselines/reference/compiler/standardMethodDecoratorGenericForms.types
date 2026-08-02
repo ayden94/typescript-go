@@ -1,0 +1,209 @@
+//// [tests/cases/compiler/standardMethodDecoratorGenericForms.ts] ////
+
+=== standardMethodDecoratorGenericForms.ts ===
+type OriginalGenericCallable = <Value>(value: Value) => Value;
+>OriginalGenericCallable : OriginalGenericCallable
+>value : Value
+
+type GenericReplacementCallable = <Value>(values: readonly Value[]) => Value | undefined;
+>GenericReplacementCallable : GenericReplacementCallable
+>values : readonly Value[]
+
+type OriginalCallable = (value: number) => number;
+>OriginalCallable : OriginalCallable
+>value : number
+
+type StaticReplacementCallable = (value: boolean) => "static";
+>StaticReplacementCallable : StaticReplacementCallable
+>value : boolean
+
+declare function genericReplacementDecorator<This>(
+>genericReplacementDecorator : <This>(value: OriginalGenericCallable, context: ClassMethodDecoratorContext<This, OriginalGenericCallable>) => GenericReplacementCallable
+
+  value: OriginalGenericCallable,
+>value : OriginalGenericCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalGenericCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalGenericCallable>
+
+): GenericReplacementCallable;
+
+declare function constrainedGenericResultDecorator<
+>constrainedGenericResultDecorator : <This, Result extends GenericReplacementCallable>(value: OriginalGenericCallable, context: ClassMethodDecoratorContext<This, OriginalGenericCallable>) => Result
+
+  This,
+  Result extends GenericReplacementCallable,
+>(
+  value: OriginalGenericCallable,
+>value : OriginalGenericCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalGenericCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalGenericCallable>
+
+): Result;
+
+declare function classConditionalDecorator<This extends GenericContainer<unknown>>(
+>classConditionalDecorator : <This extends GenericContainer<unknown>>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => This extends GenericContainer<infer Item> ? (value: Item) => Item : never
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): This extends GenericContainer<infer Item> ? (value: Item) => Item : never;
+>value : Item
+
+declare function staticReplacementDecorator<This>(
+>staticReplacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => StaticReplacementCallable
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): StaticReplacementCallable;
+
+export class GenericMethodForms {
+>GenericMethodForms : GenericMethodForms
+
+  @genericReplacementDecorator
+>genericReplacementDecorator : <This>(value: OriginalGenericCallable, context: ClassMethodDecoratorContext<This, OriginalGenericCallable>) => GenericReplacementCallable
+
+  genericMethod<Value>(value: Value): Value {
+>genericMethod : GenericReplacementCallable
+>value : Value
+
+    return value;
+>value : Value
+  }
+
+  @constrainedGenericResultDecorator
+>constrainedGenericResultDecorator : <This, Result extends GenericReplacementCallable>(value: OriginalGenericCallable, context: ClassMethodDecoratorContext<This, OriginalGenericCallable>) => Result
+
+  constrainedResult<Value>(value: Value): Value {
+>constrainedResult : GenericReplacementCallable
+>value : Value
+
+    return value;
+>value : Value
+  }
+}
+
+export class GenericContainer<Item> {
+>GenericContainer : GenericContainer<Item>
+
+  @classConditionalDecorator
+>classConditionalDecorator : <This extends GenericContainer<unknown>>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => This extends GenericContainer<infer Item_1> ? (value: Item_1) => Item_1 : never
+
+  method(value: number): number {
+>method : (value: Item) => Item
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @staticReplacementDecorator
+>staticReplacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => StaticReplacementCallable
+
+  static staticMethod(value: number): number {
+>staticMethod : StaticReplacementCallable
+>value : number
+
+    return value;
+>value : number
+  }
+}
+
+const genericMethods = new GenericMethodForms();
+>genericMethods : GenericMethodForms
+>new GenericMethodForms() : GenericMethodForms
+>GenericMethodForms : typeof GenericMethodForms
+
+const stringContainer = new GenericContainer<string>();
+>stringContainer : GenericContainer<string>
+>new GenericContainer<string>() : GenericContainer<string>
+>GenericContainer : typeof GenericContainer
+
+const dateContainer = new GenericContainer<Date>();
+>dateContainer : GenericContainer<Date>
+>new GenericContainer<Date>() : GenericContainer<Date>
+>GenericContainer : typeof GenericContainer
+
+export const genericMethodResult: string | undefined = genericMethods.genericMethod(["value"]);
+>genericMethodResult : string | undefined
+>genericMethods.genericMethod(["value"]) : string | undefined
+>genericMethods.genericMethod : GenericReplacementCallable
+>genericMethods : GenericMethodForms
+>genericMethod : GenericReplacementCallable
+>["value"] : string[]
+>"value" : "value"
+
+export const genericMethodCallable: GenericReplacementCallable = genericMethods.genericMethod;
+>genericMethodCallable : GenericReplacementCallable
+>genericMethods.genericMethod : GenericReplacementCallable
+>genericMethods : GenericMethodForms
+>genericMethod : GenericReplacementCallable
+
+export const constrainedResult: number | undefined = genericMethods.constrainedResult([1]);
+>constrainedResult : number | undefined
+>genericMethods.constrainedResult([1]) : number | undefined
+>genericMethods.constrainedResult : GenericReplacementCallable
+>genericMethods : GenericMethodForms
+>constrainedResult : GenericReplacementCallable
+>[1] : number[]
+>1 : 1
+
+export const constrainedCallable: GenericReplacementCallable = genericMethods.constrainedResult;
+>constrainedCallable : GenericReplacementCallable
+>genericMethods.constrainedResult : GenericReplacementCallable
+>genericMethods : GenericMethodForms
+>constrainedResult : GenericReplacementCallable
+
+export const stringContainerResult: string = stringContainer.method("value");
+>stringContainerResult : string
+>stringContainer.method("value") : string
+>stringContainer.method : (value: string) => string
+>stringContainer : GenericContainer<string>
+>method : (value: string) => string
+>"value" : "value"
+
+export const stringContainerCallable: (value: string) => string = stringContainer.method;
+>stringContainerCallable : (value: string) => string
+>value : string
+>stringContainer.method : (value: string) => string
+>stringContainer : GenericContainer<string>
+>method : (value: string) => string
+
+export const dateContainerResult: Date = dateContainer.method(new Date());
+>dateContainerResult : Date
+>dateContainer.method(new Date()) : Date
+>dateContainer.method : (value: Date) => Date
+>dateContainer : GenericContainer<Date>
+>method : (value: Date) => Date
+>new Date() : Date
+>Date : DateConstructor
+
+export const dateContainerCallable: (value: Date) => Date = dateContainer.method;
+>dateContainerCallable : (value: Date) => Date
+>value : Date
+>dateContainer.method : (value: Date) => Date
+>dateContainer : GenericContainer<Date>
+>method : (value: Date) => Date
+
+export const staticResult: "static" = GenericContainer.staticMethod(true);
+>staticResult : "static"
+>GenericContainer.staticMethod(true) : "static"
+>GenericContainer.staticMethod : StaticReplacementCallable
+>GenericContainer : typeof GenericContainer
+>staticMethod : StaticReplacementCallable
+>true : true
+
+export const staticCallable: StaticReplacementCallable = GenericContainer.staticMethod;
+>staticCallable : StaticReplacementCallable
+>GenericContainer.staticMethod : StaticReplacementCallable
+>GenericContainer : typeof GenericContainer
+>staticMethod : StaticReplacementCallable
+

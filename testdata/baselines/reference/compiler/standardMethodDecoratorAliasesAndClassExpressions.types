@@ -1,0 +1,156 @@
+//// [tests/cases/compiler/standardMethodDecoratorAliasesAndClassExpressions.ts] ////
+
+=== /types.ts ===
+export type OriginalCallable = (value: number) => number;
+>OriginalCallable : OriginalCallable
+>value : number
+
+export type ReplacementCallable = (value: string) => boolean;
+>ReplacementCallable : ReplacementCallable
+>value : string
+
+=== /decorators.ts ===
+import type { OriginalCallable, ReplacementCallable } from "./types.js";
+>OriginalCallable : OriginalCallable
+>ReplacementCallable : ReplacementCallable
+
+export declare function replaceMethod<This>(
+>replaceMethod : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): ReplacementCallable;
+
+=== /barrel.ts ===
+export { replaceMethod as reExportedReplaceMethod } from "./decorators.js";
+>replaceMethod : <This>(value: import("./types.js").OriginalCallable, context: ClassMethodDecoratorContext<This, import("./types.js").OriginalCallable>) => import("./types.js").ReplacementCallable
+>reExportedReplaceMethod : <This>(value: import("./types.js").OriginalCallable, context: ClassMethodDecoratorContext<This, import("./types.js").OriginalCallable>) => import("./types.js").ReplacementCallable
+
+export type { ReplacementCallable as ReExportedReplacementCallable } from "./types.js";
+>ReplacementCallable : any
+>ReExportedReplacementCallable : import("./types.js").ReplacementCallable
+
+=== /main.ts ===
+import { replaceMethod as importedReplaceMethod } from "./decorators.js";
+>replaceMethod : <This>(value: import("./types.js").OriginalCallable, context: ClassMethodDecoratorContext<This, import("./types.js").OriginalCallable>) => ImportedReplacementCallable
+>importedReplaceMethod : <This>(value: import("./types.js").OriginalCallable, context: ClassMethodDecoratorContext<This, import("./types.js").OriginalCallable>) => ImportedReplacementCallable
+
+import { reExportedReplaceMethod } from "./barrel.js";
+>reExportedReplaceMethod : <This>(value: import("./types.js").OriginalCallable, context: ClassMethodDecoratorContext<This, import("./types.js").OriginalCallable>) => ImportedReplacementCallable
+
+import type { ReplacementCallable as ImportedReplacementCallable } from "./types.js";
+>ReplacementCallable : any
+>ImportedReplacementCallable : ImportedReplacementCallable
+
+import type { ReExportedReplacementCallable } from "./barrel.js";
+>ReExportedReplacementCallable : ImportedReplacementCallable
+
+export class DeclarationForm {
+>DeclarationForm : DeclarationForm
+
+  @importedReplaceMethod
+>importedReplaceMethod : <This>(value: import("./types.js").OriginalCallable, context: ClassMethodDecoratorContext<This, import("./types.js").OriginalCallable>) => ImportedReplacementCallable
+
+  method(value: number): number {
+>method : ImportedReplacementCallable
+>value : number
+
+    return value;
+>value : number
+  }
+}
+
+export const NamedExpression = class NamedExpressionInner {
+>NamedExpression : typeof NamedExpressionInner
+>class NamedExpressionInner {  @reExportedReplaceMethod  method(value: number): number {    return value;  }} : typeof NamedExpressionInner
+>NamedExpressionInner : typeof NamedExpressionInner
+
+  @reExportedReplaceMethod
+>reExportedReplaceMethod : <This>(value: import("./types.js").OriginalCallable, context: ClassMethodDecoratorContext<This, import("./types.js").OriginalCallable>) => ImportedReplacementCallable
+
+  method(value: number): number {
+>method : ImportedReplacementCallable
+>value : number
+
+    return value;
+>value : number
+  }
+};
+
+export const AnonymousExpression = class {
+>AnonymousExpression : typeof AnonymousExpression
+>class {  @importedReplaceMethod  method(value: number): number {    return value;  }} : typeof AnonymousExpression
+
+  @importedReplaceMethod
+>importedReplaceMethod : <This>(value: import("./types.js").OriginalCallable, context: ClassMethodDecoratorContext<This, import("./types.js").OriginalCallable>) => ImportedReplacementCallable
+
+  method(value: number): number {
+>method : ImportedReplacementCallable
+>value : number
+
+    return value;
+>value : number
+  }
+};
+
+const declarationInstance = new DeclarationForm();
+>declarationInstance : DeclarationForm
+>new DeclarationForm() : DeclarationForm
+>DeclarationForm : typeof DeclarationForm
+
+const namedExpressionInstance = new NamedExpression();
+>namedExpressionInstance : NamedExpressionInner
+>new NamedExpression() : NamedExpressionInner
+>NamedExpression : typeof NamedExpressionInner
+
+const anonymousExpressionInstance = new AnonymousExpression();
+>anonymousExpressionInstance : AnonymousExpression
+>new AnonymousExpression() : AnonymousExpression
+>AnonymousExpression : typeof AnonymousExpression
+
+export const declarationCallable: ImportedReplacementCallable = declarationInstance.method;
+>declarationCallable : ImportedReplacementCallable
+>declarationInstance.method : ImportedReplacementCallable
+>declarationInstance : DeclarationForm
+>method : ImportedReplacementCallable
+
+export const declarationResult: boolean = declarationInstance.method("value");
+>declarationResult : boolean
+>declarationInstance.method("value") : boolean
+>declarationInstance.method : ImportedReplacementCallable
+>declarationInstance : DeclarationForm
+>method : ImportedReplacementCallable
+>"value" : "value"
+
+export const namedExpressionCallable: ReExportedReplacementCallable = namedExpressionInstance.method;
+>namedExpressionCallable : ImportedReplacementCallable
+>namedExpressionInstance.method : ImportedReplacementCallable
+>namedExpressionInstance : NamedExpressionInner
+>method : ImportedReplacementCallable
+
+export const namedExpressionResult: boolean = namedExpressionInstance.method("value");
+>namedExpressionResult : boolean
+>namedExpressionInstance.method("value") : boolean
+>namedExpressionInstance.method : ImportedReplacementCallable
+>namedExpressionInstance : NamedExpressionInner
+>method : ImportedReplacementCallable
+>"value" : "value"
+
+export const anonymousExpressionCallable: ImportedReplacementCallable = anonymousExpressionInstance.method;
+>anonymousExpressionCallable : ImportedReplacementCallable
+>anonymousExpressionInstance.method : ImportedReplacementCallable
+>anonymousExpressionInstance : AnonymousExpression
+>method : ImportedReplacementCallable
+
+export const anonymousExpressionResult: boolean = anonymousExpressionInstance.method("value");
+>anonymousExpressionResult : boolean
+>anonymousExpressionInstance.method("value") : boolean
+>anonymousExpressionInstance.method : ImportedReplacementCallable
+>anonymousExpressionInstance : AnonymousExpression
+>method : ImportedReplacementCallable
+>"value" : "value"
+
