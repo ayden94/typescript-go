@@ -2234,6 +2234,100 @@ func TestTscIncremental(t *testing.T) {
 			},
 			commandLineArgs: []string{"--noEmit"},
 		},
+		{
+			subScenario: "type-changing standard method decorator results refresh across edits",
+			files: FileMap{
+				tscLibPath + "/lib.es2022.full.d.ts": tscDefaultLibContent + "\n" + stringtestutil.Dedent(`
+					interface ClassMethodDecoratorContext<This = unknown, Value = unknown> {}
+				`),
+				"/home/src/workspaces/project/tsconfig.json": stringtestutil.Dedent(`
+					{
+						"compilerOptions": {
+							"target": "es2022",
+							"module": "esnext",
+							"moduleResolution": "bundler",
+							"strict": true,
+							"incremental": true,
+							"declaration": true,
+							"emitDeclarationOnly": true,
+							"pretty": false
+						},
+						"files": ["types.ts", "decorators.ts", "main.ts"]
+					}`),
+				"/home/src/workspaces/project/types.ts": stringtestutil.Dedent(`
+					export type OriginalCallable = (value: number) => number;
+					export type ReplacementA = (value: string) => "a";
+					export type ReplacementB = (value: boolean) => "b";
+					export type ImportedGeneric<Value> = (values: readonly Value[]) => Value | undefined;
+				`),
+				"/home/src/workspaces/project/decorators.ts": stringtestutil.Dedent(`
+					import type { ImportedGeneric, OriginalCallable, ReplacementA, ReplacementB } from "./types.js";
+
+					export declare function changingDecorator<This>(
+						value: OriginalCallable,
+						context: ClassMethodDecoratorContext<This, OriginalCallable>,
+					): ReplacementA;
+
+					export declare function genericDecorator<This, Value>(
+						value: (value: Value) => Value,
+						context: ClassMethodDecoratorContext<This, (value: Value) => Value>,
+					): ImportedGeneric<Value>;
+				`),
+				"/home/src/workspaces/project/main.ts": stringtestutil.Dedent(`
+					import { changingDecorator, genericDecorator } from "./decorators.js";
+
+					export class IncrementalDecoratorExample {
+						@changingDecorator
+						method(value: number): number {
+							return value;
+						}
+
+						@genericDecorator
+						generic<Value>(value: Value): Value {
+							return value;
+						}
+					}
+				`),
+			},
+			cwd:             "/home/src/workspaces/project",
+			commandLineArgs: []string{"-p", "tsconfig.json"},
+			edits: []*tscEdit{
+				{
+					caption: "change decorator return to replacement B",
+					edit: func(sys *TestSys) {
+						sys.replaceFileText("/home/src/workspaces/project/decorators.ts", "): ReplacementA;", "): ReplacementB;")
+					},
+				},
+				{
+					caption: "change decorator return to replacement or void",
+					edit: func(sys *TestSys) {
+						sys.replaceFileText("/home/src/workspaces/project/decorators.ts", "): ReplacementB;", "): ReplacementA | void;")
+					},
+				},
+				{
+					caption: "change decorator return to invalid object",
+					edit: func(sys *TestSys) {
+						sys.replaceFileText("/home/src/workspaces/project/decorators.ts", "): ReplacementA | void;", "): { readonly invalid: true };")
+					},
+				},
+				{
+					caption: "change decorator return to void",
+					edit: func(sys *TestSys) {
+						sys.replaceFileText("/home/src/workspaces/project/decorators.ts", "): { readonly invalid: true };", "): void;")
+					},
+				},
+				{
+					caption: "change imported generic alias",
+					edit: func(sys *TestSys) {
+						sys.replaceFileText(
+							"/home/src/workspaces/project/types.ts",
+							"(values: readonly Value[]) => Value | undefined",
+							"(value: Value, count: number) => readonly Value[]",
+						)
+					},
+				},
+			},
+		},
 	}
 
 	for _, test := range testCases {
