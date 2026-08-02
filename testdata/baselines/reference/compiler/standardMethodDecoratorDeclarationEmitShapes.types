@@ -1,0 +1,316 @@
+//// [tests/cases/compiler/standardMethodDecoratorDeclarationEmitShapes.ts] ////
+
+=== /types.ts ===
+export type IncomingCallable = (value: number) => number;
+>IncomingCallable : IncomingCallable
+>value : number
+
+export type ReplacementCallable = (value: string) => boolean;
+>ReplacementCallable : ReplacementCallable
+>value : string
+
+export type AlternateCallable = (value: Date) => "alternate";
+>AlternateCallable : AlternateCallable
+>value : Date
+
+export type CallableUnion = ReplacementCallable | AlternateCallable;
+>CallableUnion : CallableUnion
+
+export type GenericCallable = <Value>(values: readonly Value[]) => Value | undefined;
+>GenericCallable : GenericCallable
+>values : readonly Value[]
+
+export interface IncomingOverloads {
+  (value: string): "string";
+>value : string
+
+  (value: number): "number";
+>value : number
+}
+
+export interface ReplacementOverloads {
+  (value: boolean): "boolean";
+>value : boolean
+
+  (value: RegExp): "regexp";
+>value : RegExp
+}
+
+export interface FacetedCallable {
+  (value: string): boolean;
+>value : string
+
+  new (value: number): Date;
+>value : number
+
+  readonly tag: "faceted";
+>tag : "faceted"
+
+  readonly [key: string]: unknown;
+>key : string
+
+  readonly [index: number]: Date;
+>index : number
+}
+
+=== /main.ts ===
+import type {
+  CallableUnion,
+>CallableUnion : CallableUnion
+
+  FacetedCallable,
+>FacetedCallable : FacetedCallable
+
+  GenericCallable,
+>GenericCallable : GenericCallable
+
+  IncomingCallable,
+>IncomingCallable : IncomingCallable
+
+  IncomingOverloads,
+>IncomingOverloads : IncomingOverloads
+
+  ReplacementCallable,
+>ReplacementCallable : ReplacementCallable
+
+  ReplacementOverloads,
+>ReplacementOverloads : ReplacementOverloads
+
+} from "./types.js";
+
+declare function replacementDecorator<This>(
+>replacementDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementCallable
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): ReplacementCallable;
+
+declare function callableUnionDecorator<This>(
+>callableUnionDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => CallableUnion
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): CallableUnion;
+
+declare function callableOrVoidDecorator<This>(
+>callableOrVoidDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementCallable | void
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): ReplacementCallable | void;
+
+declare function overloadedCallableDecorator<This>(
+>overloadedCallableDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementOverloads
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): ReplacementOverloads;
+
+declare function anyDecorator<This>(
+>anyDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => any
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): any;
+
+declare function genericDecorator<This>(
+>genericDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => GenericCallable
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): GenericCallable;
+
+declare function facetedDecorator<This>(
+>facetedDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => FacetedCallable
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): FacetedCallable;
+
+declare function overloadReplacementDecorator<This>(
+>overloadReplacementDecorator : <This>(value: IncomingOverloads, context: ClassMethodDecoratorContext<This, IncomingOverloads>) => ReplacementCallable
+
+  value: IncomingOverloads,
+>value : IncomingOverloads
+
+  context: ClassMethodDecoratorContext<This, IncomingOverloads>,
+>context : ClassMethodDecoratorContext<This, IncomingOverloads>
+
+): ReplacementCallable;
+
+declare function overloadVoidDecorator<This>(
+>overloadVoidDecorator : <This>(value: IncomingOverloads, context: ClassMethodDecoratorContext<This, IncomingOverloads>) => void
+
+  value: IncomingOverloads,
+>value : IncomingOverloads
+
+  context: ClassMethodDecoratorContext<This, IncomingOverloads>,
+>context : ClassMethodDecoratorContext<This, IncomingOverloads>
+
+): void;
+
+function originalOverload(value: string | number): "string" | "number" {
+>originalOverload : (value: string | number) => "string" | "number"
+>value : string | number
+
+  return typeof value === "string" ? "string" : "number";
+>typeof value === "string" ? "string" : "number" : "number" | "string"
+>typeof value === "string" : boolean
+>typeof value : "bigint" | "boolean" | "function" | "number" | "object" | "string" | "symbol" | "undefined"
+>value : string | number
+>"string" : "string"
+>"string" : "string"
+>"number" : "number"
+}
+
+export class StandardMethodDecoratorDeclarationEmitShapes {
+>StandardMethodDecoratorDeclarationEmitShapes : StandardMethodDecoratorDeclarationEmitShapes
+
+  @replacementDecorator
+>replacementDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementCallable
+
+  plain(value: number): number {
+>plain : ReplacementCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @callableUnionDecorator
+>callableUnionDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => CallableUnion
+
+  callableUnion(value: number): number {
+>callableUnion : CallableUnion
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @callableOrVoidDecorator
+>callableOrVoidDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementCallable | void
+
+  callableOrIncoming(value: number): number {
+>callableOrIncoming : ReplacementCallable | ((value: number) => number)
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @overloadedCallableDecorator
+>overloadedCallableDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementOverloads
+
+  overloadedCallable(value: number): number {
+>overloadedCallable : ReplacementOverloads
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @anyDecorator
+>anyDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => any
+
+  anyCallable(value: number): number {
+>anyCallable : any
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @genericDecorator
+>genericDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => GenericCallable
+
+  genericCallable(value: number): number {
+>genericCallable : GenericCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @facetedDecorator
+>facetedDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => FacetedCallable
+
+  facetedCallable(value: number): number {
+>facetedCallable : FacetedCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  changedOverload(value: string): "string";
+>changedOverload : ReplacementCallable
+>value : string
+
+  changedOverload(value: number): "number";
+>changedOverload : ReplacementCallable
+>value : number
+
+  @overloadReplacementDecorator
+>overloadReplacementDecorator : <This>(value: IncomingOverloads, context: ClassMethodDecoratorContext<This, IncomingOverloads>) => ReplacementCallable
+
+  changedOverload(value: string | number): "string" | "number" {
+>changedOverload : ReplacementCallable
+>value : string | number
+
+    return originalOverload(value);
+>originalOverload(value) : "number" | "string"
+>originalOverload : (value: string | number) => "string" | "number"
+>value : string | number
+  }
+
+  unchangedOverload(value: string): "string";
+>unchangedOverload : { (value: string): "string"; (value: number): "number"; }
+>value : string
+
+  unchangedOverload(value: number): "number";
+>unchangedOverload : { (value: string): "string"; (value: number): "number"; }
+>value : number
+
+  @overloadVoidDecorator
+>overloadVoidDecorator : <This>(value: IncomingOverloads, context: ClassMethodDecoratorContext<This, IncomingOverloads>) => void
+
+  unchangedOverload(value: string | number): "string" | "number" {
+>unchangedOverload : { (value: string): "string"; (value: number): "number"; }
+>value : string | number
+
+    return originalOverload(value);
+>originalOverload(value) : "number" | "string"
+>originalOverload : (value: string | number) => "string" | "number"
+>value : string | number
+  }
+}
+

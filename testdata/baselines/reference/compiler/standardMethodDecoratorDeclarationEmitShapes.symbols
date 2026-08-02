@@ -1,0 +1,375 @@
+//// [tests/cases/compiler/standardMethodDecoratorDeclarationEmitShapes.ts] ////
+
+=== /types.ts ===
+export type IncomingCallable = (value: number) => number;
+>IncomingCallable : Symbol(IncomingCallable, Decl(types.ts, 0, 0))
+>value : Symbol(value, Decl(types.ts, 0, 32))
+
+export type ReplacementCallable = (value: string) => boolean;
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(types.ts, 0, 57))
+>value : Symbol(value, Decl(types.ts, 1, 35))
+
+export type AlternateCallable = (value: Date) => "alternate";
+>AlternateCallable : Symbol(AlternateCallable, Decl(types.ts, 1, 61))
+>value : Symbol(value, Decl(types.ts, 2, 33))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+export type CallableUnion = ReplacementCallable | AlternateCallable;
+>CallableUnion : Symbol(CallableUnion, Decl(types.ts, 2, 61))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(types.ts, 0, 57))
+>AlternateCallable : Symbol(AlternateCallable, Decl(types.ts, 1, 61))
+
+export type GenericCallable = <Value>(values: readonly Value[]) => Value | undefined;
+>GenericCallable : Symbol(GenericCallable, Decl(types.ts, 3, 68))
+>Value : Symbol(Value, Decl(types.ts, 4, 31))
+>values : Symbol(values, Decl(types.ts, 4, 38))
+>Value : Symbol(Value, Decl(types.ts, 4, 31))
+>Value : Symbol(Value, Decl(types.ts, 4, 31))
+
+export interface IncomingOverloads {
+>IncomingOverloads : Symbol(IncomingOverloads, Decl(types.ts, 4, 85))
+
+  (value: string): "string";
+>value : Symbol(value, Decl(types.ts, 7, 3))
+
+  (value: number): "number";
+>value : Symbol(value, Decl(types.ts, 8, 3))
+}
+
+export interface ReplacementOverloads {
+>ReplacementOverloads : Symbol(ReplacementOverloads, Decl(types.ts, 9, 1))
+
+  (value: boolean): "boolean";
+>value : Symbol(value, Decl(types.ts, 12, 3))
+
+  (value: RegExp): "regexp";
+>value : Symbol(value, Decl(types.ts, 13, 3))
+>RegExp : Symbol(RegExp, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es2015.core.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --), Decl(lib.es2018.regexp.d.ts, --, --) ... and 2 more)
+}
+
+export interface FacetedCallable {
+>FacetedCallable : Symbol(FacetedCallable, Decl(types.ts, 14, 1))
+
+  (value: string): boolean;
+>value : Symbol(value, Decl(types.ts, 17, 3))
+
+  new (value: number): Date;
+>value : Symbol(value, Decl(types.ts, 18, 7))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+  readonly tag: "faceted";
+>tag : Symbol(FacetedCallable.tag, Decl(types.ts, 18, 28))
+
+  readonly [key: string]: unknown;
+>key : Symbol(key, Decl(types.ts, 20, 12))
+
+  readonly [index: number]: Date;
+>index : Symbol(index, Decl(types.ts, 21, 12))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+}
+
+=== /main.ts ===
+import type {
+  CallableUnion,
+>CallableUnion : Symbol(CallableUnion, Decl(main.ts, 0, 13))
+
+  FacetedCallable,
+>FacetedCallable : Symbol(FacetedCallable, Decl(main.ts, 1, 16))
+
+  GenericCallable,
+>GenericCallable : Symbol(GenericCallable, Decl(main.ts, 2, 18))
+
+  IncomingCallable,
+>IncomingCallable : Symbol(IncomingCallable, Decl(main.ts, 3, 18))
+
+  IncomingOverloads,
+>IncomingOverloads : Symbol(IncomingOverloads, Decl(main.ts, 4, 19))
+
+  ReplacementCallable,
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(main.ts, 5, 20))
+
+  ReplacementOverloads,
+>ReplacementOverloads : Symbol(ReplacementOverloads, Decl(main.ts, 6, 22))
+
+} from "./types.js";
+
+declare function replacementDecorator<This>(
+>replacementDecorator : Symbol(replacementDecorator, Decl(main.ts, 8, 20))
+>This : Symbol(This, Decl(main.ts, 10, 38))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(main.ts, 10, 44))
+>IncomingCallable : Symbol(IncomingCallable, Decl(main.ts, 3, 18))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(main.ts, 11, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(main.ts, 10, 38))
+>IncomingCallable : Symbol(IncomingCallable, Decl(main.ts, 3, 18))
+
+): ReplacementCallable;
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(main.ts, 5, 20))
+
+declare function callableUnionDecorator<This>(
+>callableUnionDecorator : Symbol(callableUnionDecorator, Decl(main.ts, 13, 23))
+>This : Symbol(This, Decl(main.ts, 15, 40))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(main.ts, 15, 46))
+>IncomingCallable : Symbol(IncomingCallable, Decl(main.ts, 3, 18))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(main.ts, 16, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(main.ts, 15, 40))
+>IncomingCallable : Symbol(IncomingCallable, Decl(main.ts, 3, 18))
+
+): CallableUnion;
+>CallableUnion : Symbol(CallableUnion, Decl(main.ts, 0, 13))
+
+declare function callableOrVoidDecorator<This>(
+>callableOrVoidDecorator : Symbol(callableOrVoidDecorator, Decl(main.ts, 18, 17))
+>This : Symbol(This, Decl(main.ts, 20, 41))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(main.ts, 20, 47))
+>IncomingCallable : Symbol(IncomingCallable, Decl(main.ts, 3, 18))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(main.ts, 21, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(main.ts, 20, 41))
+>IncomingCallable : Symbol(IncomingCallable, Decl(main.ts, 3, 18))
+
+): ReplacementCallable | void;
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(main.ts, 5, 20))
+
+declare function overloadedCallableDecorator<This>(
+>overloadedCallableDecorator : Symbol(overloadedCallableDecorator, Decl(main.ts, 23, 30))
+>This : Symbol(This, Decl(main.ts, 25, 45))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(main.ts, 25, 51))
+>IncomingCallable : Symbol(IncomingCallable, Decl(main.ts, 3, 18))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(main.ts, 26, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(main.ts, 25, 45))
+>IncomingCallable : Symbol(IncomingCallable, Decl(main.ts, 3, 18))
+
+): ReplacementOverloads;
+>ReplacementOverloads : Symbol(ReplacementOverloads, Decl(main.ts, 6, 22))
+
+declare function anyDecorator<This>(
+>anyDecorator : Symbol(anyDecorator, Decl(main.ts, 28, 24))
+>This : Symbol(This, Decl(main.ts, 30, 30))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(main.ts, 30, 36))
+>IncomingCallable : Symbol(IncomingCallable, Decl(main.ts, 3, 18))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(main.ts, 31, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(main.ts, 30, 30))
+>IncomingCallable : Symbol(IncomingCallable, Decl(main.ts, 3, 18))
+
+): any;
+
+declare function genericDecorator<This>(
+>genericDecorator : Symbol(genericDecorator, Decl(main.ts, 33, 7))
+>This : Symbol(This, Decl(main.ts, 35, 34))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(main.ts, 35, 40))
+>IncomingCallable : Symbol(IncomingCallable, Decl(main.ts, 3, 18))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(main.ts, 36, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(main.ts, 35, 34))
+>IncomingCallable : Symbol(IncomingCallable, Decl(main.ts, 3, 18))
+
+): GenericCallable;
+>GenericCallable : Symbol(GenericCallable, Decl(main.ts, 2, 18))
+
+declare function facetedDecorator<This>(
+>facetedDecorator : Symbol(facetedDecorator, Decl(main.ts, 38, 19))
+>This : Symbol(This, Decl(main.ts, 40, 34))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(main.ts, 40, 40))
+>IncomingCallable : Symbol(IncomingCallable, Decl(main.ts, 3, 18))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(main.ts, 41, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(main.ts, 40, 34))
+>IncomingCallable : Symbol(IncomingCallable, Decl(main.ts, 3, 18))
+
+): FacetedCallable;
+>FacetedCallable : Symbol(FacetedCallable, Decl(main.ts, 1, 16))
+
+declare function overloadReplacementDecorator<This>(
+>overloadReplacementDecorator : Symbol(overloadReplacementDecorator, Decl(main.ts, 43, 19))
+>This : Symbol(This, Decl(main.ts, 45, 46))
+
+  value: IncomingOverloads,
+>value : Symbol(value, Decl(main.ts, 45, 52))
+>IncomingOverloads : Symbol(IncomingOverloads, Decl(main.ts, 4, 19))
+
+  context: ClassMethodDecoratorContext<This, IncomingOverloads>,
+>context : Symbol(context, Decl(main.ts, 46, 27))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(main.ts, 45, 46))
+>IncomingOverloads : Symbol(IncomingOverloads, Decl(main.ts, 4, 19))
+
+): ReplacementCallable;
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(main.ts, 5, 20))
+
+declare function overloadVoidDecorator<This>(
+>overloadVoidDecorator : Symbol(overloadVoidDecorator, Decl(main.ts, 48, 23))
+>This : Symbol(This, Decl(main.ts, 50, 39))
+
+  value: IncomingOverloads,
+>value : Symbol(value, Decl(main.ts, 50, 45))
+>IncomingOverloads : Symbol(IncomingOverloads, Decl(main.ts, 4, 19))
+
+  context: ClassMethodDecoratorContext<This, IncomingOverloads>,
+>context : Symbol(context, Decl(main.ts, 51, 27))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(main.ts, 50, 39))
+>IncomingOverloads : Symbol(IncomingOverloads, Decl(main.ts, 4, 19))
+
+): void;
+
+function originalOverload(value: string | number): "string" | "number" {
+>originalOverload : Symbol(originalOverload, Decl(main.ts, 53, 8))
+>value : Symbol(value, Decl(main.ts, 55, 26))
+
+  return typeof value === "string" ? "string" : "number";
+>value : Symbol(value, Decl(main.ts, 55, 26))
+}
+
+export class StandardMethodDecoratorDeclarationEmitShapes {
+>StandardMethodDecoratorDeclarationEmitShapes : Symbol(StandardMethodDecoratorDeclarationEmitShapes, Decl(main.ts, 57, 1))
+
+  @replacementDecorator
+>replacementDecorator : Symbol(replacementDecorator, Decl(main.ts, 8, 20))
+
+  plain(value: number): number {
+>plain : Symbol(StandardMethodDecoratorDeclarationEmitShapes.plain, Decl(main.ts, 59, 59))
+>value : Symbol(value, Decl(main.ts, 61, 8))
+
+    return value;
+>value : Symbol(value, Decl(main.ts, 61, 8))
+  }
+
+  @callableUnionDecorator
+>callableUnionDecorator : Symbol(callableUnionDecorator, Decl(main.ts, 13, 23))
+
+  callableUnion(value: number): number {
+>callableUnion : Symbol(StandardMethodDecoratorDeclarationEmitShapes.callableUnion, Decl(main.ts, 63, 3))
+>value : Symbol(value, Decl(main.ts, 66, 16))
+
+    return value;
+>value : Symbol(value, Decl(main.ts, 66, 16))
+  }
+
+  @callableOrVoidDecorator
+>callableOrVoidDecorator : Symbol(callableOrVoidDecorator, Decl(main.ts, 18, 17))
+
+  callableOrIncoming(value: number): number {
+>callableOrIncoming : Symbol(StandardMethodDecoratorDeclarationEmitShapes.callableOrIncoming, Decl(main.ts, 68, 3))
+>value : Symbol(value, Decl(main.ts, 71, 21))
+
+    return value;
+>value : Symbol(value, Decl(main.ts, 71, 21))
+  }
+
+  @overloadedCallableDecorator
+>overloadedCallableDecorator : Symbol(overloadedCallableDecorator, Decl(main.ts, 23, 30))
+
+  overloadedCallable(value: number): number {
+>overloadedCallable : Symbol(StandardMethodDecoratorDeclarationEmitShapes.overloadedCallable, Decl(main.ts, 73, 3))
+>value : Symbol(value, Decl(main.ts, 76, 21))
+
+    return value;
+>value : Symbol(value, Decl(main.ts, 76, 21))
+  }
+
+  @anyDecorator
+>anyDecorator : Symbol(anyDecorator, Decl(main.ts, 28, 24))
+
+  anyCallable(value: number): number {
+>anyCallable : Symbol(StandardMethodDecoratorDeclarationEmitShapes.anyCallable, Decl(main.ts, 78, 3))
+>value : Symbol(value, Decl(main.ts, 81, 14))
+
+    return value;
+>value : Symbol(value, Decl(main.ts, 81, 14))
+  }
+
+  @genericDecorator
+>genericDecorator : Symbol(genericDecorator, Decl(main.ts, 33, 7))
+
+  genericCallable(value: number): number {
+>genericCallable : Symbol(StandardMethodDecoratorDeclarationEmitShapes.genericCallable, Decl(main.ts, 83, 3))
+>value : Symbol(value, Decl(main.ts, 86, 18))
+
+    return value;
+>value : Symbol(value, Decl(main.ts, 86, 18))
+  }
+
+  @facetedDecorator
+>facetedDecorator : Symbol(facetedDecorator, Decl(main.ts, 38, 19))
+
+  facetedCallable(value: number): number {
+>facetedCallable : Symbol(StandardMethodDecoratorDeclarationEmitShapes.facetedCallable, Decl(main.ts, 88, 3))
+>value : Symbol(value, Decl(main.ts, 91, 18))
+
+    return value;
+>value : Symbol(value, Decl(main.ts, 91, 18))
+  }
+
+  changedOverload(value: string): "string";
+>changedOverload : Symbol(StandardMethodDecoratorDeclarationEmitShapes.changedOverload, Decl(main.ts, 93, 3), Decl(main.ts, 95, 43), Decl(main.ts, 96, 43))
+>value : Symbol(value, Decl(main.ts, 95, 18))
+
+  changedOverload(value: number): "number";
+>changedOverload : Symbol(StandardMethodDecoratorDeclarationEmitShapes.changedOverload, Decl(main.ts, 93, 3), Decl(main.ts, 95, 43), Decl(main.ts, 96, 43))
+>value : Symbol(value, Decl(main.ts, 96, 18))
+
+  @overloadReplacementDecorator
+>overloadReplacementDecorator : Symbol(overloadReplacementDecorator, Decl(main.ts, 43, 19))
+
+  changedOverload(value: string | number): "string" | "number" {
+>changedOverload : Symbol(StandardMethodDecoratorDeclarationEmitShapes.changedOverload, Decl(main.ts, 93, 3), Decl(main.ts, 95, 43), Decl(main.ts, 96, 43))
+>value : Symbol(value, Decl(main.ts, 98, 18))
+
+    return originalOverload(value);
+>originalOverload : Symbol(originalOverload, Decl(main.ts, 53, 8))
+>value : Symbol(value, Decl(main.ts, 98, 18))
+  }
+
+  unchangedOverload(value: string): "string";
+>unchangedOverload : Symbol(StandardMethodDecoratorDeclarationEmitShapes.unchangedOverload, Decl(main.ts, 100, 3), Decl(main.ts, 102, 45), Decl(main.ts, 103, 45))
+>value : Symbol(value, Decl(main.ts, 102, 20))
+
+  unchangedOverload(value: number): "number";
+>unchangedOverload : Symbol(StandardMethodDecoratorDeclarationEmitShapes.unchangedOverload, Decl(main.ts, 100, 3), Decl(main.ts, 102, 45), Decl(main.ts, 103, 45))
+>value : Symbol(value, Decl(main.ts, 103, 20))
+
+  @overloadVoidDecorator
+>overloadVoidDecorator : Symbol(overloadVoidDecorator, Decl(main.ts, 48, 23))
+
+  unchangedOverload(value: string | number): "string" | "number" {
+>unchangedOverload : Symbol(StandardMethodDecoratorDeclarationEmitShapes.unchangedOverload, Decl(main.ts, 100, 3), Decl(main.ts, 102, 45), Decl(main.ts, 103, 45))
+>value : Symbol(value, Decl(main.ts, 105, 20))
+
+    return originalOverload(value);
+>originalOverload : Symbol(originalOverload, Decl(main.ts, 53, 8))
+>value : Symbol(value, Decl(main.ts, 105, 20))
+  }
+}
+

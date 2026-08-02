@@ -963,10 +963,10 @@ func (r *EmitResolver) CreateTypeParametersOfSignatureDeclaration(emitContext *p
 	return requestNodeBuilder.SerializeTypeParametersForSignature(original, enclosingDeclaration, flags, internalFlags, tracker)
 }
 
-func (r *EmitResolver) CreateDecoratedMethodDeclaration(emitContext *printer.EmitContext, methodDeclaration *ast.Node, enclosingDeclaration *ast.Node, flags nodebuilder.Flags, internalFlags nodebuilder.InternalFlags, tracker nodebuilder.SymbolTracker) *ast.Node {
+func (r *EmitResolver) CreateDecoratedMethodDeclaration(emitContext *printer.EmitContext, methodDeclaration *ast.Node, enclosingDeclaration *ast.Node, flags nodebuilder.Flags, internalFlags nodebuilder.InternalFlags, tracker nodebuilder.SymbolTracker) printer.DecoratedMethodDeclarationResult {
 	original := emitContext.ParseNode(methodDeclaration)
 	if !ast.IsMethodDeclaration(original) {
-		return nil
+		return printer.DecoratedMethodDeclarationResult{}
 	}
 
 	r.checkerMu.Lock()
@@ -976,25 +976,31 @@ func (r *EmitResolver) CreateDecoratedMethodDeclaration(emitContext *printer.Emi
 	originalType := r.checker.getTypeOfFuncClassEnumModule(symbol)
 	publicType := r.checker.getTypeOfSymbol(symbol)
 	if publicType == originalType {
-		return nil
+		return printer.DecoratedMethodDeclarationResult{}
 	}
-	publicSignature := r.checker.getDefiniteSingleCallSignature(publicType)
-	if publicSignature == nil {
-		return nil
+	implementation := r.checker.getStandardMethodDecoratorImplementation(symbol)
+	if implementation != nil && implementation != original {
+		return printer.DecoratedMethodDeclarationResult{Handled: true}
 	}
 	requestNodeBuilder := NewNodeBuilder(r.checker, emitContext)
-	if len(r.checker.getPropertiesOfType(publicType)) != 0 ||
+	publicSignatures := r.checker.getSignaturesOfType(publicType, SignatureKindCall)
+	if publicType.flags&(TypeFlagsUnion|TypeFlagsAnyOrUnknown) != 0 ||
+		len(publicSignatures) != 1 ||
+		len(r.checker.getPropertiesOfType(publicType)) != 0 ||
 		len(r.checker.getSignaturesOfType(publicType, SignatureKindConstruct)) != 0 ||
 		len(r.checker.getIndexInfosOfType(publicType)) != 0 {
-		return emitContext.Factory.NewPropertyDeclaration(
+		return printer.DecoratedMethodDeclarationResult{Handled: true, Node: emitContext.Factory.NewPropertyDeclaration(
 			nil,
 			nil,
 			nil,
 			requestNodeBuilder.TypeToTypeNode(publicType, enclosingDeclaration, flags, internalFlags, tracker),
 			nil,
-		)
+		)}
 	}
-	return requestNodeBuilder.SignatureToSignatureDeclaration(publicSignature, ast.KindMethodDeclaration, enclosingDeclaration, flags, internalFlags, tracker)
+	return printer.DecoratedMethodDeclarationResult{
+		Handled: true,
+		Node:    requestNodeBuilder.SignatureToSignatureDeclaration(publicSignatures[0], ast.KindMethodDeclaration, enclosingDeclaration, flags, internalFlags, tracker),
+	}
 }
 
 func (r *EmitResolver) CreateTypeOfDeclaration(emitContext *printer.EmitContext, declaration *ast.Node, enclosingDeclaration *ast.Node, flags nodebuilder.Flags, internalFlags nodebuilder.InternalFlags, tracker nodebuilder.SymbolTracker) *ast.Node {
