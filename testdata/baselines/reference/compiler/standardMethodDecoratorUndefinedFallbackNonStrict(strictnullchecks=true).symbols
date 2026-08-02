@@ -1,0 +1,1219 @@
+//// [tests/cases/compiler/standardMethodDecoratorUndefinedFallbackNonStrict.ts] ////
+
+=== standardMethodDecoratorUndefinedFallbackNonStrict.ts ===
+type IncomingCallable = (value: number) => number;
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 25))
+
+type ReplacementCallable = (value: string) => boolean;
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 50))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 1, 28))
+
+type MaybeReplacement = ReplacementCallable | undefined;
+>MaybeReplacement : Symbol(MaybeReplacement, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 1, 54))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 50))
+
+type GenericMaybeReplacement<Result> = Result | undefined;
+>GenericMaybeReplacement : Symbol(GenericMaybeReplacement, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 2, 56))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 3, 29))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 3, 29))
+
+type InvalidResult = { readonly invalid: true };
+>InvalidResult : Symbol(InvalidResult, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 3, 58))
+>invalid : Symbol(invalid, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 4, 22))
+
+type Identity<T> = T;
+>Identity : Symbol(Identity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 4, 48))
+>T : Symbol(T, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 5, 14))
+>T : Symbol(T, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 5, 14))
+
+type PassThrough<T> = Identity<T>;
+>PassThrough : Symbol(PassThrough, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 5, 21))
+>T : Symbol(T, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 6, 17))
+>Identity : Symbol(Identity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 4, 48))
+>T : Symbol(T, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 6, 17))
+
+type MultiHop<T> = PassThrough<T>;
+>MultiHop : Symbol(MultiHop, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 6, 34))
+>T : Symbol(T, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 7, 14))
+>PassThrough : Symbol(PassThrough, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 5, 21))
+>T : Symbol(T, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 7, 14))
+
+type Ignore<T> = ReplacementCallable;
+>Ignore : Symbol(Ignore, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 7, 34))
+>T : Symbol(T, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 8, 12))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 50))
+
+type MixedIdentity = Identity<ReplacementCallable> | Identity<ReplacementCallable | undefined>;
+>MixedIdentity : Symbol(MixedIdentity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 8, 37))
+>Identity : Symbol(Identity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 4, 48))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 50))
+>Identity : Symbol(Identity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 4, 48))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 50))
+
+type ConditionalIdentity<T> = Identity<T extends undefined ? T : ReplacementCallable>;
+>ConditionalIdentity : Symbol(ConditionalIdentity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 9, 95))
+>T : Symbol(T, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 10, 25))
+>Identity : Symbol(Identity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 4, 48))
+>T : Symbol(T, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 10, 25))
+>T : Symbol(T, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 10, 25))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 50))
+
+type ConditionalIdentityNoneFirst = ConditionalIdentity<number> | ConditionalIdentity<undefined>;
+>ConditionalIdentityNoneFirst : Symbol(ConditionalIdentityNoneFirst, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 10, 86))
+>ConditionalIdentity : Symbol(ConditionalIdentity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 9, 95))
+>ConditionalIdentity : Symbol(ConditionalIdentity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 9, 95))
+
+type ConditionalIdentityExplicitFirst = ConditionalIdentity<undefined> | ConditionalIdentity<number>;
+>ConditionalIdentityExplicitFirst : Symbol(ConditionalIdentityExplicitFirst, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 11, 97))
+>ConditionalIdentity : Symbol(ConditionalIdentity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 9, 95))
+>ConditionalIdentity : Symbol(ConditionalIdentity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 9, 95))
+
+type RecursiveIgnored<T> = Ignore<() => RecursiveIgnored<T>>;
+>RecursiveIgnored : Symbol(RecursiveIgnored, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 12, 101))
+>T : Symbol(T, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 13, 22))
+>Ignore : Symbol(Ignore, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 7, 34))
+>RecursiveIgnored : Symbol(RecursiveIgnored, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 12, 101))
+>T : Symbol(T, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 13, 22))
+
+type CallableWithUndefinedParameter = (value: undefined) => boolean;
+>CallableWithUndefinedParameter : Symbol(CallableWithUndefinedParameter, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 13, 61))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 14, 39))
+
+type IndexedAccessMaybeReplacement = {
+>IndexedAccessMaybeReplacement : Symbol(IndexedAccessMaybeReplacement, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 14, 68))
+
+  readonly replacement: ReplacementCallable;
+>replacement : Symbol(replacement, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 15, 38))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 50))
+
+  readonly fallback: undefined;
+>fallback : Symbol(fallback, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 16, 44))
+
+}["replacement" | "fallback"];
+type ConditionalMaybe<T> = T extends unknown ? T | undefined : never;
+>ConditionalMaybe : Symbol(ConditionalMaybe, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 18, 30))
+>T : Symbol(T, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 19, 22))
+>T : Symbol(T, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 19, 22))
+>T : Symbol(T, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 19, 22))
+
+type Left<T> = { readonly left: T };
+>Left : Symbol(Left, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 19, 69))
+>T : Symbol(T, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 20, 10))
+>left : Symbol(left, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 20, 16))
+>T : Symbol(T, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 20, 10))
+
+type Right<T> = { readonly right: T };
+>Right : Symbol(Right, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 20, 36))
+>T : Symbol(T, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 21, 11))
+>right : Symbol(right, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 21, 17))
+>T : Symbol(T, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 21, 11))
+
+type Branch0<Result, Path> = Result;
+>Branch0 : Symbol(Branch0, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 21, 38))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 22, 13))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 22, 20))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 22, 13))
+
+type Branch1<Result, Path> = Branch0<Result, Left<Path>> | Branch0<Result, Right<Path>>;
+>Branch1 : Symbol(Branch1, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 22, 36))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 23, 13))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 23, 20))
+>Branch0 : Symbol(Branch0, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 21, 38))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 23, 13))
+>Left : Symbol(Left, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 19, 69))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 23, 20))
+>Branch0 : Symbol(Branch0, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 21, 38))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 23, 13))
+>Right : Symbol(Right, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 20, 36))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 23, 20))
+
+type Branch2<Result, Path> = Branch1<Result, Left<Path>> | Branch1<Result, Right<Path>>;
+>Branch2 : Symbol(Branch2, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 23, 88))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 24, 13))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 24, 20))
+>Branch1 : Symbol(Branch1, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 22, 36))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 24, 13))
+>Left : Symbol(Left, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 19, 69))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 24, 20))
+>Branch1 : Symbol(Branch1, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 22, 36))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 24, 13))
+>Right : Symbol(Right, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 20, 36))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 24, 20))
+
+type Branch3<Result, Path> = Branch2<Result, Left<Path>> | Branch2<Result, Right<Path>>;
+>Branch3 : Symbol(Branch3, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 24, 88))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 25, 13))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 25, 20))
+>Branch2 : Symbol(Branch2, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 23, 88))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 25, 13))
+>Left : Symbol(Left, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 19, 69))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 25, 20))
+>Branch2 : Symbol(Branch2, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 23, 88))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 25, 13))
+>Right : Symbol(Right, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 20, 36))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 25, 20))
+
+type Branch4<Result, Path> = Branch3<Result, Left<Path>> | Branch3<Result, Right<Path>>;
+>Branch4 : Symbol(Branch4, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 25, 88))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 26, 13))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 26, 20))
+>Branch3 : Symbol(Branch3, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 24, 88))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 26, 13))
+>Left : Symbol(Left, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 19, 69))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 26, 20))
+>Branch3 : Symbol(Branch3, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 24, 88))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 26, 13))
+>Right : Symbol(Right, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 20, 36))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 26, 20))
+
+type Branch5<Result, Path> = Branch4<Result, Left<Path>> | Branch4<Result, Right<Path>>;
+>Branch5 : Symbol(Branch5, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 26, 88))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 27, 13))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 27, 20))
+>Branch4 : Symbol(Branch4, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 25, 88))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 27, 13))
+>Left : Symbol(Left, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 19, 69))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 27, 20))
+>Branch4 : Symbol(Branch4, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 25, 88))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 27, 13))
+>Right : Symbol(Right, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 20, 36))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 27, 20))
+
+type Branch6<Result, Path> = Branch5<Result, Left<Path>> | Branch5<Result, Right<Path>>;
+>Branch6 : Symbol(Branch6, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 27, 88))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 28, 13))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 28, 20))
+>Branch5 : Symbol(Branch5, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 26, 88))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 28, 13))
+>Left : Symbol(Left, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 19, 69))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 28, 20))
+>Branch5 : Symbol(Branch5, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 26, 88))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 28, 13))
+>Right : Symbol(Right, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 20, 36))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 28, 20))
+
+type Branch7<Result, Path> = Branch6<Result, Left<Path>> | Branch6<Result, Right<Path>>;
+>Branch7 : Symbol(Branch7, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 28, 88))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 29, 13))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 29, 20))
+>Branch6 : Symbol(Branch6, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 27, 88))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 29, 13))
+>Left : Symbol(Left, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 19, 69))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 29, 20))
+>Branch6 : Symbol(Branch6, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 27, 88))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 29, 13))
+>Right : Symbol(Right, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 20, 36))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 29, 20))
+
+type Branch8<Result, Path> = Branch7<Result, Left<Path>> | Branch7<Result, Right<Path>>;
+>Branch8 : Symbol(Branch8, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 29, 88))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 30, 13))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 30, 20))
+>Branch7 : Symbol(Branch7, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 28, 88))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 30, 13))
+>Left : Symbol(Left, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 19, 69))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 30, 20))
+>Branch7 : Symbol(Branch7, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 28, 88))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 30, 13))
+>Right : Symbol(Right, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 20, 36))
+>Path : Symbol(Path, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 30, 20))
+
+declare const replacementCallable: ReplacementCallable;
+>replacementCallable : Symbol(replacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 32, 13))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 50))
+
+declare const noReplacement: undefined;
+>noReplacement : Symbol(noReplacement, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 33, 13))
+
+declare function replacementDecorator<This>(
+>replacementDecorator : Symbol(replacementDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 33, 39))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 35, 38))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 35, 44))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 36, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 35, 38))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+): ReplacementCallable;
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 50))
+
+declare function directDecorator<This>(
+>directDecorator : Symbol(directDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 38, 23))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 40, 33))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 40, 39))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 41, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 40, 33))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+): ReplacementCallable | undefined;
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 50))
+
+declare function aliasedDecorator<This>(
+>aliasedDecorator : Symbol(aliasedDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 43, 35))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 45, 34))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 45, 40))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 46, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 45, 34))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+): MaybeReplacement;
+>MaybeReplacement : Symbol(MaybeReplacement, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 1, 54))
+
+declare function genericAliasedDecorator<This, Result extends ReplacementCallable = ReplacementCallable>(
+>genericAliasedDecorator : Symbol(genericAliasedDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 48, 20))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 50, 41))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 50, 46))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 50))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 50))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 50, 105))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 51, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 50, 41))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+): GenericMaybeReplacement<Result>;
+>GenericMaybeReplacement : Symbol(GenericMaybeReplacement, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 2, 56))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 50, 46))
+
+declare function preserveStage<This, Value extends IncomingCallable | ReplacementCallable>(
+>preserveStage : Symbol(preserveStage, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 53, 35))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 55, 31))
+>Value : Symbol(Value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 55, 36))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 50))
+
+  value: Value,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 55, 91))
+>Value : Symbol(Value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 55, 36))
+
+  context: ClassMethodDecoratorContext<This, Value>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 56, 15))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 55, 31))
+>Value : Symbol(Value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 55, 36))
+
+): Value;
+>Value : Symbol(Value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 55, 36))
+
+declare function invalidDecorator<This>(
+>invalidDecorator : Symbol(invalidDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 58, 9))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 60, 34))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 60, 40))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 61, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 60, 34))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+): InvalidResult | undefined;
+>InvalidResult : Symbol(InvalidResult, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 3, 58))
+
+declare function identityDecorator<This>(
+>identityDecorator : Symbol(identityDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 63, 29))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 65, 35))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 65, 41))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 66, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 65, 35))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+): Identity<ReplacementCallable | undefined>;
+>Identity : Symbol(Identity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 4, 48))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 50))
+
+declare function multiHopDecorator<This>(
+>multiHopDecorator : Symbol(multiHopDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 68, 45))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 70, 35))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 70, 41))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 71, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 70, 35))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+): MultiHop<ReplacementCallable | undefined>;
+>MultiHop : Symbol(MultiHop, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 6, 34))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 50))
+
+declare function selectedDecorator<This>(
+>selectedDecorator : Symbol(selectedDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 73, 45), Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 78, 45))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 75, 35))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 75, 41))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 76, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 75, 35))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+): Identity<ReplacementCallable | undefined>;
+>Identity : Symbol(Identity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 4, 48))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 50))
+
+declare function selectedDecorator(value: unknown, context: ClassMethodDecoratorContext): unknown;
+>selectedDecorator : Symbol(selectedDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 73, 45), Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 78, 45))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 79, 35))
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 79, 50))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+
+declare function genericSelectedIdentityDecorator<
+>genericSelectedIdentityDecorator : Symbol(genericSelectedIdentityDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 79, 98))
+
+  This,
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 81, 50))
+
+  Result extends ReplacementCallable | undefined = ReplacementCallable | undefined,
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 82, 7))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 50))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 50))
+
+>(
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 84, 2))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 85, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 81, 50))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+): Identity<Result>;
+>Identity : Symbol(Identity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 4, 48))
+>Result : Symbol(Result, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 82, 7))
+
+declare function conditionalAliasDecorator<This>(
+>conditionalAliasDecorator : Symbol(conditionalAliasDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 87, 20))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 89, 43))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 89, 49))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 90, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 89, 43))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+): ConditionalMaybe<ReplacementCallable>;
+>ConditionalMaybe : Symbol(ConditionalMaybe, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 18, 30))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 50))
+
+declare function branchingAliasDecorator<This>(
+>branchingAliasDecorator : Symbol(branchingAliasDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 92, 41))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 94, 41))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 94, 47))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 95, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 94, 41))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+): Branch8<ReplacementCallable, never>;
+>Branch8 : Symbol(Branch8, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 29, 88))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 50))
+
+declare function ignoredUndefinedDecorator<This>(
+>ignoredUndefinedDecorator : Symbol(ignoredUndefinedDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 97, 39))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 99, 43))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 99, 49))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 100, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 99, 43))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+): Ignore<undefined>;
+>Ignore : Symbol(Ignore, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 7, 34))
+
+declare function undefinedParameterDecorator<This>(
+>undefinedParameterDecorator : Symbol(undefinedParameterDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 102, 21))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 104, 45))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 104, 51))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 105, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 104, 45))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+): CallableWithUndefinedParameter;
+>CallableWithUndefinedParameter : Symbol(CallableWithUndefinedParameter, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 13, 61))
+
+declare function indexedAccessDecorator<This>(
+>indexedAccessDecorator : Symbol(indexedAccessDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 107, 34))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 109, 40))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 109, 46))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 110, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 109, 40))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+): IndexedAccessMaybeReplacement;
+>IndexedAccessMaybeReplacement : Symbol(IndexedAccessMaybeReplacement, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 14, 68))
+
+declare function mixedInstantiationDecorator<This>(
+>mixedInstantiationDecorator : Symbol(mixedInstantiationDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 112, 33))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 114, 45))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 114, 51))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 115, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 114, 45))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+): MixedIdentity;
+>MixedIdentity : Symbol(MixedIdentity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 8, 37))
+
+declare function conditionalIdentityNoneFirstDecorator<This>(
+>conditionalIdentityNoneFirstDecorator : Symbol(conditionalIdentityNoneFirstDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 117, 17))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 119, 55))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 119, 61))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 120, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 119, 55))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+): ConditionalIdentityNoneFirst;
+>ConditionalIdentityNoneFirst : Symbol(ConditionalIdentityNoneFirst, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 10, 86))
+
+declare function conditionalIdentityExplicitFirstDecorator<This>(
+>conditionalIdentityExplicitFirstDecorator : Symbol(conditionalIdentityExplicitFirstDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 122, 32))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 124, 59))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 124, 65))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 125, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 124, 59))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+): ConditionalIdentityExplicitFirst;
+>ConditionalIdentityExplicitFirst : Symbol(ConditionalIdentityExplicitFirst, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 11, 97))
+
+declare function recursiveIgnoredDecorator<This>(
+>recursiveIgnoredDecorator : Symbol(recursiveIgnoredDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 127, 36))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 129, 43))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 129, 49))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 130, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 129, 43))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+): RecursiveIgnored<undefined>;
+>RecursiveIgnored : Symbol(RecursiveIgnored, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 12, 101))
+
+function inferredConditionalDecorator<This>(
+>inferredConditionalDecorator : Symbol(inferredConditionalDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 132, 31))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 134, 38))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 134, 44))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 135, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 134, 38))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+) {
+  return context.name ? replacementCallable : undefined;
+>context.name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 135, 26))
+>name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>replacementCallable : Symbol(replacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 32, 13))
+>undefined : Symbol(undefined)
+}
+
+function inferredIdentifierConditionalDecorator<This>(
+>inferredIdentifierConditionalDecorator : Symbol(inferredIdentifierConditionalDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 139, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 141, 48))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 141, 54))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 142, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 141, 48))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+) {
+  return context.name ? replacementCallable : noReplacement;
+>context.name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 142, 26))
+>name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>replacementCallable : Symbol(replacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 32, 13))
+>noReplacement : Symbol(noReplacement, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 33, 13))
+}
+
+function inferredReturnStatementsDecorator<This>(
+>inferredReturnStatementsDecorator : Symbol(inferredReturnStatementsDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 146, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 148, 43))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 148, 49))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 149, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 148, 43))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+) {
+  if (context.name) {
+>context.name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 149, 26))
+>name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+
+    return replacementCallable;
+>replacementCallable : Symbol(replacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 32, 13))
+  }
+  return undefined;
+>undefined : Symbol(undefined)
+}
+
+function inferredFallthroughDecorator<This>(
+>inferredFallthroughDecorator : Symbol(inferredFallthroughDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 156, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 158, 38))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 158, 44))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 159, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 158, 38))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+) {
+  if (context.name) {
+>context.name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 159, 26))
+>name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+
+    return replacementCallable;
+>replacementCallable : Symbol(replacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 32, 13))
+  }
+}
+
+function inferredBareReturnDecorator<This>(
+>inferredBareReturnDecorator : Symbol(inferredBareReturnDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 165, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 167, 37))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 167, 43))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 168, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 167, 37))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+) {
+  if (context.name) {
+>context.name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 168, 26))
+>name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+
+    return replacementCallable;
+>replacementCallable : Symbol(replacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 32, 13))
+  }
+  return;
+}
+
+function inferredCallableDecorator<This>(
+>inferredCallableDecorator : Symbol(inferredCallableDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 175, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 177, 35))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 177, 41))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 178, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 177, 35))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+) {
+  return replacementCallable;
+>replacementCallable : Symbol(replacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 32, 13))
+}
+
+const inferredConciseDecorator = <This,>(
+>inferredConciseDecorator : Symbol(inferredConciseDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 184, 5))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 184, 34))
+
+  value: IncomingCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 184, 41))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 185, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 184, 34))
+>IncomingCallable : Symbol(IncomingCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 0))
+
+) => context.name ? replacementCallable : undefined;
+>context.name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>context : Symbol(context, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 185, 26))
+>name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>replacementCallable : Symbol(replacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 32, 13))
+>undefined : Symbol(undefined)
+
+export class StandardMethodDecoratorUndefinedFallbackNonStrict {
+>StandardMethodDecoratorUndefinedFallbackNonStrict : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 187, 52))
+
+  @replacementDecorator
+>replacementDecorator : Symbol(replacementDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 33, 39))
+
+  replacement(value: number): number {
+>replacement : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.replacement, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 189, 64))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 191, 14))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 191, 14))
+  }
+
+  @directDecorator
+>directDecorator : Symbol(directDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 38, 23))
+
+  direct(value: number): number {
+>direct : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.direct, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 193, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 196, 9))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 196, 9))
+  }
+
+  @aliasedDecorator
+>aliasedDecorator : Symbol(aliasedDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 43, 35))
+
+  aliased(value: number): number {
+>aliased : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.aliased, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 198, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 201, 10))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 201, 10))
+  }
+
+  @genericAliasedDecorator
+>genericAliasedDecorator : Symbol(genericAliasedDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 48, 20))
+
+  genericAliased(value: number): number {
+>genericAliased : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.genericAliased, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 203, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 206, 17))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 206, 17))
+  }
+
+  @preserveStage
+>preserveStage : Symbol(preserveStage, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 53, 35))
+
+  @aliasedDecorator
+>aliasedDecorator : Symbol(aliasedDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 43, 35))
+
+  stacked(value: number): number {
+>stacked : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.stacked, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 208, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 212, 10))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 212, 10))
+  }
+
+  @invalidDecorator
+>invalidDecorator : Symbol(invalidDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 58, 9))
+
+  invalid(value: number): number {
+>invalid : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.invalid, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 214, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 217, 10))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 217, 10))
+  }
+
+  @identityDecorator
+>identityDecorator : Symbol(identityDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 63, 29))
+
+  identity(value: number): number {
+>identity : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.identity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 219, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 222, 11))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 222, 11))
+  }
+
+  @multiHopDecorator
+>multiHopDecorator : Symbol(multiHopDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 68, 45))
+
+  multiHop(value: number): number {
+>multiHop : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.multiHop, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 224, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 227, 11))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 227, 11))
+  }
+
+  @preserveStage
+>preserveStage : Symbol(preserveStage, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 53, 35))
+
+  @selectedDecorator
+>selectedDecorator : Symbol(selectedDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 73, 45), Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 78, 45))
+
+  selectedStack(value: number): number {
+>selectedStack : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.selectedStack, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 229, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 233, 16))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 233, 16))
+  }
+
+  @genericSelectedIdentityDecorator
+>genericSelectedIdentityDecorator : Symbol(genericSelectedIdentityDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 79, 98))
+
+  genericSelectedIdentity(value: number): number {
+>genericSelectedIdentity : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.genericSelectedIdentity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 235, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 238, 26))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 238, 26))
+  }
+
+  @genericSelectedIdentityDecorator<unknown, ReplacementCallable>
+>genericSelectedIdentityDecorator : Symbol(genericSelectedIdentityDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 79, 98))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 0, 50))
+
+  genericExplicitIdentity(value: number): number {
+>genericExplicitIdentity : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.genericExplicitIdentity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 240, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 243, 26))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 243, 26))
+  }
+
+  @conditionalAliasDecorator
+>conditionalAliasDecorator : Symbol(conditionalAliasDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 87, 20))
+
+  conditionalAlias(value: number): number {
+>conditionalAlias : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.conditionalAlias, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 245, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 248, 19))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 248, 19))
+  }
+
+  @branchingAliasDecorator
+>branchingAliasDecorator : Symbol(branchingAliasDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 92, 41))
+
+  branchingAlias(value: number): number {
+>branchingAlias : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.branchingAlias, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 250, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 253, 17))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 253, 17))
+  }
+
+  @ignoredUndefinedDecorator
+>ignoredUndefinedDecorator : Symbol(ignoredUndefinedDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 97, 39))
+
+  ignoredUndefined(value: number): number {
+>ignoredUndefined : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.ignoredUndefined, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 255, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 258, 19))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 258, 19))
+  }
+
+  @undefinedParameterDecorator
+>undefinedParameterDecorator : Symbol(undefinedParameterDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 102, 21))
+
+  undefinedParameter(value: number): number {
+>undefinedParameter : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.undefinedParameter, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 260, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 263, 21))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 263, 21))
+  }
+
+  @indexedAccessDecorator
+>indexedAccessDecorator : Symbol(indexedAccessDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 107, 34))
+
+  indexedAccess(value: number): number {
+>indexedAccess : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.indexedAccess, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 265, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 268, 16))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 268, 16))
+  }
+
+  @mixedInstantiationDecorator
+>mixedInstantiationDecorator : Symbol(mixedInstantiationDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 112, 33))
+
+  mixedInstantiation(value: number): number {
+>mixedInstantiation : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.mixedInstantiation, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 270, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 273, 21))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 273, 21))
+  }
+
+  @conditionalIdentityNoneFirstDecorator
+>conditionalIdentityNoneFirstDecorator : Symbol(conditionalIdentityNoneFirstDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 117, 17))
+
+  conditionalIdentityNoneFirst(value: number): number {
+>conditionalIdentityNoneFirst : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.conditionalIdentityNoneFirst, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 275, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 278, 31))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 278, 31))
+  }
+
+  @conditionalIdentityExplicitFirstDecorator
+>conditionalIdentityExplicitFirstDecorator : Symbol(conditionalIdentityExplicitFirstDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 122, 32))
+
+  conditionalIdentityExplicitFirst(value: number): number {
+>conditionalIdentityExplicitFirst : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.conditionalIdentityExplicitFirst, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 280, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 283, 35))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 283, 35))
+  }
+
+  @recursiveIgnoredDecorator
+>recursiveIgnoredDecorator : Symbol(recursiveIgnoredDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 127, 36))
+
+  recursiveIgnored(value: number): number {
+>recursiveIgnored : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.recursiveIgnored, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 285, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 288, 19))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 288, 19))
+  }
+
+  @inferredConditionalDecorator
+>inferredConditionalDecorator : Symbol(inferredConditionalDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 132, 31))
+
+  inferredConditional(value: number): number {
+>inferredConditional : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.inferredConditional, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 290, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 293, 22))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 293, 22))
+  }
+
+  @inferredIdentifierConditionalDecorator
+>inferredIdentifierConditionalDecorator : Symbol(inferredIdentifierConditionalDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 139, 1))
+
+  inferredIdentifierConditional(value: number): number {
+>inferredIdentifierConditional : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.inferredIdentifierConditional, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 295, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 298, 32))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 298, 32))
+  }
+
+  @inferredReturnStatementsDecorator
+>inferredReturnStatementsDecorator : Symbol(inferredReturnStatementsDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 146, 1))
+
+  inferredReturnStatements(value: number): number {
+>inferredReturnStatements : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.inferredReturnStatements, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 300, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 303, 27))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 303, 27))
+  }
+
+  @inferredFallthroughDecorator
+>inferredFallthroughDecorator : Symbol(inferredFallthroughDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 156, 1))
+
+  inferredFallthrough(value: number): number {
+>inferredFallthrough : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.inferredFallthrough, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 305, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 308, 22))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 308, 22))
+  }
+
+  @inferredBareReturnDecorator
+>inferredBareReturnDecorator : Symbol(inferredBareReturnDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 165, 1))
+
+  inferredBareReturn(value: number): number {
+>inferredBareReturn : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.inferredBareReturn, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 310, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 313, 21))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 313, 21))
+  }
+
+  @inferredCallableDecorator
+>inferredCallableDecorator : Symbol(inferredCallableDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 175, 1))
+
+  inferredCallable(value: number): number {
+>inferredCallable : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.inferredCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 315, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 318, 19))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 318, 19))
+  }
+
+  @preserveStage
+>preserveStage : Symbol(preserveStage, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 53, 35))
+
+  @inferredConciseDecorator
+>inferredConciseDecorator : Symbol(inferredConciseDecorator, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 184, 5))
+
+  inferredConciseStack(value: number): number {
+>inferredConciseStack : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.inferredConciseStack, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 320, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 324, 23))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 324, 23))
+  }
+}
+
+const instance = new StandardMethodDecoratorUndefinedFallbackNonStrict();
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>StandardMethodDecoratorUndefinedFallbackNonStrict : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 187, 52))
+
+export const replacement = instance.replacement;
+>replacement : Symbol(replacement, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 331, 12))
+>instance.replacement : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.replacement, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 189, 64))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>replacement : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.replacement, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 189, 64))
+
+export const direct = instance.direct;
+>direct : Symbol(direct, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 332, 12))
+>instance.direct : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.direct, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 193, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>direct : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.direct, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 193, 3))
+
+export const aliased = instance.aliased;
+>aliased : Symbol(aliased, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 333, 12))
+>instance.aliased : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.aliased, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 198, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>aliased : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.aliased, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 198, 3))
+
+export const genericAliased = instance.genericAliased;
+>genericAliased : Symbol(genericAliased, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 334, 12))
+>instance.genericAliased : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.genericAliased, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 203, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>genericAliased : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.genericAliased, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 203, 3))
+
+export const stacked = instance.stacked;
+>stacked : Symbol(stacked, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 335, 12))
+>instance.stacked : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.stacked, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 208, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>stacked : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.stacked, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 208, 3))
+
+export const invalid = instance.invalid;
+>invalid : Symbol(invalid, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 336, 12))
+>instance.invalid : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.invalid, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 214, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>invalid : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.invalid, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 214, 3))
+
+export const identity = instance.identity;
+>identity : Symbol(identity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 337, 12))
+>instance.identity : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.identity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 219, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>identity : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.identity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 219, 3))
+
+export const multiHop = instance.multiHop;
+>multiHop : Symbol(multiHop, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 338, 12))
+>instance.multiHop : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.multiHop, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 224, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>multiHop : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.multiHop, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 224, 3))
+
+export const selectedStack = instance.selectedStack;
+>selectedStack : Symbol(selectedStack, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 339, 12))
+>instance.selectedStack : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.selectedStack, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 229, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>selectedStack : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.selectedStack, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 229, 3))
+
+export const genericSelectedIdentity = instance.genericSelectedIdentity;
+>genericSelectedIdentity : Symbol(genericSelectedIdentity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 340, 12))
+>instance.genericSelectedIdentity : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.genericSelectedIdentity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 235, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>genericSelectedIdentity : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.genericSelectedIdentity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 235, 3))
+
+export const genericExplicitIdentity = instance.genericExplicitIdentity;
+>genericExplicitIdentity : Symbol(genericExplicitIdentity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 341, 12))
+>instance.genericExplicitIdentity : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.genericExplicitIdentity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 240, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>genericExplicitIdentity : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.genericExplicitIdentity, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 240, 3))
+
+export const conditionalAlias = instance.conditionalAlias;
+>conditionalAlias : Symbol(conditionalAlias, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 342, 12))
+>instance.conditionalAlias : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.conditionalAlias, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 245, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>conditionalAlias : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.conditionalAlias, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 245, 3))
+
+export const branchingAlias = instance.branchingAlias;
+>branchingAlias : Symbol(branchingAlias, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 343, 12))
+>instance.branchingAlias : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.branchingAlias, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 250, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>branchingAlias : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.branchingAlias, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 250, 3))
+
+export const ignoredUndefined = instance.ignoredUndefined;
+>ignoredUndefined : Symbol(ignoredUndefined, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 344, 12))
+>instance.ignoredUndefined : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.ignoredUndefined, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 255, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>ignoredUndefined : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.ignoredUndefined, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 255, 3))
+
+export const undefinedParameter = instance.undefinedParameter;
+>undefinedParameter : Symbol(undefinedParameter, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 345, 12))
+>instance.undefinedParameter : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.undefinedParameter, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 260, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>undefinedParameter : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.undefinedParameter, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 260, 3))
+
+export const indexedAccess = instance.indexedAccess;
+>indexedAccess : Symbol(indexedAccess, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 346, 12))
+>instance.indexedAccess : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.indexedAccess, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 265, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>indexedAccess : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.indexedAccess, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 265, 3))
+
+export const mixedInstantiation = instance.mixedInstantiation;
+>mixedInstantiation : Symbol(mixedInstantiation, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 347, 12))
+>instance.mixedInstantiation : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.mixedInstantiation, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 270, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>mixedInstantiation : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.mixedInstantiation, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 270, 3))
+
+export const conditionalIdentityNoneFirst = instance.conditionalIdentityNoneFirst;
+>conditionalIdentityNoneFirst : Symbol(conditionalIdentityNoneFirst, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 348, 12))
+>instance.conditionalIdentityNoneFirst : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.conditionalIdentityNoneFirst, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 275, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>conditionalIdentityNoneFirst : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.conditionalIdentityNoneFirst, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 275, 3))
+
+export const conditionalIdentityExplicitFirst = instance.conditionalIdentityExplicitFirst;
+>conditionalIdentityExplicitFirst : Symbol(conditionalIdentityExplicitFirst, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 349, 12))
+>instance.conditionalIdentityExplicitFirst : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.conditionalIdentityExplicitFirst, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 280, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>conditionalIdentityExplicitFirst : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.conditionalIdentityExplicitFirst, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 280, 3))
+
+export const recursiveIgnored = instance.recursiveIgnored;
+>recursiveIgnored : Symbol(recursiveIgnored, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 350, 12))
+>instance.recursiveIgnored : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.recursiveIgnored, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 285, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>recursiveIgnored : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.recursiveIgnored, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 285, 3))
+
+export const inferredConditional = instance.inferredConditional;
+>inferredConditional : Symbol(inferredConditional, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 351, 12))
+>instance.inferredConditional : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.inferredConditional, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 290, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>inferredConditional : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.inferredConditional, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 290, 3))
+
+export const inferredIdentifierConditional = instance.inferredIdentifierConditional;
+>inferredIdentifierConditional : Symbol(inferredIdentifierConditional, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 352, 12))
+>instance.inferredIdentifierConditional : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.inferredIdentifierConditional, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 295, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>inferredIdentifierConditional : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.inferredIdentifierConditional, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 295, 3))
+
+export const inferredReturnStatements = instance.inferredReturnStatements;
+>inferredReturnStatements : Symbol(inferredReturnStatements, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 353, 12))
+>instance.inferredReturnStatements : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.inferredReturnStatements, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 300, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>inferredReturnStatements : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.inferredReturnStatements, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 300, 3))
+
+export const inferredFallthrough = instance.inferredFallthrough;
+>inferredFallthrough : Symbol(inferredFallthrough, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 354, 12))
+>instance.inferredFallthrough : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.inferredFallthrough, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 305, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>inferredFallthrough : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.inferredFallthrough, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 305, 3))
+
+export const inferredBareReturn = instance.inferredBareReturn;
+>inferredBareReturn : Symbol(inferredBareReturn, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 355, 12))
+>instance.inferredBareReturn : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.inferredBareReturn, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 310, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>inferredBareReturn : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.inferredBareReturn, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 310, 3))
+
+export const inferredCallable = instance.inferredCallable;
+>inferredCallable : Symbol(inferredCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 356, 12))
+>instance.inferredCallable : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.inferredCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 315, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>inferredCallable : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.inferredCallable, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 315, 3))
+
+export const inferredConciseStack = instance.inferredConciseStack;
+>inferredConciseStack : Symbol(inferredConciseStack, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 357, 12))
+>instance.inferredConciseStack : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.inferredConciseStack, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 320, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 329, 5))
+>inferredConciseStack : Symbol(StandardMethodDecoratorUndefinedFallbackNonStrict.inferredConciseStack, Decl(standardMethodDecoratorUndefinedFallbackNonStrict.ts, 320, 3))
+

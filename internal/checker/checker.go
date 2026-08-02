@@ -666,6 +666,7 @@ type Checker struct {
 	factory                                     ast.NodeFactory
 	nodeLinks                                   core.LinkStore[*ast.Node, NodeLinks]
 	signatureLinks                              core.LinkStore[*ast.Node, SignatureLinks]
+	standardMethodDecoratorSignatureLinks       core.LinkStore[StandardMethodDecoratorSignatureCacheKey, StandardMethodDecoratorSignatureLinks]
 	standardMethodDecoratorClassLinks           core.LinkStore[*ast.Node, StandardMethodDecoratorClassLinks]
 	symbolNodeLinks                             nodeLinkStore[SymbolNodeLinks]
 	typeNodeLinks                               core.LinkStore[*ast.Node, TypeNodeLinks]
@@ -6091,7 +6092,8 @@ func (c *Checker) checkDecorator(node *ast.Node) {
 		panic("Unhandled case in checkDecorator")
 	}
 	if ast.IsMethodDeclaration(node.Parent) {
-		if c.signatureLinks.Get(node).decoratorSignatureStageReady && c.getDefiniteSingleCallSignature(returnType) != nil {
+		if c.signatureLinks.Get(node).decoratorSignatureStageReady &&
+			c.getStandardMethodDecoratorStageType(returnType, c.getTypeOfParameter(decoratorSignature.parameters[0]), StandardMethodDecoratorSelection{signature: signature, decorator: node}) != nil {
 			return
 		}
 	}
@@ -16561,34 +16563,60 @@ func (c *Checker) getDecoratedMethodTypeOfMethod(symbol *ast.Symbol, originalTyp
 }
 
 func (c *Checker) getEligibleStandardMethodDecorators(symbol *ast.Symbol, originalType *Type) []*ast.Node {
-	if !c.isStandardMethodDecoratorCompositionCandidate(symbol) {
+	declaration := c.getStandardMethodDecoratorImplementation(symbol)
+	if declaration == nil {
 		return nil
 	}
-	declaration := symbol.Declarations[0]
-	if len(c.getSignaturesOfType(originalType, SignatureKindCall)) != 1 {
+	if len(c.getSignaturesOfType(originalType, SignatureKindCall)) == 0 {
 		return nil
 	}
 	return declaration.Decorators()
 }
 
 func (c *Checker) isStandardMethodDecoratorCompositionCandidate(symbol *ast.Symbol) bool {
-	if c.legacyDecorators || c.compilerOptions.IsolatedDeclarations.IsTrue() || len(symbol.Declarations) != 1 {
-		return false
+	return c.getStandardMethodDecoratorImplementation(symbol) != nil
+}
+
+func (c *Checker) getStandardMethodDecoratorImplementation(symbol *ast.Symbol) *ast.Node {
+	symbol = c.getTargetSymbol(symbol)
+	links := c.valueSymbolLinks.Get(symbol)
+	if links.standardMethodDecoratorImplementationComputed {
+		return links.standardMethodDecoratorImplementation
 	}
-	declaration := symbol.Declarations[0]
-	if !ast.IsMethodDeclaration(declaration) || declaration.Body() == nil || !ast.IsClassLike(declaration.Parent) ||
-		declaration.Flags&ast.NodeFlagsAmbient != 0 ||
-		declaration.ModifierFlags()&(ast.ModifierFlagsAbstract|ast.ModifierFlagsAmbient) != 0 {
-		return false
+	links.standardMethodDecoratorImplementationComputed = true
+	if c.legacyDecorators || c.compilerOptions.IsolatedDeclarations.IsTrue() {
+		return nil
 	}
-	return len(declaration.Decorators()) != 0
+	var implementation *ast.Node
+	for _, declaration := range symbol.Declarations {
+		if !ast.IsMethodDeclaration(declaration) || !ast.IsClassLike(declaration.Parent) ||
+			declaration.Flags&ast.NodeFlagsAmbient != 0 ||
+			declaration.ModifierFlags()&(ast.ModifierFlagsAbstract|ast.ModifierFlagsAmbient) != 0 {
+			return nil
+		}
+		if declaration.Body() == nil {
+			continue
+		}
+		if implementation != nil {
+			return nil
+		}
+		implementation = declaration
+	}
+	if implementation == nil || len(implementation.Decorators()) == 0 {
+		return nil
+	}
+	if ast.IsInJSFile(implementation) && !ast.IsCheckJSEnabledForFile(ast.GetSourceFileOfNode(implementation), c.compilerOptions) {
+		return nil
+	}
+	links.standardMethodDecoratorImplementation = implementation
+	return implementation
 }
 
 func (c *Checker) getEligibleStandardMethodDecoratorClassForMethod(symbol *ast.Symbol, originalType *Type) *ast.Node {
 	if c.getEligibleStandardMethodDecorators(symbol, originalType) == nil {
 		return nil
 	}
-	return symbol.Declarations[0].Parent
+	return c.getStandardMethodDecoratorImplementation(symbol).Parent
 }
 
 func (c *Checker) getEligibleStandardMethodDecoratorClass(decorator *ast.Node) *ast.Node {
@@ -16636,20 +16664,22 @@ func (c *Checker) ensureStandardMethodDecoratorClassComposition(class *ast.Node)
 	}
 	var methods []methodComposition
 	for _, member := range class.Members() {
-		if !ast.IsMethodDeclaration(member) {
+		if !ast.IsMethodDeclaration(member) || member.Body() == nil {
 			continue
 		}
 		symbol := c.getSymbolOfDeclaration(member)
+		if c.getStandardMethodDecoratorImplementation(symbol) != member {
+			continue
+		}
 		originalType := c.getTypeOfFuncClassEnumModule(symbol)
-		decorators := c.getEligibleStandardMethodDecorators(symbol, originalType)
-		if decorators == nil {
+		if len(c.getSignaturesOfType(originalType, SignatureKindCall)) == 0 {
 			continue
 		}
 		methods = append(methods, methodComposition{
 			declaration:  member,
 			symbol:       symbol,
 			originalType: originalType,
-			decorators:   decorators,
+			decorators:   member.Decorators(),
 		})
 	}
 
@@ -16681,8 +16711,10 @@ func (c *Checker) ensureStandardMethodDecoratorClassComposition(class *ast.Node)
 			decoratorLinks.decoratorSignatureStageReady = true
 			decoratorSignature := c.getResolvedSignature(decorator, nil, CheckModeNormal)
 			returnType := c.getReturnTypeOfSignature(decoratorSignature)
-			if decoratorLinks.decoratorSignatureApplicable && c.getDefiniteSingleCallSignature(returnType) != nil {
-				currentType = returnType
+			if decoratorLinks.decoratorSignatureApplicable {
+				if stageType := c.getStandardMethodDecoratorStageType(returnType, currentType, StandardMethodDecoratorSelection{signature: decoratorSignature, decorator: decorator}); stageType != nil {
+					currentType = stageType
+				}
 			}
 		}
 		result := classLinks.pending[method.symbol]
@@ -16697,15 +16729,42 @@ func (c *Checker) ensureStandardMethodDecoratorClassComposition(class *ast.Node)
 	classLinks.state = StandardMethodDecoratorCompositionStateComplete
 }
 
-func (c *Checker) getDefiniteSingleCallSignature(t *Type) *Signature {
-	if t.flags&(TypeFlagsAny|TypeFlagsVoidLike|TypeFlagsUnion) != 0 {
+func (c *Checker) getStandardMethodDecoratorStageType(returnType *Type, incomingType *Type, selection StandardMethodDecoratorSelection) *Type {
+	if returnType.flags&TypeFlagsAny != 0 {
+		return returnType
+	}
+	if returnType.flags&(TypeFlagsVoidLike|TypeFlagsNever) != 0 {
+		return incomingType
+	}
+	if returnType.flags&TypeFlagsUnion == 0 {
+		if len(c.getSignaturesOfType(returnType, SignatureKindCall)) != 0 {
+			if c.standardMethodDecoratorSignatureFallbackProvenance(selection.signature, selection.decorator) != StandardMethodDecoratorFallbackProvenanceNone {
+				return c.getUnionType([]*Type{incomingType, returnType})
+			}
+			return returnType
+		}
 		return nil
 	}
-	signatures := c.getSignaturesOfType(t, SignatureKindCall)
-	if len(signatures) != 1 {
-		return nil
+
+	stageTypes := make([]*Type, 0, len(returnType.Types())+1)
+	hasFallback := c.standardMethodDecoratorSignatureFallbackProvenance(selection.signature, selection.decorator) != StandardMethodDecoratorFallbackProvenanceNone
+	if hasFallback {
+		stageTypes = append(stageTypes, incomingType)
 	}
-	return signatures[0]
+	for _, constituent := range returnType.Types() {
+		if constituent.flags&(TypeFlagsVoidLike|TypeFlagsNever) != 0 {
+			stageTypes = append(stageTypes, incomingType)
+			hasFallback = true
+		} else if len(c.getSignaturesOfType(constituent, SignatureKindCall)) != 0 {
+			stageTypes = append(stageTypes, constituent)
+		} else {
+			return nil
+		}
+	}
+	if !hasFallback {
+		return returnType
+	}
+	return c.getUnionType(stageTypes)
 }
 
 func (c *Checker) getWriteTypeOfInstantiatedSymbol(symbol *ast.Symbol) *Type {

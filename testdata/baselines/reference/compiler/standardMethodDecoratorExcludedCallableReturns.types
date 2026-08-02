@@ -163,7 +163,7 @@ export class StandardMethodDecoratorExcludedCallableReturns {
 >unionReplacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable | void
 
   unionReplacementMethod(value: number): number {
->unionReplacementMethod : (value: number) => number
+>unionReplacementMethod : ReplacementCallable | ((value: number) => number)
 >value : number
 
     return value;
@@ -174,7 +174,7 @@ export class StandardMethodDecoratorExcludedCallableReturns {
 >multiCallSignatureDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => MultiCallSignatureReplacement
 
   multiCallSignatureReplacementMethod(value: number): number {
->multiCallSignatureReplacementMethod : (value: number) => number
+>multiCallSignatureReplacementMethod : MultiCallSignatureReplacement
 >value : number
 
     return value;
@@ -275,18 +275,18 @@ export class OverloadedMethodExclusion {
 >OverloadedMethodExclusion : OverloadedMethodExclusion
 
   overloadedMethod(value: number): number;
->overloadedMethod : { (value: number): number; (value: string): string; }
+>overloadedMethod : ReplacementCallable
 >value : number
 
   overloadedMethod(value: string): string;
->overloadedMethod : { (value: number): number; (value: string): string; }
+>overloadedMethod : ReplacementCallable
 >value : string
 
   @replacementDecorator
 >replacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
 
   overloadedMethod(value: number | string): number | string {
->overloadedMethod : { (value: number): number; (value: string): string; }
+>overloadedMethod : ReplacementCallable
 >value : string | number
 
     return value;
@@ -322,16 +322,16 @@ export const staticCallable: ReplacementCallable = StandardMethodDecoratorExclud
 >staticMethod : ReplacementCallable
 
 export const unionReplacementCallable = instance.unionReplacementMethod;
->unionReplacementCallable : (value: number) => number
->instance.unionReplacementMethod : (value: number) => number
+>unionReplacementCallable : ReplacementCallable | ((value: number) => number)
+>instance.unionReplacementMethod : ReplacementCallable | ((value: number) => number)
 >instance : StandardMethodDecoratorExcludedCallableReturns
->unionReplacementMethod : (value: number) => number
+>unionReplacementMethod : ReplacementCallable | ((value: number) => number)
 
 export const multiCallSignatureReplacementCallable = instance.multiCallSignatureReplacementMethod;
->multiCallSignatureReplacementCallable : (value: number) => number
->instance.multiCallSignatureReplacementMethod : (value: number) => number
+>multiCallSignatureReplacementCallable : MultiCallSignatureReplacement
+>instance.multiCallSignatureReplacementMethod : MultiCallSignatureReplacement
 >instance : StandardMethodDecoratorExcludedCallableReturns
->multiCallSignatureReplacementMethod : (value: number) => number
+>multiCallSignatureReplacementMethod : MultiCallSignatureReplacement
 
 export const abstractCallable = abstractInstance.abstractMethod;
 >abstractCallable : (value: number) => number
@@ -346,10 +346,10 @@ export const ambientCallable = ambientInstance.ambientMethod;
 >ambientMethod : (value: number) => number
 
 export const overloadedCallable = overloadedInstance.overloadedMethod;
->overloadedCallable : { (value: number): number; (value: string): string; }
->overloadedInstance.overloadedMethod : { (value: number): number; (value: string): string; }
+>overloadedCallable : ReplacementCallable
+>overloadedInstance.overloadedMethod : ReplacementCallable
 >overloadedInstance : OverloadedMethodExclusion
->overloadedMethod : { (value: number): number; (value: string): string; }
+>overloadedMethod : ReplacementCallable
 
 export const staticDirectResult: boolean = StandardMethodDecoratorExcludedCallableReturns.staticMethod("static");
 >staticDirectResult : boolean
@@ -387,14 +387,14 @@ export const protectedResult: boolean = protectedCallable("protected");
 
 export const unionReplacementResult: number = unionReplacementCallable(1);
 >unionReplacementResult : number
->unionReplacementCallable(1) : number
->unionReplacementCallable : (value: number) => number
+>unionReplacementCallable(1) : number | boolean
+>unionReplacementCallable : ReplacementCallable | ((value: number) => number)
 >1 : 1
 
 export const multiCallSignatureReplacementResult: number = multiCallSignatureReplacementCallable(1);
 >multiCallSignatureReplacementResult : number
->multiCallSignatureReplacementCallable(1) : number
->multiCallSignatureReplacementCallable : (value: number) => number
+>multiCallSignatureReplacementCallable(1) : never
+>multiCallSignatureReplacementCallable : MultiCallSignatureReplacement
 >1 : 1
 
 export const abstractResult: number = abstractCallable(1);
@@ -411,13 +411,13 @@ export const ambientResult: number = ambientCallable(1);
 
 export const overloadedNumberResult: number = overloadedCallable(1);
 >overloadedNumberResult : number
->overloadedCallable(1) : number
->overloadedCallable : { (value: number): number; (value: string): string; }
+>overloadedCallable(1) : boolean
+>overloadedCallable : ReplacementCallable
 >1 : 1
 
 export const overloadedStringResult: string = overloadedCallable("value");
 >overloadedStringResult : string
->overloadedCallable("value") : string
->overloadedCallable : { (value: number): number; (value: string): string; }
+>overloadedCallable("value") : boolean
+>overloadedCallable : ReplacementCallable
 >"value" : "value"
 

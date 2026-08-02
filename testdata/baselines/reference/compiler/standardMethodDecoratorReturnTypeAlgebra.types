@@ -1,0 +1,580 @@
+//// [tests/cases/compiler/standardMethodDecoratorReturnTypeAlgebra.ts] ////
+
+=== standardMethodDecoratorReturnTypeAlgebra.ts ===
+type OriginalCallable = (value: number) => number;
+>OriginalCallable : OriginalCallable
+>value : number
+
+type ReplacementCallable = (value: string) => boolean;
+>ReplacementCallable : ReplacementCallable
+>value : string
+
+type AlternateCallable = (value: Date) => "alternate";
+>AlternateCallable : AlternateCallable
+>value : Date
+
+type FinalCallable = (value: bigint) => "final";
+>FinalCallable : FinalCallable
+>value : bigint
+
+type CallableOrVoidResult = ReplacementCallable | void;
+>CallableOrVoidResult : CallableOrVoidResult
+
+type CallableUnionResult = ReplacementCallable | AlternateCallable;
+>CallableUnionResult : CallableUnionResult
+
+type InvalidResult = { readonly invalid: true };
+>InvalidResult : InvalidResult
+>invalid : true
+>true : true
+
+interface OverloadedCallable {
+  (value: string): "string";
+>value : string
+
+  (value: Date): "date";
+>value : Date
+
+  readonly kind: "overloaded";
+>kind : "overloaded"
+}
+
+declare function plainCallableDecorator<This>(
+>plainCallableDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): ReplacementCallable;
+
+declare function voidDecorator<This>(
+>voidDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => void
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): void;
+
+declare function undefinedDecorator<This>(
+>undefinedDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => undefined
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): undefined;
+
+declare function callableOrVoidDecorator<This>(
+>callableOrVoidDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => CallableOrVoidResult
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): CallableOrVoidResult;
+
+declare function callableUnionDecorator<This>(
+>callableUnionDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => CallableUnionResult
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): CallableUnionResult;
+
+declare function overloadedCallableDecorator<This>(
+>overloadedCallableDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => OverloadedCallable
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): OverloadedCallable;
+
+declare function callableConstrainedTypeParameterDecorator<
+>callableConstrainedTypeParameterDecorator : <This, Result extends ReplacementCallable>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => Result
+
+  This,
+  Result extends ReplacementCallable,
+>(
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): Result;
+
+declare function unconstrainedTypeParameterDecorator<This, Result>(
+>unconstrainedTypeParameterDecorator : <This, Result>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => Result
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): Result;
+
+declare function anyDecorator<This>(
+>anyDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => any
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): any;
+
+declare function inapplicableAnyDecorator<This>(
+>inapplicableAnyDecorator : <This>(value: ReplacementCallable, context: ClassMethodDecoratorContext<This, ReplacementCallable>) => any
+
+  value: ReplacementCallable,
+>value : ReplacementCallable
+
+  context: ClassMethodDecoratorContext<This, ReplacementCallable>,
+>context : ClassMethodDecoratorContext<This, ReplacementCallable>
+
+): any;
+
+declare function unknownDecorator<This>(
+>unknownDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => unknown
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): unknown;
+
+declare function neverDecorator<This>(
+>neverDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => never
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): never;
+
+declare function nonCallableDecorator<This>(
+>nonCallableDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => InvalidResult
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): InvalidResult;
+
+declare function invalidUnionDecorator<This>(
+>invalidUnionDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable | undefined | InvalidResult
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): ReplacementCallable | undefined | InvalidResult;
+
+declare function preserveCallableOrVoidStageDecorator<
+>preserveCallableOrVoidStageDecorator : <This, Value extends OriginalCallable | ReplacementCallable>(value: Value, context: ClassMethodDecoratorContext<This, Value>) => Value
+
+  This,
+  Value extends OriginalCallable | ReplacementCallable,
+>(
+  value: Value,
+>value : Value
+
+  context: ClassMethodDecoratorContext<This, Value>,
+>context : ClassMethodDecoratorContext<This, Value>
+
+): Value;
+
+declare function outerFromCallableUnionDecorator<This>(
+>outerFromCallableUnionDecorator : <This>(value: CallableUnionResult, context: ClassMethodDecoratorContext<This, CallableUnionResult>) => FinalCallable
+
+  value: CallableUnionResult,
+>value : CallableUnionResult
+
+  context: ClassMethodDecoratorContext<This, CallableUnionResult>,
+>context : ClassMethodDecoratorContext<This, CallableUnionResult>
+
+): FinalCallable;
+
+declare function outerFromOverloadedCallableDecorator<This>(
+>outerFromOverloadedCallableDecorator : <This>(value: OverloadedCallable, context: ClassMethodDecoratorContext<This, OverloadedCallable>) => FinalCallable
+
+  value: OverloadedCallable,
+>value : OverloadedCallable
+
+  context: ClassMethodDecoratorContext<This, OverloadedCallable>,
+>context : ClassMethodDecoratorContext<This, OverloadedCallable>
+
+): FinalCallable;
+
+declare function outerFromOriginalDecorator<This>(
+>outerFromOriginalDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => FinalCallable
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): FinalCallable;
+
+export class StandardMethodDecoratorReturnTypeAlgebra {
+>StandardMethodDecoratorReturnTypeAlgebra : StandardMethodDecoratorReturnTypeAlgebra
+
+  @plainCallableDecorator
+>plainCallableDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+  plainCallable(value: number): number {
+>plainCallable : ReplacementCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @voidDecorator
+>voidDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => void
+
+  voidFallback(value: number): number {
+>voidFallback : (value: number) => number
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @undefinedDecorator
+>undefinedDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => undefined
+
+  undefinedFallback(value: number): number {
+>undefinedFallback : (value: number) => number
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @callableOrVoidDecorator
+>callableOrVoidDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => CallableOrVoidResult
+
+  callableOrVoid(value: number): number {
+>callableOrVoid : ReplacementCallable | ((value: number) => number)
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @preserveCallableOrVoidStageDecorator
+>preserveCallableOrVoidStageDecorator : <This, Value extends OriginalCallable | ReplacementCallable>(value: Value, context: ClassMethodDecoratorContext<This, Value>) => Value
+
+  @callableOrVoidDecorator
+>callableOrVoidDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => CallableOrVoidResult
+
+  callableOrVoidFeedsOuter(value: number): number {
+>callableOrVoidFeedsOuter : ReplacementCallable | ((value: number) => number)
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @callableUnionDecorator
+>callableUnionDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => CallableUnionResult
+
+  callableUnion(value: number): number {
+>callableUnion : CallableUnionResult
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @outerFromCallableUnionDecorator
+>outerFromCallableUnionDecorator : <This>(value: CallableUnionResult, context: ClassMethodDecoratorContext<This, CallableUnionResult>) => FinalCallable
+
+  @callableUnionDecorator
+>callableUnionDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => CallableUnionResult
+
+  callableUnionFeedsOuter(value: number): number {
+>callableUnionFeedsOuter : FinalCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @overloadedCallableDecorator
+>overloadedCallableDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => OverloadedCallable
+
+  overloadedCallable(value: number): number {
+>overloadedCallable : OverloadedCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @outerFromOverloadedCallableDecorator
+>outerFromOverloadedCallableDecorator : <This>(value: OverloadedCallable, context: ClassMethodDecoratorContext<This, OverloadedCallable>) => FinalCallable
+
+  @overloadedCallableDecorator
+>overloadedCallableDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => OverloadedCallable
+
+  overloadedCallableFeedsOuter(value: number): number {
+>overloadedCallableFeedsOuter : FinalCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @callableConstrainedTypeParameterDecorator
+>callableConstrainedTypeParameterDecorator : <This, Result extends ReplacementCallable>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => Result
+
+  callableConstrainedTypeParameter(value: number): number {
+>callableConstrainedTypeParameter : ReplacementCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @unconstrainedTypeParameterDecorator
+>unconstrainedTypeParameterDecorator : <This, Result>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => Result
+
+  unconstrainedTypeParameter(value: number): number {
+>unconstrainedTypeParameter : (value: number) => number
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @anyDecorator
+>anyDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => any
+
+  anyResult(value: number): number {
+>anyResult : any
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @outerFromOriginalDecorator
+>outerFromOriginalDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => FinalCallable
+
+  @inapplicableAnyDecorator
+>inapplicableAnyDecorator : <This>(value: ReplacementCallable, context: ClassMethodDecoratorContext<This, ReplacementCallable>) => any
+
+  inapplicableAnyRecovers(value: number): number {
+>inapplicableAnyRecovers : FinalCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @outerFromOriginalDecorator
+>outerFromOriginalDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => FinalCallable
+
+  @unknownDecorator
+>unknownDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => unknown
+
+  unknownRecovers(value: number): number {
+>unknownRecovers : FinalCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @outerFromOriginalDecorator
+>outerFromOriginalDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => FinalCallable
+
+  @neverDecorator
+>neverDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => never
+
+  neverRecovers(value: number): number {
+>neverRecovers : FinalCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @nonCallableDecorator
+>nonCallableDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => InvalidResult
+
+  nonCallableRecovers(value: number): number {
+>nonCallableRecovers : (value: number) => number
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @invalidUnionDecorator
+>invalidUnionDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable | undefined | InvalidResult
+
+  invalidUnionRecovers(value: number): number {
+>invalidUnionRecovers : (value: number) => number
+>value : number
+
+    return value;
+>value : number
+  }
+}
+
+const instance = new StandardMethodDecoratorReturnTypeAlgebra();
+>instance : StandardMethodDecoratorReturnTypeAlgebra
+>new StandardMethodDecoratorReturnTypeAlgebra() : StandardMethodDecoratorReturnTypeAlgebra
+>StandardMethodDecoratorReturnTypeAlgebra : typeof StandardMethodDecoratorReturnTypeAlgebra
+
+export const plainCallable: ReplacementCallable = instance.plainCallable;
+>plainCallable : ReplacementCallable
+>instance.plainCallable : ReplacementCallable
+>instance : StandardMethodDecoratorReturnTypeAlgebra
+>plainCallable : ReplacementCallable
+
+export const voidFallback: OriginalCallable = instance.voidFallback;
+>voidFallback : OriginalCallable
+>instance.voidFallback : (value: number) => number
+>instance : StandardMethodDecoratorReturnTypeAlgebra
+>voidFallback : (value: number) => number
+
+export const undefinedFallback: OriginalCallable = instance.undefinedFallback;
+>undefinedFallback : OriginalCallable
+>instance.undefinedFallback : (value: number) => number
+>instance : StandardMethodDecoratorReturnTypeAlgebra
+>undefinedFallback : (value: number) => number
+
+export const callableOrVoid: OriginalCallable | ReplacementCallable = instance.callableOrVoid;
+>callableOrVoid : OriginalCallable | ReplacementCallable
+>instance.callableOrVoid : ReplacementCallable | ((value: number) => number)
+>instance : StandardMethodDecoratorReturnTypeAlgebra
+>callableOrVoid : ReplacementCallable | ((value: number) => number)
+
+export const callableOrVoidFeedsOuter: OriginalCallable | ReplacementCallable = instance.callableOrVoidFeedsOuter;
+>callableOrVoidFeedsOuter : OriginalCallable | ReplacementCallable
+>instance.callableOrVoidFeedsOuter : ReplacementCallable | ((value: number) => number)
+>instance : StandardMethodDecoratorReturnTypeAlgebra
+>callableOrVoidFeedsOuter : ReplacementCallable | ((value: number) => number)
+
+export const callableUnion: CallableUnionResult = instance.callableUnion;
+>callableUnion : CallableUnionResult
+>instance.callableUnion : CallableUnionResult
+>instance : StandardMethodDecoratorReturnTypeAlgebra
+>callableUnion : CallableUnionResult
+
+export const callableUnionFeedsOuter: FinalCallable = instance.callableUnionFeedsOuter;
+>callableUnionFeedsOuter : FinalCallable
+>instance.callableUnionFeedsOuter : FinalCallable
+>instance : StandardMethodDecoratorReturnTypeAlgebra
+>callableUnionFeedsOuter : FinalCallable
+
+export const overloadedCallable: OverloadedCallable = instance.overloadedCallable;
+>overloadedCallable : OverloadedCallable
+>instance.overloadedCallable : OverloadedCallable
+>instance : StandardMethodDecoratorReturnTypeAlgebra
+>overloadedCallable : OverloadedCallable
+
+export const overloadedCallableFeedsOuter: FinalCallable = instance.overloadedCallableFeedsOuter;
+>overloadedCallableFeedsOuter : FinalCallable
+>instance.overloadedCallableFeedsOuter : FinalCallable
+>instance : StandardMethodDecoratorReturnTypeAlgebra
+>overloadedCallableFeedsOuter : FinalCallable
+
+export const overloadedStringResult: "string" = overloadedCallable("value");
+>overloadedStringResult : "string"
+>overloadedCallable("value") : "string"
+>overloadedCallable : OverloadedCallable
+>"value" : "value"
+
+export const overloadedDateResult: "date" = overloadedCallable(new Date());
+>overloadedDateResult : "date"
+>overloadedCallable(new Date()) : "date"
+>overloadedCallable : OverloadedCallable
+>new Date() : Date
+>Date : DateConstructor
+
+export const overloadedKind: "overloaded" = overloadedCallable.kind;
+>overloadedKind : "overloaded"
+>overloadedCallable.kind : "overloaded"
+>overloadedCallable : OverloadedCallable
+>kind : "overloaded"
+
+export const callableConstrainedTypeParameter: ReplacementCallable = instance.callableConstrainedTypeParameter;
+>callableConstrainedTypeParameter : ReplacementCallable
+>instance.callableConstrainedTypeParameter : ReplacementCallable
+>instance : StandardMethodDecoratorReturnTypeAlgebra
+>callableConstrainedTypeParameter : ReplacementCallable
+
+export const unconstrainedTypeParameter: OriginalCallable = instance.unconstrainedTypeParameter;
+>unconstrainedTypeParameter : OriginalCallable
+>instance.unconstrainedTypeParameter : (value: number) => number
+>instance : StandardMethodDecoratorReturnTypeAlgebra
+>unconstrainedTypeParameter : (value: number) => number
+
+export const anyResult = instance.anyResult;
+>anyResult : any
+>instance.anyResult : any
+>instance : StandardMethodDecoratorReturnTypeAlgebra
+>anyResult : any
+
+export const inapplicableAnyRecovers: FinalCallable = instance.inapplicableAnyRecovers;
+>inapplicableAnyRecovers : FinalCallable
+>instance.inapplicableAnyRecovers : FinalCallable
+>instance : StandardMethodDecoratorReturnTypeAlgebra
+>inapplicableAnyRecovers : FinalCallable
+
+export const unknownRecovers: FinalCallable = instance.unknownRecovers;
+>unknownRecovers : FinalCallable
+>instance.unknownRecovers : FinalCallable
+>instance : StandardMethodDecoratorReturnTypeAlgebra
+>unknownRecovers : FinalCallable
+
+export const neverRecovers: FinalCallable = instance.neverRecovers;
+>neverRecovers : FinalCallable
+>instance.neverRecovers : FinalCallable
+>instance : StandardMethodDecoratorReturnTypeAlgebra
+>neverRecovers : FinalCallable
+
+export const nonCallableRecovers: OriginalCallable = instance.nonCallableRecovers;
+>nonCallableRecovers : OriginalCallable
+>instance.nonCallableRecovers : (value: number) => number
+>instance : StandardMethodDecoratorReturnTypeAlgebra
+>nonCallableRecovers : (value: number) => number
+
+export const invalidUnionRecovers: OriginalCallable = instance.invalidUnionRecovers;
+>invalidUnionRecovers : OriginalCallable
+>instance.invalidUnionRecovers : (value: number) => number
+>instance : StandardMethodDecoratorReturnTypeAlgebra
+>invalidUnionRecovers : (value: number) => number
+

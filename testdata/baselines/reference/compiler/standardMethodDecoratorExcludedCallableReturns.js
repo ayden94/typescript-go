@@ -135,13 +135,17 @@ export const overloadedStringResult: string = overloadedCallable("value");
 
 //// [standardMethodDecoratorExcludedCallableReturns.d.ts]
 type ReplacementCallable = (value: string) => boolean;
+interface MultiCallSignatureReplacement {
+    (value: string): boolean;
+    (value: Date): string;
+}
 export declare class StandardMethodDecoratorExcludedCallableReturns {
     #private;
     static staticMethod(value: string): boolean;
     protected protectedMethod(value: string): boolean;
     private privateMethod;
-    unionReplacementMethod(value: number): number;
-    multiCallSignatureReplacementMethod(value: number): number;
+    unionReplacementMethod: ReplacementCallable | ((value: number) => number);
+    multiCallSignatureReplacementMethod: MultiCallSignatureReplacement;
     private verifyPrivateMethods;
 }
 export declare class ProtectedMethodProbe extends StandardMethodDecoratorExcludedCallableReturns {
@@ -155,18 +159,14 @@ export declare class AmbientMethodExclusion {
     ambientMethod(value: number): number;
 }
 export declare class OverloadedMethodExclusion {
-    overloadedMethod(value: number): number;
-    overloadedMethod(value: string): string;
+    overloadedMethod(value: string): boolean;
 }
 export declare const staticCallable: ReplacementCallable;
-export declare const unionReplacementCallable: (value: number) => number;
-export declare const multiCallSignatureReplacementCallable: (value: number) => number;
+export declare const unionReplacementCallable: ReplacementCallable | ((value: number) => number);
+export declare const multiCallSignatureReplacementCallable: MultiCallSignatureReplacement;
 export declare const abstractCallable: (value: number) => number;
 export declare const ambientCallable: (value: number) => number;
-export declare const overloadedCallable: {
-    (value: number): number;
-    (value: string): string;
-};
+export declare const overloadedCallable: ReplacementCallable;
 export declare const staticDirectResult: boolean;
 export declare const staticResult: boolean;
 export declare const protectedCallable: ReplacementCallable;

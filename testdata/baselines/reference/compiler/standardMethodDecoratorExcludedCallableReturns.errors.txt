@@ -1,24 +1,17 @@
-standardMethodDecoratorExcludedCallableReturns.ts(56,4): error TS1270: Decorator function return type 'void | ReplacementCallable' is not assignable to type 'void | ((value: number) => number)'.
-  Type 'ReplacementCallable' is not assignable to type 'void | ((value: number) => number)'.
-    Type 'ReplacementCallable' is not assignable to type '(value: number) => number'.
-      Types of parameters 'value' and 'value' are incompatible.
-        Type 'number' is not assignable to type 'string'.
-standardMethodDecoratorExcludedCallableReturns.ts(61,4): error TS1270: Decorator function return type 'MultiCallSignatureReplacement' is not assignable to type 'void | ((value: number) => number)'.
-  Type 'MultiCallSignatureReplacement' is not assignable to type '(value: number) => number'.
-    Types of parameters 'value' and 'value' are incompatible.
-      Type 'number' is not assignable to type 'string'.
 standardMethodDecoratorExcludedCallableReturns.ts(87,3): error TS1249: A decorator can only decorate a method implementation, not an overload.
 standardMethodDecoratorExcludedCallableReturns.ts(92,3): error TS1249: A decorator can only decorate a method implementation, not an overload.
-standardMethodDecoratorExcludedCallableReturns.ts(99,4): error TS1241: Unable to resolve signature of method decorator when called as an expression.
-  Argument of type '(value: string | number) => string | number' is not assignable to parameter of type 'OriginalCallable'.
-    Type 'string | number' is not assignable to type 'number'.
-      Type 'string' is not assignable to type 'number'.
-standardMethodDecoratorExcludedCallableReturns.ts(99,4): error TS1270: Decorator function return type 'ReplacementCallable' is not assignable to type 'void | ((value: string | number) => string | number)'.
-  Type 'ReplacementCallable' is not assignable to type '(value: string | number) => string | number'.
-    Type 'boolean' is not assignable to type 'string | number'.
+standardMethodDecoratorExcludedCallableReturns.ts(123,14): error TS2322: Type 'number | boolean' is not assignable to type 'number'.
+  Type 'boolean' is not assignable to type 'number'.
+standardMethodDecoratorExcludedCallableReturns.ts(123,72): error TS2345: Argument of type '1' is not assignable to parameter of type 'never'.
+standardMethodDecoratorExcludedCallableReturns.ts(124,98): error TS2769: No overload matches this call.
+  The last overload gave the following error.
+    Argument of type 'number' is not assignable to parameter of type 'Date'.
+standardMethodDecoratorExcludedCallableReturns.ts(127,14): error TS2322: Type 'boolean' is not assignable to type 'number'.
+standardMethodDecoratorExcludedCallableReturns.ts(127,66): error TS2345: Argument of type 'number' is not assignable to parameter of type 'string'.
+standardMethodDecoratorExcludedCallableReturns.ts(128,14): error TS2322: Type 'boolean' is not assignable to type 'string'.
 
 
-==== standardMethodDecoratorExcludedCallableReturns.ts (6 errors) ====
+==== standardMethodDecoratorExcludedCallableReturns.ts (8 errors) ====
     type OriginalCallable = (value: number) => number;
     type ReplacementCallable = (value: string) => boolean;
     
@@ -75,22 +68,11 @@ standardMethodDecoratorExcludedCallableReturns.ts(99,4): error TS1270: Decorator
       }
     
       @unionReplacementDecorator
-       ~~~~~~~~~~~~~~~~~~~~~~~~~
-!!! error TS1270: Decorator function return type 'void | ReplacementCallable' is not assignable to type 'void | ((value: number) => number)'.
-!!! error TS1270:   Type 'ReplacementCallable' is not assignable to type 'void | ((value: number) => number)'.
-!!! error TS1270:     Type 'ReplacementCallable' is not assignable to type '(value: number) => number'.
-!!! error TS1270:       Types of parameters 'value' and 'value' are incompatible.
-!!! error TS1270:         Type 'number' is not assignable to type 'string'.
       unionReplacementMethod(value: number): number {
         return value;
       }
     
       @multiCallSignatureDecorator
-       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
-!!! error TS1270: Decorator function return type 'MultiCallSignatureReplacement' is not assignable to type 'void | ((value: number) => number)'.
-!!! error TS1270:   Type 'MultiCallSignatureReplacement' is not assignable to type '(value: number) => number'.
-!!! error TS1270:     Types of parameters 'value' and 'value' are incompatible.
-!!! error TS1270:       Type 'number' is not assignable to type 'string'.
       multiCallSignatureReplacementMethod(value: number): number {
         return value;
       }
@@ -133,15 +115,6 @@ standardMethodDecoratorExcludedCallableReturns.ts(99,4): error TS1270: Decorator
       overloadedMethod(value: number): number;
       overloadedMethod(value: string): string;
       @replacementDecorator
-       ~~~~~~~~~~~~~~~~~~~~
-!!! error TS1241: Unable to resolve signature of method decorator when called as an expression.
-!!! error TS1241:   Argument of type '(value: string | number) => string | number' is not assignable to parameter of type 'OriginalCallable'.
-!!! error TS1241:     Type 'string | number' is not assignable to type 'number'.
-!!! error TS1241:       Type 'string' is not assignable to type 'number'.
-       ~~~~~~~~~~~~~~~~~~~~
-!!! error TS1270: Decorator function return type 'ReplacementCallable' is not assignable to type 'void | ((value: string | number) => string | number)'.
-!!! error TS1270:   Type 'ReplacementCallable' is not assignable to type '(value: string | number) => string | number'.
-!!! error TS1270:     Type 'boolean' is not assignable to type 'string | number'.
       overloadedMethod(value: number | string): number | string {
         return value;
       }
@@ -166,9 +139,25 @@ standardMethodDecoratorExcludedCallableReturns.ts(99,4): error TS1270: Decorator
     export const protectedDirectResult: boolean = protectedProbe.callProtected("protected");
     export const protectedResult: boolean = protectedCallable("protected");
     export const unionReplacementResult: number = unionReplacementCallable(1);
+                 ~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2322: Type 'number | boolean' is not assignable to type 'number'.
+!!! error TS2322:   Type 'boolean' is not assignable to type 'number'.
+                                                                           ~
+!!! error TS2345: Argument of type '1' is not assignable to parameter of type 'never'.
     export const multiCallSignatureReplacementResult: number = multiCallSignatureReplacementCallable(1);
+                                                                                                     ~
+!!! error TS2769: No overload matches this call.
+!!! error TS2769:   The last overload gave the following error.
+!!! error TS2769:     Argument of type 'number' is not assignable to parameter of type 'Date'.
+!!! related TS2771 standardMethodDecoratorExcludedCallableReturns.ts:6:3: The last overload is declared here.
     export const abstractResult: number = abstractCallable(1);
     export const ambientResult: number = ambientCallable(1);
     export const overloadedNumberResult: number = overloadedCallable(1);
+                 ~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2322: Type 'boolean' is not assignable to type 'number'.
+                                                                     ~
+!!! error TS2345: Argument of type 'number' is not assignable to parameter of type 'string'.
     export const overloadedStringResult: string = overloadedCallable("value");
+                 ~~~~~~~~~~~~~~~~~~~~~~
+!!! error TS2322: Type 'boolean' is not assignable to type 'string'.
     

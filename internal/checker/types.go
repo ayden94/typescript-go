@@ -167,14 +167,16 @@ type SymbolReferenceLinks struct {
 // Links for value symbols
 
 type ValueSymbolLinks struct {
-	resolvedType                 *Type // Type of value symbol
-	decoratedMethodType          *Type
-	writeType                    *Type
-	target                       *ast.Symbol
-	mapper                       *TypeMapper
-	nameType                     *Type
-	containingType               *Type // Mapped type for mapped type property, containing union or intersection type for synthetic property
-	functionOrConstructorChecked bool
+	resolvedType                                  *Type // Type of value symbol
+	decoratedMethodType                           *Type
+	standardMethodDecoratorImplementation         *ast.Node
+	standardMethodDecoratorImplementationComputed bool
+	writeType                                     *Type
+	target                                        *ast.Symbol
+	mapper                                        *TypeMapper
+	nameType                                      *Type
+	containingType                                *Type // Mapped type for mapped type property, containing union or intersection type for synthetic property
+	functionOrConstructorChecked                  bool
 }
 
 type StandardMethodDecoratorCompositionState byte
@@ -188,6 +190,11 @@ const (
 type StandardMethodDecoratorCompositionResult struct {
 	links               *ValueSymbolLinks
 	decoratedMethodType *Type
+}
+
+type StandardMethodDecoratorSelection struct {
+	signature *Signature
+	decorator *ast.Node
 }
 
 type StandardMethodDecoratorClassLinks struct {
@@ -434,6 +441,11 @@ type SignatureLinks struct {
 	decoratorSignature           *Signature // Signature for decorator as if invoked by the runtime
 	decoratorSignatureStageReady bool
 	decoratorSignatureApplicable bool
+}
+
+type StandardMethodDecoratorSignatureLinks struct {
+	fallbackProvenance         StandardMethodDecoratorFallbackProvenance
+	fallbackProvenanceComputed bool
 }
 
 type TypeFlags uint32

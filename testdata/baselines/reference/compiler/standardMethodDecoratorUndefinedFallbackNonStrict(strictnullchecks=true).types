@@ -1,0 +1,934 @@
+//// [tests/cases/compiler/standardMethodDecoratorUndefinedFallbackNonStrict.ts] ////
+
+=== standardMethodDecoratorUndefinedFallbackNonStrict.ts ===
+type IncomingCallable = (value: number) => number;
+>IncomingCallable : IncomingCallable
+>value : number
+
+type ReplacementCallable = (value: string) => boolean;
+>ReplacementCallable : ReplacementCallable
+>value : string
+
+type MaybeReplacement = ReplacementCallable | undefined;
+>MaybeReplacement : MaybeReplacement
+
+type GenericMaybeReplacement<Result> = Result | undefined;
+>GenericMaybeReplacement : GenericMaybeReplacement<Result>
+
+type InvalidResult = { readonly invalid: true };
+>InvalidResult : InvalidResult
+>invalid : true
+>true : true
+
+type Identity<T> = T;
+>Identity : T
+
+type PassThrough<T> = Identity<T>;
+>PassThrough : T
+
+type MultiHop<T> = PassThrough<T>;
+>MultiHop : T
+
+type Ignore<T> = ReplacementCallable;
+>Ignore : ReplacementCallable
+
+type MixedIdentity = Identity<ReplacementCallable> | Identity<ReplacementCallable | undefined>;
+>MixedIdentity : MixedIdentity
+
+type ConditionalIdentity<T> = Identity<T extends undefined ? T : ReplacementCallable>;
+>ConditionalIdentity : T extends undefined ? T : ReplacementCallable
+
+type ConditionalIdentityNoneFirst = ConditionalIdentity<number> | ConditionalIdentity<undefined>;
+>ConditionalIdentityNoneFirst : ConditionalIdentityNoneFirst
+
+type ConditionalIdentityExplicitFirst = ConditionalIdentity<undefined> | ConditionalIdentity<number>;
+>ConditionalIdentityExplicitFirst : ConditionalIdentityExplicitFirst
+
+type RecursiveIgnored<T> = Ignore<() => RecursiveIgnored<T>>;
+>RecursiveIgnored : ReplacementCallable
+
+type CallableWithUndefinedParameter = (value: undefined) => boolean;
+>CallableWithUndefinedParameter : CallableWithUndefinedParameter
+>value : undefined
+
+type IndexedAccessMaybeReplacement = {
+>IndexedAccessMaybeReplacement : IndexedAccessMaybeReplacement
+
+  readonly replacement: ReplacementCallable;
+>replacement : ReplacementCallable
+
+  readonly fallback: undefined;
+>fallback : undefined
+
+}["replacement" | "fallback"];
+type ConditionalMaybe<T> = T extends unknown ? T | undefined : never;
+>ConditionalMaybe : ConditionalMaybe<T>
+
+type Left<T> = { readonly left: T };
+>Left : Left<T>
+>left : T
+
+type Right<T> = { readonly right: T };
+>Right : Right<T>
+>right : T
+
+type Branch0<Result, Path> = Result;
+>Branch0 : Result
+
+type Branch1<Result, Path> = Branch0<Result, Left<Path>> | Branch0<Result, Right<Path>>;
+>Branch1 : Result
+
+type Branch2<Result, Path> = Branch1<Result, Left<Path>> | Branch1<Result, Right<Path>>;
+>Branch2 : Result
+
+type Branch3<Result, Path> = Branch2<Result, Left<Path>> | Branch2<Result, Right<Path>>;
+>Branch3 : Result
+
+type Branch4<Result, Path> = Branch3<Result, Left<Path>> | Branch3<Result, Right<Path>>;
+>Branch4 : Result
+
+type Branch5<Result, Path> = Branch4<Result, Left<Path>> | Branch4<Result, Right<Path>>;
+>Branch5 : Result
+
+type Branch6<Result, Path> = Branch5<Result, Left<Path>> | Branch5<Result, Right<Path>>;
+>Branch6 : Result
+
+type Branch7<Result, Path> = Branch6<Result, Left<Path>> | Branch6<Result, Right<Path>>;
+>Branch7 : Result
+
+type Branch8<Result, Path> = Branch7<Result, Left<Path>> | Branch7<Result, Right<Path>>;
+>Branch8 : Result
+
+declare const replacementCallable: ReplacementCallable;
+>replacementCallable : ReplacementCallable
+
+declare const noReplacement: undefined;
+>noReplacement : undefined
+
+declare function replacementDecorator<This>(
+>replacementDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementCallable
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): ReplacementCallable;
+
+declare function directDecorator<This>(
+>directDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementCallable | undefined
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): ReplacementCallable | undefined;
+
+declare function aliasedDecorator<This>(
+>aliasedDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => MaybeReplacement
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): MaybeReplacement;
+
+declare function genericAliasedDecorator<This, Result extends ReplacementCallable = ReplacementCallable>(
+>genericAliasedDecorator : <This, Result extends ReplacementCallable = ReplacementCallable>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => GenericMaybeReplacement<Result>
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): GenericMaybeReplacement<Result>;
+
+declare function preserveStage<This, Value extends IncomingCallable | ReplacementCallable>(
+>preserveStage : <This, Value extends IncomingCallable | ReplacementCallable>(value: Value, context: ClassMethodDecoratorContext<This, Value>) => Value
+
+  value: Value,
+>value : Value
+
+  context: ClassMethodDecoratorContext<This, Value>,
+>context : ClassMethodDecoratorContext<This, Value>
+
+): Value;
+
+declare function invalidDecorator<This>(
+>invalidDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => InvalidResult | undefined
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): InvalidResult | undefined;
+
+declare function identityDecorator<This>(
+>identityDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => Identity<ReplacementCallable | undefined>
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): Identity<ReplacementCallable | undefined>;
+
+declare function multiHopDecorator<This>(
+>multiHopDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => MultiHop<ReplacementCallable | undefined>
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): MultiHop<ReplacementCallable | undefined>;
+
+declare function selectedDecorator<This>(
+>selectedDecorator : { <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>): Identity<ReplacementCallable | undefined>; (value: unknown, context: ClassMethodDecoratorContext): unknown; }
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): Identity<ReplacementCallable | undefined>;
+declare function selectedDecorator(value: unknown, context: ClassMethodDecoratorContext): unknown;
+>selectedDecorator : { <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>): Identity<ReplacementCallable | undefined>; (value: unknown, context: ClassMethodDecoratorContext): unknown; }
+>value : unknown
+>context : ClassMethodDecoratorContext<unknown, (this: unknown, ...args: any) => any>
+
+declare function genericSelectedIdentityDecorator<
+>genericSelectedIdentityDecorator : <This, Result extends ReplacementCallable | undefined = ReplacementCallable | undefined>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => Identity<Result>
+
+  This,
+  Result extends ReplacementCallable | undefined = ReplacementCallable | undefined,
+>(
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): Identity<Result>;
+
+declare function conditionalAliasDecorator<This>(
+>conditionalAliasDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ConditionalMaybe<ReplacementCallable>
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): ConditionalMaybe<ReplacementCallable>;
+
+declare function branchingAliasDecorator<This>(
+>branchingAliasDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => Branch8<ReplacementCallable, never>
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): Branch8<ReplacementCallable, never>;
+
+declare function ignoredUndefinedDecorator<This>(
+>ignoredUndefinedDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => Ignore<undefined>
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): Ignore<undefined>;
+
+declare function undefinedParameterDecorator<This>(
+>undefinedParameterDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => CallableWithUndefinedParameter
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): CallableWithUndefinedParameter;
+
+declare function indexedAccessDecorator<This>(
+>indexedAccessDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => IndexedAccessMaybeReplacement
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): IndexedAccessMaybeReplacement;
+
+declare function mixedInstantiationDecorator<This>(
+>mixedInstantiationDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => MixedIdentity
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): MixedIdentity;
+
+declare function conditionalIdentityNoneFirstDecorator<This>(
+>conditionalIdentityNoneFirstDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ConditionalIdentityNoneFirst
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): ConditionalIdentityNoneFirst;
+
+declare function conditionalIdentityExplicitFirstDecorator<This>(
+>conditionalIdentityExplicitFirstDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ConditionalIdentityExplicitFirst
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): ConditionalIdentityExplicitFirst;
+
+declare function recursiveIgnoredDecorator<This>(
+>recursiveIgnoredDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => RecursiveIgnored<undefined>
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+): RecursiveIgnored<undefined>;
+
+function inferredConditionalDecorator<This>(
+>inferredConditionalDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementCallable | undefined
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+) {
+  return context.name ? replacementCallable : undefined;
+>context.name ? replacementCallable : undefined : ReplacementCallable | undefined
+>context.name : string | symbol
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+>name : string | symbol
+>replacementCallable : ReplacementCallable
+>undefined : undefined
+}
+
+function inferredIdentifierConditionalDecorator<This>(
+>inferredIdentifierConditionalDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementCallable | undefined
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+) {
+  return context.name ? replacementCallable : noReplacement;
+>context.name ? replacementCallable : noReplacement : ReplacementCallable | undefined
+>context.name : string | symbol
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+>name : string | symbol
+>replacementCallable : ReplacementCallable
+>noReplacement : undefined
+}
+
+function inferredReturnStatementsDecorator<This>(
+>inferredReturnStatementsDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementCallable | undefined
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+) {
+  if (context.name) {
+>context.name : string | symbol
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+>name : string | symbol
+
+    return replacementCallable;
+>replacementCallable : ReplacementCallable
+  }
+  return undefined;
+>undefined : undefined
+}
+
+function inferredFallthroughDecorator<This>(
+>inferredFallthroughDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementCallable | undefined
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+) {
+  if (context.name) {
+>context.name : string | symbol
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+>name : string | symbol
+
+    return replacementCallable;
+>replacementCallable : ReplacementCallable
+  }
+}
+
+function inferredBareReturnDecorator<This>(
+>inferredBareReturnDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementCallable | undefined
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+) {
+  if (context.name) {
+>context.name : string | symbol
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+>name : string | symbol
+
+    return replacementCallable;
+>replacementCallable : ReplacementCallable
+  }
+  return;
+}
+
+function inferredCallableDecorator<This>(
+>inferredCallableDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementCallable
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+) {
+  return replacementCallable;
+>replacementCallable : ReplacementCallable
+}
+
+const inferredConciseDecorator = <This,>(
+>inferredConciseDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementCallable | undefined
+><This,>(  value: IncomingCallable,  context: ClassMethodDecoratorContext<This, IncomingCallable>,) => context.name ? replacementCallable : undefined : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementCallable | undefined
+
+  value: IncomingCallable,
+>value : IncomingCallable
+
+  context: ClassMethodDecoratorContext<This, IncomingCallable>,
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+
+) => context.name ? replacementCallable : undefined;
+>context.name ? replacementCallable : undefined : ReplacementCallable | undefined
+>context.name : string | symbol
+>context : ClassMethodDecoratorContext<This, IncomingCallable>
+>name : string | symbol
+>replacementCallable : ReplacementCallable
+>undefined : undefined
+
+export class StandardMethodDecoratorUndefinedFallbackNonStrict {
+>StandardMethodDecoratorUndefinedFallbackNonStrict : StandardMethodDecoratorUndefinedFallbackNonStrict
+
+  @replacementDecorator
+>replacementDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementCallable
+
+  replacement(value: number): number {
+>replacement : ReplacementCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @directDecorator
+>directDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementCallable | undefined
+
+  direct(value: number): number {
+>direct : ReplacementCallable | ((value: number) => number)
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @aliasedDecorator
+>aliasedDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => MaybeReplacement
+
+  aliased(value: number): number {
+>aliased : ReplacementCallable | ((value: number) => number)
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @genericAliasedDecorator
+>genericAliasedDecorator : <This, Result extends ReplacementCallable = ReplacementCallable>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => GenericMaybeReplacement<Result>
+
+  genericAliased(value: number): number {
+>genericAliased : ReplacementCallable | ((value: number) => number)
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @preserveStage
+>preserveStage : <This, Value extends IncomingCallable | ReplacementCallable>(value: Value, context: ClassMethodDecoratorContext<This, Value>) => Value
+
+  @aliasedDecorator
+>aliasedDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => MaybeReplacement
+
+  stacked(value: number): number {
+>stacked : ReplacementCallable | ((value: number) => number)
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @invalidDecorator
+>invalidDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => InvalidResult | undefined
+
+  invalid(value: number): number {
+>invalid : (value: number) => number
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @identityDecorator
+>identityDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => Identity<ReplacementCallable | undefined>
+
+  identity(value: number): number {
+>identity : ReplacementCallable | ((value: number) => number)
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @multiHopDecorator
+>multiHopDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => MultiHop<ReplacementCallable | undefined>
+
+  multiHop(value: number): number {
+>multiHop : ReplacementCallable | ((value: number) => number)
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @preserveStage
+>preserveStage : <This, Value extends IncomingCallable | ReplacementCallable>(value: Value, context: ClassMethodDecoratorContext<This, Value>) => Value
+
+  @selectedDecorator
+>selectedDecorator : { <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>): Identity<ReplacementCallable | undefined>; (value: unknown, context: ClassMethodDecoratorContext): unknown; }
+
+  selectedStack(value: number): number {
+>selectedStack : ReplacementCallable | ((value: number) => number)
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @genericSelectedIdentityDecorator
+>genericSelectedIdentityDecorator : <This, Result extends ReplacementCallable | undefined = ReplacementCallable | undefined>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => Identity<Result>
+
+  genericSelectedIdentity(value: number): number {
+>genericSelectedIdentity : ReplacementCallable | ((value: number) => number)
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @genericSelectedIdentityDecorator<unknown, ReplacementCallable>
+>genericSelectedIdentityDecorator<unknown, ReplacementCallable> : (value: IncomingCallable, context: ClassMethodDecoratorContext<unknown, IncomingCallable>) => ReplacementCallable
+>genericSelectedIdentityDecorator : <This, Result extends ReplacementCallable | undefined = ReplacementCallable | undefined>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => Identity<Result>
+
+  genericExplicitIdentity(value: number): number {
+>genericExplicitIdentity : ReplacementCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @conditionalAliasDecorator
+>conditionalAliasDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ConditionalMaybe<ReplacementCallable>
+
+  conditionalAlias(value: number): number {
+>conditionalAlias : ReplacementCallable | ((value: number) => number)
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @branchingAliasDecorator
+>branchingAliasDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => Branch8<ReplacementCallable, never>
+
+  branchingAlias(value: number): number {
+>branchingAlias : ReplacementCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @ignoredUndefinedDecorator
+>ignoredUndefinedDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => Ignore<undefined>
+
+  ignoredUndefined(value: number): number {
+>ignoredUndefined : ReplacementCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @undefinedParameterDecorator
+>undefinedParameterDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => CallableWithUndefinedParameter
+
+  undefinedParameter(value: number): number {
+>undefinedParameter : CallableWithUndefinedParameter
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @indexedAccessDecorator
+>indexedAccessDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => IndexedAccessMaybeReplacement
+
+  indexedAccess(value: number): number {
+>indexedAccess : ReplacementCallable | ((value: number) => number)
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @mixedInstantiationDecorator
+>mixedInstantiationDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => MixedIdentity
+
+  mixedInstantiation(value: number): number {
+>mixedInstantiation : ReplacementCallable | ((value: number) => number)
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @conditionalIdentityNoneFirstDecorator
+>conditionalIdentityNoneFirstDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ConditionalIdentityNoneFirst
+
+  conditionalIdentityNoneFirst(value: number): number {
+>conditionalIdentityNoneFirst : ReplacementCallable | ((value: number) => number)
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @conditionalIdentityExplicitFirstDecorator
+>conditionalIdentityExplicitFirstDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ConditionalIdentityExplicitFirst
+
+  conditionalIdentityExplicitFirst(value: number): number {
+>conditionalIdentityExplicitFirst : ReplacementCallable | ((value: number) => number)
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @recursiveIgnoredDecorator
+>recursiveIgnoredDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => RecursiveIgnored<undefined>
+
+  recursiveIgnored(value: number): number {
+>recursiveIgnored : ReplacementCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @inferredConditionalDecorator
+>inferredConditionalDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementCallable | undefined
+
+  inferredConditional(value: number): number {
+>inferredConditional : ReplacementCallable | ((value: number) => number)
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @inferredIdentifierConditionalDecorator
+>inferredIdentifierConditionalDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementCallable | undefined
+
+  inferredIdentifierConditional(value: number): number {
+>inferredIdentifierConditional : ReplacementCallable | ((value: number) => number)
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @inferredReturnStatementsDecorator
+>inferredReturnStatementsDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementCallable | undefined
+
+  inferredReturnStatements(value: number): number {
+>inferredReturnStatements : ReplacementCallable | ((value: number) => number)
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @inferredFallthroughDecorator
+>inferredFallthroughDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementCallable | undefined
+
+  inferredFallthrough(value: number): number {
+>inferredFallthrough : ReplacementCallable | ((value: number) => number)
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @inferredBareReturnDecorator
+>inferredBareReturnDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementCallable | undefined
+
+  inferredBareReturn(value: number): number {
+>inferredBareReturn : ReplacementCallable | ((value: number) => number)
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @inferredCallableDecorator
+>inferredCallableDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementCallable
+
+  inferredCallable(value: number): number {
+>inferredCallable : ReplacementCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @preserveStage
+>preserveStage : <This, Value extends IncomingCallable | ReplacementCallable>(value: Value, context: ClassMethodDecoratorContext<This, Value>) => Value
+
+  @inferredConciseDecorator
+>inferredConciseDecorator : <This>(value: IncomingCallable, context: ClassMethodDecoratorContext<This, IncomingCallable>) => ReplacementCallable | undefined
+
+  inferredConciseStack(value: number): number {
+>inferredConciseStack : ReplacementCallable | ((value: number) => number)
+>value : number
+
+    return value;
+>value : number
+  }
+}
+
+const instance = new StandardMethodDecoratorUndefinedFallbackNonStrict();
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>new StandardMethodDecoratorUndefinedFallbackNonStrict() : StandardMethodDecoratorUndefinedFallbackNonStrict
+>StandardMethodDecoratorUndefinedFallbackNonStrict : typeof StandardMethodDecoratorUndefinedFallbackNonStrict
+
+export const replacement = instance.replacement;
+>replacement : ReplacementCallable
+>instance.replacement : ReplacementCallable
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>replacement : ReplacementCallable
+
+export const direct = instance.direct;
+>direct : ReplacementCallable | ((value: number) => number)
+>instance.direct : ReplacementCallable | ((value: number) => number)
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>direct : ReplacementCallable | ((value: number) => number)
+
+export const aliased = instance.aliased;
+>aliased : ReplacementCallable | ((value: number) => number)
+>instance.aliased : ReplacementCallable | ((value: number) => number)
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>aliased : ReplacementCallable | ((value: number) => number)
+
+export const genericAliased = instance.genericAliased;
+>genericAliased : ReplacementCallable | ((value: number) => number)
+>instance.genericAliased : ReplacementCallable | ((value: number) => number)
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>genericAliased : ReplacementCallable | ((value: number) => number)
+
+export const stacked = instance.stacked;
+>stacked : ReplacementCallable | ((value: number) => number)
+>instance.stacked : ReplacementCallable | ((value: number) => number)
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>stacked : ReplacementCallable | ((value: number) => number)
+
+export const invalid = instance.invalid;
+>invalid : (value: number) => number
+>instance.invalid : (value: number) => number
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>invalid : (value: number) => number
+
+export const identity = instance.identity;
+>identity : ReplacementCallable | ((value: number) => number)
+>instance.identity : ReplacementCallable | ((value: number) => number)
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>identity : ReplacementCallable | ((value: number) => number)
+
+export const multiHop = instance.multiHop;
+>multiHop : ReplacementCallable | ((value: number) => number)
+>instance.multiHop : ReplacementCallable | ((value: number) => number)
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>multiHop : ReplacementCallable | ((value: number) => number)
+
+export const selectedStack = instance.selectedStack;
+>selectedStack : ReplacementCallable | ((value: number) => number)
+>instance.selectedStack : ReplacementCallable | ((value: number) => number)
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>selectedStack : ReplacementCallable | ((value: number) => number)
+
+export const genericSelectedIdentity = instance.genericSelectedIdentity;
+>genericSelectedIdentity : ReplacementCallable | ((value: number) => number)
+>instance.genericSelectedIdentity : ReplacementCallable | ((value: number) => number)
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>genericSelectedIdentity : ReplacementCallable | ((value: number) => number)
+
+export const genericExplicitIdentity = instance.genericExplicitIdentity;
+>genericExplicitIdentity : ReplacementCallable
+>instance.genericExplicitIdentity : ReplacementCallable
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>genericExplicitIdentity : ReplacementCallable
+
+export const conditionalAlias = instance.conditionalAlias;
+>conditionalAlias : ReplacementCallable | ((value: number) => number)
+>instance.conditionalAlias : ReplacementCallable | ((value: number) => number)
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>conditionalAlias : ReplacementCallable | ((value: number) => number)
+
+export const branchingAlias = instance.branchingAlias;
+>branchingAlias : ReplacementCallable
+>instance.branchingAlias : ReplacementCallable
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>branchingAlias : ReplacementCallable
+
+export const ignoredUndefined = instance.ignoredUndefined;
+>ignoredUndefined : ReplacementCallable
+>instance.ignoredUndefined : ReplacementCallable
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>ignoredUndefined : ReplacementCallable
+
+export const undefinedParameter = instance.undefinedParameter;
+>undefinedParameter : CallableWithUndefinedParameter
+>instance.undefinedParameter : CallableWithUndefinedParameter
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>undefinedParameter : CallableWithUndefinedParameter
+
+export const indexedAccess = instance.indexedAccess;
+>indexedAccess : ReplacementCallable | ((value: number) => number)
+>instance.indexedAccess : ReplacementCallable | ((value: number) => number)
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>indexedAccess : ReplacementCallable | ((value: number) => number)
+
+export const mixedInstantiation = instance.mixedInstantiation;
+>mixedInstantiation : ReplacementCallable | ((value: number) => number)
+>instance.mixedInstantiation : ReplacementCallable | ((value: number) => number)
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>mixedInstantiation : ReplacementCallable | ((value: number) => number)
+
+export const conditionalIdentityNoneFirst = instance.conditionalIdentityNoneFirst;
+>conditionalIdentityNoneFirst : ReplacementCallable | ((value: number) => number)
+>instance.conditionalIdentityNoneFirst : ReplacementCallable | ((value: number) => number)
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>conditionalIdentityNoneFirst : ReplacementCallable | ((value: number) => number)
+
+export const conditionalIdentityExplicitFirst = instance.conditionalIdentityExplicitFirst;
+>conditionalIdentityExplicitFirst : ReplacementCallable | ((value: number) => number)
+>instance.conditionalIdentityExplicitFirst : ReplacementCallable | ((value: number) => number)
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>conditionalIdentityExplicitFirst : ReplacementCallable | ((value: number) => number)
+
+export const recursiveIgnored = instance.recursiveIgnored;
+>recursiveIgnored : ReplacementCallable
+>instance.recursiveIgnored : ReplacementCallable
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>recursiveIgnored : ReplacementCallable
+
+export const inferredConditional = instance.inferredConditional;
+>inferredConditional : ReplacementCallable | ((value: number) => number)
+>instance.inferredConditional : ReplacementCallable | ((value: number) => number)
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>inferredConditional : ReplacementCallable | ((value: number) => number)
+
+export const inferredIdentifierConditional = instance.inferredIdentifierConditional;
+>inferredIdentifierConditional : ReplacementCallable | ((value: number) => number)
+>instance.inferredIdentifierConditional : ReplacementCallable | ((value: number) => number)
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>inferredIdentifierConditional : ReplacementCallable | ((value: number) => number)
+
+export const inferredReturnStatements = instance.inferredReturnStatements;
+>inferredReturnStatements : ReplacementCallable | ((value: number) => number)
+>instance.inferredReturnStatements : ReplacementCallable | ((value: number) => number)
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>inferredReturnStatements : ReplacementCallable | ((value: number) => number)
+
+export const inferredFallthrough = instance.inferredFallthrough;
+>inferredFallthrough : ReplacementCallable | ((value: number) => number)
+>instance.inferredFallthrough : ReplacementCallable | ((value: number) => number)
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>inferredFallthrough : ReplacementCallable | ((value: number) => number)
+
+export const inferredBareReturn = instance.inferredBareReturn;
+>inferredBareReturn : ReplacementCallable | ((value: number) => number)
+>instance.inferredBareReturn : ReplacementCallable | ((value: number) => number)
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>inferredBareReturn : ReplacementCallable | ((value: number) => number)
+
+export const inferredCallable = instance.inferredCallable;
+>inferredCallable : ReplacementCallable
+>instance.inferredCallable : ReplacementCallable
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>inferredCallable : ReplacementCallable
+
+export const inferredConciseStack = instance.inferredConciseStack;
+>inferredConciseStack : ReplacementCallable | ((value: number) => number)
+>instance.inferredConciseStack : ReplacementCallable | ((value: number) => number)
+>instance : StandardMethodDecoratorUndefinedFallbackNonStrict
+>inferredConciseStack : ReplacementCallable | ((value: number) => number)
+

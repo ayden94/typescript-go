@@ -1,0 +1,712 @@
+//// [tests/cases/compiler/standardMethodDecoratorReturnTypeAlgebra.ts] ////
+
+=== standardMethodDecoratorReturnTypeAlgebra.ts ===
+type OriginalCallable = (value: number) => number;
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 25))
+
+type ReplacementCallable = (value: string) => boolean;
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 50))
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 1, 28))
+
+type AlternateCallable = (value: Date) => "alternate";
+>AlternateCallable : Symbol(AlternateCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 1, 54))
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 2, 26))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+type FinalCallable = (value: bigint) => "final";
+>FinalCallable : Symbol(FinalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 2, 54))
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 3, 22))
+
+type CallableOrVoidResult = ReplacementCallable | void;
+>CallableOrVoidResult : Symbol(CallableOrVoidResult, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 3, 48))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 50))
+
+type CallableUnionResult = ReplacementCallable | AlternateCallable;
+>CallableUnionResult : Symbol(CallableUnionResult, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 4, 55))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 50))
+>AlternateCallable : Symbol(AlternateCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 1, 54))
+
+type InvalidResult = { readonly invalid: true };
+>InvalidResult : Symbol(InvalidResult, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 5, 67))
+>invalid : Symbol(invalid, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 6, 22))
+
+interface OverloadedCallable {
+>OverloadedCallable : Symbol(OverloadedCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 6, 48))
+
+  (value: string): "string";
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 9, 3))
+
+  (value: Date): "date";
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 10, 3))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+  readonly kind: "overloaded";
+>kind : Symbol(OverloadedCallable.kind, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 10, 24))
+}
+
+declare function plainCallableDecorator<This>(
+>plainCallableDecorator : Symbol(plainCallableDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 12, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 14, 40))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 14, 46))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 15, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 14, 40))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+): ReplacementCallable;
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 50))
+
+declare function voidDecorator<This>(
+>voidDecorator : Symbol(voidDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 17, 23))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 19, 31))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 19, 37))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 20, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 19, 31))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+): void;
+
+declare function undefinedDecorator<This>(
+>undefinedDecorator : Symbol(undefinedDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 22, 8))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 24, 36))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 24, 42))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 25, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 24, 36))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+): undefined;
+
+declare function callableOrVoidDecorator<This>(
+>callableOrVoidDecorator : Symbol(callableOrVoidDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 27, 13))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 29, 41))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 29, 47))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 30, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 29, 41))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+): CallableOrVoidResult;
+>CallableOrVoidResult : Symbol(CallableOrVoidResult, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 3, 48))
+
+declare function callableUnionDecorator<This>(
+>callableUnionDecorator : Symbol(callableUnionDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 32, 24))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 34, 40))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 34, 46))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 35, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 34, 40))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+): CallableUnionResult;
+>CallableUnionResult : Symbol(CallableUnionResult, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 4, 55))
+
+declare function overloadedCallableDecorator<This>(
+>overloadedCallableDecorator : Symbol(overloadedCallableDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 37, 23))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 39, 45))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 39, 51))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 40, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 39, 45))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+): OverloadedCallable;
+>OverloadedCallable : Symbol(OverloadedCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 6, 48))
+
+declare function callableConstrainedTypeParameterDecorator<
+>callableConstrainedTypeParameterDecorator : Symbol(callableConstrainedTypeParameterDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 42, 22))
+
+  This,
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 44, 59))
+
+  Result extends ReplacementCallable,
+>Result : Symbol(Result, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 45, 7))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 50))
+
+>(
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 47, 2))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 48, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 44, 59))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+): Result;
+>Result : Symbol(Result, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 45, 7))
+
+declare function unconstrainedTypeParameterDecorator<This, Result>(
+>unconstrainedTypeParameterDecorator : Symbol(unconstrainedTypeParameterDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 50, 10))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 52, 53))
+>Result : Symbol(Result, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 52, 58))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 52, 67))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 53, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 52, 53))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+): Result;
+>Result : Symbol(Result, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 52, 58))
+
+declare function anyDecorator<This>(
+>anyDecorator : Symbol(anyDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 55, 10))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 57, 30))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 57, 36))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 58, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 57, 30))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+): any;
+
+declare function inapplicableAnyDecorator<This>(
+>inapplicableAnyDecorator : Symbol(inapplicableAnyDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 60, 7))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 62, 42))
+
+  value: ReplacementCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 62, 48))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 50))
+
+  context: ClassMethodDecoratorContext<This, ReplacementCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 63, 29))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 62, 42))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 50))
+
+): any;
+
+declare function unknownDecorator<This>(
+>unknownDecorator : Symbol(unknownDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 65, 7))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 67, 34))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 67, 40))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 68, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 67, 34))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+): unknown;
+
+declare function neverDecorator<This>(
+>neverDecorator : Symbol(neverDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 70, 11))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 72, 32))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 72, 38))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 73, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 72, 32))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+): never;
+
+declare function nonCallableDecorator<This>(
+>nonCallableDecorator : Symbol(nonCallableDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 75, 9))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 77, 38))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 77, 44))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 78, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 77, 38))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+): InvalidResult;
+>InvalidResult : Symbol(InvalidResult, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 5, 67))
+
+declare function invalidUnionDecorator<This>(
+>invalidUnionDecorator : Symbol(invalidUnionDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 80, 17))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 82, 39))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 82, 45))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 83, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 82, 39))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+): ReplacementCallable | undefined | InvalidResult;
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 50))
+>InvalidResult : Symbol(InvalidResult, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 5, 67))
+
+declare function preserveCallableOrVoidStageDecorator<
+>preserveCallableOrVoidStageDecorator : Symbol(preserveCallableOrVoidStageDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 85, 51))
+
+  This,
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 87, 54))
+
+  Value extends OriginalCallable | ReplacementCallable,
+>Value : Symbol(Value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 88, 7))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 50))
+
+>(
+  value: Value,
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 90, 2))
+>Value : Symbol(Value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 88, 7))
+
+  context: ClassMethodDecoratorContext<This, Value>,
+>context : Symbol(context, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 91, 15))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 87, 54))
+>Value : Symbol(Value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 88, 7))
+
+): Value;
+>Value : Symbol(Value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 88, 7))
+
+declare function outerFromCallableUnionDecorator<This>(
+>outerFromCallableUnionDecorator : Symbol(outerFromCallableUnionDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 93, 9))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 95, 49))
+
+  value: CallableUnionResult,
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 95, 55))
+>CallableUnionResult : Symbol(CallableUnionResult, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 4, 55))
+
+  context: ClassMethodDecoratorContext<This, CallableUnionResult>,
+>context : Symbol(context, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 96, 29))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 95, 49))
+>CallableUnionResult : Symbol(CallableUnionResult, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 4, 55))
+
+): FinalCallable;
+>FinalCallable : Symbol(FinalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 2, 54))
+
+declare function outerFromOverloadedCallableDecorator<This>(
+>outerFromOverloadedCallableDecorator : Symbol(outerFromOverloadedCallableDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 98, 17))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 100, 54))
+
+  value: OverloadedCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 100, 60))
+>OverloadedCallable : Symbol(OverloadedCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 6, 48))
+
+  context: ClassMethodDecoratorContext<This, OverloadedCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 101, 28))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 100, 54))
+>OverloadedCallable : Symbol(OverloadedCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 6, 48))
+
+): FinalCallable;
+>FinalCallable : Symbol(FinalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 2, 54))
+
+declare function outerFromOriginalDecorator<This>(
+>outerFromOriginalDecorator : Symbol(outerFromOriginalDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 103, 17))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 105, 44))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 105, 50))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 106, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 105, 44))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+
+): FinalCallable;
+>FinalCallable : Symbol(FinalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 2, 54))
+
+export class StandardMethodDecoratorReturnTypeAlgebra {
+>StandardMethodDecoratorReturnTypeAlgebra : Symbol(StandardMethodDecoratorReturnTypeAlgebra, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 108, 17))
+
+  @plainCallableDecorator
+>plainCallableDecorator : Symbol(plainCallableDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 12, 1))
+
+  plainCallable(value: number): number {
+>plainCallable : Symbol(StandardMethodDecoratorReturnTypeAlgebra.plainCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 110, 55))
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 112, 16))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 112, 16))
+  }
+
+  @voidDecorator
+>voidDecorator : Symbol(voidDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 17, 23))
+
+  voidFallback(value: number): number {
+>voidFallback : Symbol(StandardMethodDecoratorReturnTypeAlgebra.voidFallback, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 114, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 117, 15))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 117, 15))
+  }
+
+  @undefinedDecorator
+>undefinedDecorator : Symbol(undefinedDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 22, 8))
+
+  undefinedFallback(value: number): number {
+>undefinedFallback : Symbol(StandardMethodDecoratorReturnTypeAlgebra.undefinedFallback, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 119, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 122, 20))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 122, 20))
+  }
+
+  @callableOrVoidDecorator
+>callableOrVoidDecorator : Symbol(callableOrVoidDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 27, 13))
+
+  callableOrVoid(value: number): number {
+>callableOrVoid : Symbol(StandardMethodDecoratorReturnTypeAlgebra.callableOrVoid, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 124, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 127, 17))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 127, 17))
+  }
+
+  @preserveCallableOrVoidStageDecorator
+>preserveCallableOrVoidStageDecorator : Symbol(preserveCallableOrVoidStageDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 85, 51))
+
+  @callableOrVoidDecorator
+>callableOrVoidDecorator : Symbol(callableOrVoidDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 27, 13))
+
+  callableOrVoidFeedsOuter(value: number): number {
+>callableOrVoidFeedsOuter : Symbol(StandardMethodDecoratorReturnTypeAlgebra.callableOrVoidFeedsOuter, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 129, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 133, 27))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 133, 27))
+  }
+
+  @callableUnionDecorator
+>callableUnionDecorator : Symbol(callableUnionDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 32, 24))
+
+  callableUnion(value: number): number {
+>callableUnion : Symbol(StandardMethodDecoratorReturnTypeAlgebra.callableUnion, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 135, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 138, 16))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 138, 16))
+  }
+
+  @outerFromCallableUnionDecorator
+>outerFromCallableUnionDecorator : Symbol(outerFromCallableUnionDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 93, 9))
+
+  @callableUnionDecorator
+>callableUnionDecorator : Symbol(callableUnionDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 32, 24))
+
+  callableUnionFeedsOuter(value: number): number {
+>callableUnionFeedsOuter : Symbol(StandardMethodDecoratorReturnTypeAlgebra.callableUnionFeedsOuter, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 140, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 144, 26))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 144, 26))
+  }
+
+  @overloadedCallableDecorator
+>overloadedCallableDecorator : Symbol(overloadedCallableDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 37, 23))
+
+  overloadedCallable(value: number): number {
+>overloadedCallable : Symbol(StandardMethodDecoratorReturnTypeAlgebra.overloadedCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 146, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 149, 21))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 149, 21))
+  }
+
+  @outerFromOverloadedCallableDecorator
+>outerFromOverloadedCallableDecorator : Symbol(outerFromOverloadedCallableDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 98, 17))
+
+  @overloadedCallableDecorator
+>overloadedCallableDecorator : Symbol(overloadedCallableDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 37, 23))
+
+  overloadedCallableFeedsOuter(value: number): number {
+>overloadedCallableFeedsOuter : Symbol(StandardMethodDecoratorReturnTypeAlgebra.overloadedCallableFeedsOuter, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 151, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 155, 31))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 155, 31))
+  }
+
+  @callableConstrainedTypeParameterDecorator
+>callableConstrainedTypeParameterDecorator : Symbol(callableConstrainedTypeParameterDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 42, 22))
+
+  callableConstrainedTypeParameter(value: number): number {
+>callableConstrainedTypeParameter : Symbol(StandardMethodDecoratorReturnTypeAlgebra.callableConstrainedTypeParameter, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 157, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 160, 35))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 160, 35))
+  }
+
+  @unconstrainedTypeParameterDecorator
+>unconstrainedTypeParameterDecorator : Symbol(unconstrainedTypeParameterDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 50, 10))
+
+  unconstrainedTypeParameter(value: number): number {
+>unconstrainedTypeParameter : Symbol(StandardMethodDecoratorReturnTypeAlgebra.unconstrainedTypeParameter, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 162, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 165, 29))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 165, 29))
+  }
+
+  @anyDecorator
+>anyDecorator : Symbol(anyDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 55, 10))
+
+  anyResult(value: number): number {
+>anyResult : Symbol(StandardMethodDecoratorReturnTypeAlgebra.anyResult, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 167, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 170, 12))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 170, 12))
+  }
+
+  @outerFromOriginalDecorator
+>outerFromOriginalDecorator : Symbol(outerFromOriginalDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 103, 17))
+
+  @inapplicableAnyDecorator
+>inapplicableAnyDecorator : Symbol(inapplicableAnyDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 60, 7))
+
+  inapplicableAnyRecovers(value: number): number {
+>inapplicableAnyRecovers : Symbol(StandardMethodDecoratorReturnTypeAlgebra.inapplicableAnyRecovers, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 172, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 176, 26))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 176, 26))
+  }
+
+  @outerFromOriginalDecorator
+>outerFromOriginalDecorator : Symbol(outerFromOriginalDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 103, 17))
+
+  @unknownDecorator
+>unknownDecorator : Symbol(unknownDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 65, 7))
+
+  unknownRecovers(value: number): number {
+>unknownRecovers : Symbol(StandardMethodDecoratorReturnTypeAlgebra.unknownRecovers, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 178, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 182, 18))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 182, 18))
+  }
+
+  @outerFromOriginalDecorator
+>outerFromOriginalDecorator : Symbol(outerFromOriginalDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 103, 17))
+
+  @neverDecorator
+>neverDecorator : Symbol(neverDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 70, 11))
+
+  neverRecovers(value: number): number {
+>neverRecovers : Symbol(StandardMethodDecoratorReturnTypeAlgebra.neverRecovers, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 184, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 188, 16))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 188, 16))
+  }
+
+  @nonCallableDecorator
+>nonCallableDecorator : Symbol(nonCallableDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 75, 9))
+
+  nonCallableRecovers(value: number): number {
+>nonCallableRecovers : Symbol(StandardMethodDecoratorReturnTypeAlgebra.nonCallableRecovers, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 190, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 193, 22))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 193, 22))
+  }
+
+  @invalidUnionDecorator
+>invalidUnionDecorator : Symbol(invalidUnionDecorator, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 80, 17))
+
+  invalidUnionRecovers(value: number): number {
+>invalidUnionRecovers : Symbol(StandardMethodDecoratorReturnTypeAlgebra.invalidUnionRecovers, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 195, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 198, 23))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 198, 23))
+  }
+}
+
+const instance = new StandardMethodDecoratorReturnTypeAlgebra();
+>instance : Symbol(instance, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 203, 5))
+>StandardMethodDecoratorReturnTypeAlgebra : Symbol(StandardMethodDecoratorReturnTypeAlgebra, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 108, 17))
+
+export const plainCallable: ReplacementCallable = instance.plainCallable;
+>plainCallable : Symbol(plainCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 205, 12))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 50))
+>instance.plainCallable : Symbol(StandardMethodDecoratorReturnTypeAlgebra.plainCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 110, 55))
+>instance : Symbol(instance, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 203, 5))
+>plainCallable : Symbol(StandardMethodDecoratorReturnTypeAlgebra.plainCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 110, 55))
+
+export const voidFallback: OriginalCallable = instance.voidFallback;
+>voidFallback : Symbol(voidFallback, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 206, 12))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+>instance.voidFallback : Symbol(StandardMethodDecoratorReturnTypeAlgebra.voidFallback, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 114, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 203, 5))
+>voidFallback : Symbol(StandardMethodDecoratorReturnTypeAlgebra.voidFallback, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 114, 3))
+
+export const undefinedFallback: OriginalCallable = instance.undefinedFallback;
+>undefinedFallback : Symbol(undefinedFallback, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 207, 12))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+>instance.undefinedFallback : Symbol(StandardMethodDecoratorReturnTypeAlgebra.undefinedFallback, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 119, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 203, 5))
+>undefinedFallback : Symbol(StandardMethodDecoratorReturnTypeAlgebra.undefinedFallback, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 119, 3))
+
+export const callableOrVoid: OriginalCallable | ReplacementCallable = instance.callableOrVoid;
+>callableOrVoid : Symbol(callableOrVoid, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 208, 12))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 50))
+>instance.callableOrVoid : Symbol(StandardMethodDecoratorReturnTypeAlgebra.callableOrVoid, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 124, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 203, 5))
+>callableOrVoid : Symbol(StandardMethodDecoratorReturnTypeAlgebra.callableOrVoid, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 124, 3))
+
+export const callableOrVoidFeedsOuter: OriginalCallable | ReplacementCallable = instance.callableOrVoidFeedsOuter;
+>callableOrVoidFeedsOuter : Symbol(callableOrVoidFeedsOuter, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 209, 12))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 50))
+>instance.callableOrVoidFeedsOuter : Symbol(StandardMethodDecoratorReturnTypeAlgebra.callableOrVoidFeedsOuter, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 129, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 203, 5))
+>callableOrVoidFeedsOuter : Symbol(StandardMethodDecoratorReturnTypeAlgebra.callableOrVoidFeedsOuter, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 129, 3))
+
+export const callableUnion: CallableUnionResult = instance.callableUnion;
+>callableUnion : Symbol(callableUnion, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 210, 12))
+>CallableUnionResult : Symbol(CallableUnionResult, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 4, 55))
+>instance.callableUnion : Symbol(StandardMethodDecoratorReturnTypeAlgebra.callableUnion, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 135, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 203, 5))
+>callableUnion : Symbol(StandardMethodDecoratorReturnTypeAlgebra.callableUnion, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 135, 3))
+
+export const callableUnionFeedsOuter: FinalCallable = instance.callableUnionFeedsOuter;
+>callableUnionFeedsOuter : Symbol(callableUnionFeedsOuter, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 211, 12))
+>FinalCallable : Symbol(FinalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 2, 54))
+>instance.callableUnionFeedsOuter : Symbol(StandardMethodDecoratorReturnTypeAlgebra.callableUnionFeedsOuter, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 140, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 203, 5))
+>callableUnionFeedsOuter : Symbol(StandardMethodDecoratorReturnTypeAlgebra.callableUnionFeedsOuter, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 140, 3))
+
+export const overloadedCallable: OverloadedCallable = instance.overloadedCallable;
+>overloadedCallable : Symbol(overloadedCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 212, 12))
+>OverloadedCallable : Symbol(OverloadedCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 6, 48))
+>instance.overloadedCallable : Symbol(StandardMethodDecoratorReturnTypeAlgebra.overloadedCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 146, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 203, 5))
+>overloadedCallable : Symbol(StandardMethodDecoratorReturnTypeAlgebra.overloadedCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 146, 3))
+
+export const overloadedCallableFeedsOuter: FinalCallable = instance.overloadedCallableFeedsOuter;
+>overloadedCallableFeedsOuter : Symbol(overloadedCallableFeedsOuter, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 213, 12))
+>FinalCallable : Symbol(FinalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 2, 54))
+>instance.overloadedCallableFeedsOuter : Symbol(StandardMethodDecoratorReturnTypeAlgebra.overloadedCallableFeedsOuter, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 151, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 203, 5))
+>overloadedCallableFeedsOuter : Symbol(StandardMethodDecoratorReturnTypeAlgebra.overloadedCallableFeedsOuter, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 151, 3))
+
+export const overloadedStringResult: "string" = overloadedCallable("value");
+>overloadedStringResult : Symbol(overloadedStringResult, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 214, 12))
+>overloadedCallable : Symbol(overloadedCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 212, 12))
+
+export const overloadedDateResult: "date" = overloadedCallable(new Date());
+>overloadedDateResult : Symbol(overloadedDateResult, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 215, 12))
+>overloadedCallable : Symbol(overloadedCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 212, 12))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+export const overloadedKind: "overloaded" = overloadedCallable.kind;
+>overloadedKind : Symbol(overloadedKind, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 216, 12))
+>overloadedCallable.kind : Symbol(OverloadedCallable.kind, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 10, 24))
+>overloadedCallable : Symbol(overloadedCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 212, 12))
+>kind : Symbol(OverloadedCallable.kind, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 10, 24))
+
+export const callableConstrainedTypeParameter: ReplacementCallable = instance.callableConstrainedTypeParameter;
+>callableConstrainedTypeParameter : Symbol(callableConstrainedTypeParameter, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 217, 12))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 50))
+>instance.callableConstrainedTypeParameter : Symbol(StandardMethodDecoratorReturnTypeAlgebra.callableConstrainedTypeParameter, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 157, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 203, 5))
+>callableConstrainedTypeParameter : Symbol(StandardMethodDecoratorReturnTypeAlgebra.callableConstrainedTypeParameter, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 157, 3))
+
+export const unconstrainedTypeParameter: OriginalCallable = instance.unconstrainedTypeParameter;
+>unconstrainedTypeParameter : Symbol(unconstrainedTypeParameter, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 218, 12))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+>instance.unconstrainedTypeParameter : Symbol(StandardMethodDecoratorReturnTypeAlgebra.unconstrainedTypeParameter, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 162, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 203, 5))
+>unconstrainedTypeParameter : Symbol(StandardMethodDecoratorReturnTypeAlgebra.unconstrainedTypeParameter, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 162, 3))
+
+export const anyResult = instance.anyResult;
+>anyResult : Symbol(anyResult, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 219, 12))
+>instance.anyResult : Symbol(StandardMethodDecoratorReturnTypeAlgebra.anyResult, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 167, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 203, 5))
+>anyResult : Symbol(StandardMethodDecoratorReturnTypeAlgebra.anyResult, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 167, 3))
+
+export const inapplicableAnyRecovers: FinalCallable = instance.inapplicableAnyRecovers;
+>inapplicableAnyRecovers : Symbol(inapplicableAnyRecovers, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 220, 12))
+>FinalCallable : Symbol(FinalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 2, 54))
+>instance.inapplicableAnyRecovers : Symbol(StandardMethodDecoratorReturnTypeAlgebra.inapplicableAnyRecovers, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 172, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 203, 5))
+>inapplicableAnyRecovers : Symbol(StandardMethodDecoratorReturnTypeAlgebra.inapplicableAnyRecovers, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 172, 3))
+
+export const unknownRecovers: FinalCallable = instance.unknownRecovers;
+>unknownRecovers : Symbol(unknownRecovers, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 221, 12))
+>FinalCallable : Symbol(FinalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 2, 54))
+>instance.unknownRecovers : Symbol(StandardMethodDecoratorReturnTypeAlgebra.unknownRecovers, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 178, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 203, 5))
+>unknownRecovers : Symbol(StandardMethodDecoratorReturnTypeAlgebra.unknownRecovers, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 178, 3))
+
+export const neverRecovers: FinalCallable = instance.neverRecovers;
+>neverRecovers : Symbol(neverRecovers, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 222, 12))
+>FinalCallable : Symbol(FinalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 2, 54))
+>instance.neverRecovers : Symbol(StandardMethodDecoratorReturnTypeAlgebra.neverRecovers, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 184, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 203, 5))
+>neverRecovers : Symbol(StandardMethodDecoratorReturnTypeAlgebra.neverRecovers, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 184, 3))
+
+export const nonCallableRecovers: OriginalCallable = instance.nonCallableRecovers;
+>nonCallableRecovers : Symbol(nonCallableRecovers, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 223, 12))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+>instance.nonCallableRecovers : Symbol(StandardMethodDecoratorReturnTypeAlgebra.nonCallableRecovers, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 190, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 203, 5))
+>nonCallableRecovers : Symbol(StandardMethodDecoratorReturnTypeAlgebra.nonCallableRecovers, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 190, 3))
+
+export const invalidUnionRecovers: OriginalCallable = instance.invalidUnionRecovers;
+>invalidUnionRecovers : Symbol(invalidUnionRecovers, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 224, 12))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 0, 0))
+>instance.invalidUnionRecovers : Symbol(StandardMethodDecoratorReturnTypeAlgebra.invalidUnionRecovers, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 195, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 203, 5))
+>invalidUnionRecovers : Symbol(StandardMethodDecoratorReturnTypeAlgebra.invalidUnionRecovers, Decl(standardMethodDecoratorReturnTypeAlgebra.ts, 195, 3))
+
