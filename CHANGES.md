@@ -126,6 +126,18 @@ Corsa no longer parses the following JSDoc tags with a specific node type. They 
 
 ### Miscellaneous
 
+#### Standard method decorators can change a method's public callable type
+
+Corsa extends standard method decorator checking so a concrete method's public type reflects the callable value produced by its decorators. This is a Corsa type-system extension, not a TC39 runtime requirement or established Strada behavior.
+
+Corsa composes method decorators from bottom to top. A callable result replaces the previous stage type. A `void`, `undefined`, or `never` result preserves the previous type. A conditional callable result produces a union of the replacement and previous types. Callable unions, overloads, generic callables, and callable object facets remain part of the resulting public type.
+
+An invalid or `unknown` result reports the normal decorator return error and preserves the previous stage for subsequent decorator checking. Declaration emit records the final public type, including unions and overloaded or faceted callable objects.
+
+When a standard method decorator changes a checked JavaScript method's public callable type, declaration emit omits that member's source JSDoc because its type-bearing tags describe the original signature and cannot be selectively rewritten.
+
+This extension applies to concrete standard methods in TypeScript and checked JavaScript, including overload implementations and methods in class expressions. It does not apply to legacy decorators, non-method decorators, abstract or ambient methods, bodyless method declarations, or projects using `isolatedDeclarations`.
+
 #### Error reporting under `--skipLibCheck`
 
 In TypeScript 6, conflicting declarations would sometimes only error in one declaration involved in the conflict.
