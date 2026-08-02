@@ -1,0 +1,398 @@
+//// [tests/cases/compiler/standardMethodDecoratorMethodEligibility.ts] ////
+
+=== standardMethodDecoratorMethodEligibility.ts ===
+type OriginalCallable = (value: number) => number;
+>OriginalCallable : OriginalCallable
+>value : number
+
+type ReplacementCallable = (value: string) => boolean;
+>ReplacementCallable : ReplacementCallable
+>value : string
+
+type FinalCallable = (value: Date) => "final";
+>FinalCallable : FinalCallable
+>value : Date
+
+interface OriginalOverloads {
+  (value: number): number;
+>value : number
+
+  (value: string): string;
+>value : string
+}
+
+declare function replacementDecorator<This>(
+>replacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): ReplacementCallable;
+
+declare function overloadReplacementDecorator<This>(
+>overloadReplacementDecorator : <This>(value: OriginalOverloads, context: ClassMethodDecoratorContext<This, OriginalOverloads>) => ReplacementCallable
+
+  value: OriginalOverloads,
+>value : OriginalOverloads
+
+  context: ClassMethodDecoratorContext<This, OriginalOverloads>,
+>context : ClassMethodDecoratorContext<This, OriginalOverloads>
+
+): ReplacementCallable;
+
+declare function finalDecorator<This>(
+>finalDecorator : <This>(value: ReplacementCallable, context: ClassMethodDecoratorContext<This, ReplacementCallable>) => FinalCallable
+
+  value: ReplacementCallable,
+>value : ReplacementCallable
+
+  context: ClassMethodDecoratorContext<This, ReplacementCallable>,
+>context : ClassMethodDecoratorContext<This, ReplacementCallable>
+
+): FinalCallable;
+
+declare function stockClassDecorator<
+>stockClassDecorator : <Value extends abstract new (...args: never[]) => object>(value: Value, context: ClassDecoratorContext<Value>) => void
+
+  Value extends abstract new (...args: never[]) => object,
+>args : never[]
+
+>(value: Value, context: ClassDecoratorContext<Value>): void;
+>value : Value
+>context : ClassDecoratorContext<Value>
+
+declare function stockFieldDecorator<This>(
+>stockFieldDecorator : <This>(value: undefined, context: ClassFieldDecoratorContext<This, number>) => (this: This, initialValue: number) => number
+
+  value: undefined,
+>value : undefined
+
+  context: ClassFieldDecoratorContext<This, number>,
+>context : ClassFieldDecoratorContext<This, number>
+
+): (this: This, initialValue: number) => number;
+>this : This
+>initialValue : number
+
+declare function stockAccessorDecorator<This>(
+>stockAccessorDecorator : <This>(value: ClassAccessorDecoratorTarget<This, number>, context: ClassAccessorDecoratorContext<This, number>) => ClassAccessorDecoratorResult<This, number>
+
+  value: ClassAccessorDecoratorTarget<This, number>,
+>value : ClassAccessorDecoratorTarget<This, number>
+
+  context: ClassAccessorDecoratorContext<This, number>,
+>context : ClassAccessorDecoratorContext<This, number>
+
+): ClassAccessorDecoratorResult<This, number>;
+
+export class EligibleMethodForms {
+>EligibleMethodForms : EligibleMethodForms
+
+  @replacementDecorator
+>replacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+  instanceMethod(value: number): number {
+>instanceMethod : ReplacementCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @replacementDecorator
+>replacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+  static staticMethod(value: number): number {
+>staticMethod : ReplacementCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @replacementDecorator
+>replacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+  protected protectedMethod(value: number): number {
+>protectedMethod : ReplacementCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @replacementDecorator
+>replacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+  private privateMethod(value: number): number {
+>privateMethod : ReplacementCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @replacementDecorator
+>replacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+  #privateMethod(value: number): number {
+>#privateMethod : ReplacementCallable
+>value : number
+
+    return value;
+>value : number
+  }
+
+  callPrivate(value: string): boolean {
+>callPrivate : (value: string) => boolean
+>value : string
+
+    return this.privateMethod(value);
+>this.privateMethod(value) : boolean
+>this.privateMethod : ReplacementCallable
+>this : this
+>privateMethod : ReplacementCallable
+>value : string
+  }
+
+  callHashPrivate(value: string): boolean {
+>callHashPrivate : (value: string) => boolean
+>value : string
+
+    return this.#privateMethod(value);
+>this.#privateMethod(value) : boolean
+>this.#privateMethod : ReplacementCallable
+>this : this
+>value : string
+  }
+}
+
+export class ProtectedMethodEligibilityProbe extends EligibleMethodForms {
+>ProtectedMethodEligibilityProbe : ProtectedMethodEligibilityProbe
+>EligibleMethodForms : EligibleMethodForms
+
+  callProtected(value: string): boolean {
+>callProtected : (value: string) => boolean
+>value : string
+
+    return this.protectedMethod(value);
+>this.protectedMethod(value) : boolean
+>this.protectedMethod : ReplacementCallable
+>this : this
+>protectedMethod : ReplacementCallable
+>value : string
+  }
+}
+
+export abstract class AbstractMethodIneligibility {
+>AbstractMethodIneligibility : AbstractMethodIneligibility
+
+  @replacementDecorator
+>replacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+  abstract abstractMethod(value: number): number;
+>abstractMethod : (value: number) => number
+>value : number
+}
+
+export declare class AmbientMethodIneligibility {
+>AmbientMethodIneligibility : AmbientMethodIneligibility
+
+  @replacementDecorator
+>replacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+  ambientMethod(value: number): number;
+>ambientMethod : (value: number) => number
+>value : number
+}
+
+export class BodylessMethodIneligibility {
+>BodylessMethodIneligibility : BodylessMethodIneligibility
+
+  @replacementDecorator
+>replacementDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+  bodylessMethod(value: number): number;
+>bodylessMethod : (value: number) => number
+>value : number
+}
+
+export class OverloadEligibility {
+>OverloadEligibility : OverloadEligibility
+
+  @overloadReplacementDecorator
+>overloadReplacementDecorator : <This>(value: OriginalOverloads, context: ClassMethodDecoratorContext<This, OriginalOverloads>) => ReplacementCallable
+
+  overloadedMethod(value: number): number;
+>overloadedMethod : FinalCallable
+>value : number
+
+  overloadedMethod(value: string): string;
+>overloadedMethod : FinalCallable
+>value : string
+
+  @finalDecorator
+>finalDecorator : <This>(value: ReplacementCallable, context: ClassMethodDecoratorContext<This, ReplacementCallable>) => FinalCallable
+
+  @overloadReplacementDecorator
+>overloadReplacementDecorator : <This>(value: OriginalOverloads, context: ClassMethodDecoratorContext<This, OriginalOverloads>) => ReplacementCallable
+
+  overloadedMethod(value: number | string): number | string {
+>overloadedMethod : FinalCallable
+>value : string | number
+
+    return value;
+>value : string | number
+  }
+}
+
+@stockClassDecorator
+>stockClassDecorator : <Value extends abstract new (...args: never[]) => object>(value: Value, context: ClassDecoratorContext<Value>) => void
+
+export class StockNonMethodDecorators {
+>StockNonMethodDecorators : StockNonMethodDecorators
+
+  @stockFieldDecorator
+>stockFieldDecorator : <This>(value: undefined, context: ClassFieldDecoratorContext<This, number>) => (this: This, initialValue: number) => number
+
+  field = 1;
+>field : number
+>1 : 1
+
+  @stockAccessorDecorator
+>stockAccessorDecorator : <This>(value: ClassAccessorDecoratorTarget<This, number>, context: ClassAccessorDecoratorContext<This, number>) => ClassAccessorDecoratorResult<This, number>
+
+  accessor accessorValue = 1;
+>accessorValue : number
+>1 : 1
+}
+
+const eligibleInstance = new EligibleMethodForms();
+>eligibleInstance : EligibleMethodForms
+>new EligibleMethodForms() : EligibleMethodForms
+>EligibleMethodForms : typeof EligibleMethodForms
+
+const protectedInstance = new ProtectedMethodEligibilityProbe();
+>protectedInstance : ProtectedMethodEligibilityProbe
+>new ProtectedMethodEligibilityProbe() : ProtectedMethodEligibilityProbe
+>ProtectedMethodEligibilityProbe : typeof ProtectedMethodEligibilityProbe
+
+declare const abstractInstance: AbstractMethodIneligibility;
+>abstractInstance : AbstractMethodIneligibility
+
+declare const ambientInstance: AmbientMethodIneligibility;
+>ambientInstance : AmbientMethodIneligibility
+
+declare const bodylessInstance: BodylessMethodIneligibility;
+>bodylessInstance : BodylessMethodIneligibility
+
+const overloadInstance = new OverloadEligibility();
+>overloadInstance : OverloadEligibility
+>new OverloadEligibility() : OverloadEligibility
+>OverloadEligibility : typeof OverloadEligibility
+
+const stockInstance = new StockNonMethodDecorators();
+>stockInstance : StockNonMethodDecorators
+>new StockNonMethodDecorators() : StockNonMethodDecorators
+>StockNonMethodDecorators : typeof StockNonMethodDecorators
+
+export const instanceCallable: ReplacementCallable = eligibleInstance.instanceMethod;
+>instanceCallable : ReplacementCallable
+>eligibleInstance.instanceMethod : ReplacementCallable
+>eligibleInstance : EligibleMethodForms
+>instanceMethod : ReplacementCallable
+
+export const staticCallable: ReplacementCallable = EligibleMethodForms.staticMethod;
+>staticCallable : ReplacementCallable
+>EligibleMethodForms.staticMethod : ReplacementCallable
+>EligibleMethodForms : typeof EligibleMethodForms
+>staticMethod : ReplacementCallable
+
+export const instanceResult: boolean = eligibleInstance.instanceMethod("instance");
+>instanceResult : boolean
+>eligibleInstance.instanceMethod("instance") : boolean
+>eligibleInstance.instanceMethod : ReplacementCallable
+>eligibleInstance : EligibleMethodForms
+>instanceMethod : ReplacementCallable
+>"instance" : "instance"
+
+export const staticResult: boolean = EligibleMethodForms.staticMethod("static");
+>staticResult : boolean
+>EligibleMethodForms.staticMethod("static") : boolean
+>EligibleMethodForms.staticMethod : ReplacementCallable
+>EligibleMethodForms : typeof EligibleMethodForms
+>staticMethod : ReplacementCallable
+>"static" : "static"
+
+export const protectedResult: boolean = protectedInstance.callProtected("protected");
+>protectedResult : boolean
+>protectedInstance.callProtected("protected") : boolean
+>protectedInstance.callProtected : (value: string) => boolean
+>protectedInstance : ProtectedMethodEligibilityProbe
+>callProtected : (value: string) => boolean
+>"protected" : "protected"
+
+export const privateResult: boolean = eligibleInstance.callPrivate("private");
+>privateResult : boolean
+>eligibleInstance.callPrivate("private") : boolean
+>eligibleInstance.callPrivate : (value: string) => boolean
+>eligibleInstance : EligibleMethodForms
+>callPrivate : (value: string) => boolean
+>"private" : "private"
+
+export const hashPrivateResult: boolean = eligibleInstance.callHashPrivate("#private");
+>hashPrivateResult : boolean
+>eligibleInstance.callHashPrivate("#private") : boolean
+>eligibleInstance.callHashPrivate : (value: string) => boolean
+>eligibleInstance : EligibleMethodForms
+>callHashPrivate : (value: string) => boolean
+>"#private" : "#private"
+
+export const abstractCallable: OriginalCallable = abstractInstance.abstractMethod;
+>abstractCallable : OriginalCallable
+>abstractInstance.abstractMethod : (value: number) => number
+>abstractInstance : AbstractMethodIneligibility
+>abstractMethod : (value: number) => number
+
+export const ambientCallable: OriginalCallable = ambientInstance.ambientMethod;
+>ambientCallable : OriginalCallable
+>ambientInstance.ambientMethod : (value: number) => number
+>ambientInstance : AmbientMethodIneligibility
+>ambientMethod : (value: number) => number
+
+export const bodylessCallable: OriginalCallable = bodylessInstance.bodylessMethod;
+>bodylessCallable : OriginalCallable
+>bodylessInstance.bodylessMethod : (value: number) => number
+>bodylessInstance : BodylessMethodIneligibility
+>bodylessMethod : (value: number) => number
+
+export const overloadCallable: FinalCallable = overloadInstance.overloadedMethod;
+>overloadCallable : FinalCallable
+>overloadInstance.overloadedMethod : FinalCallable
+>overloadInstance : OverloadEligibility
+>overloadedMethod : FinalCallable
+
+export const overloadResult: "final" = overloadInstance.overloadedMethod(new Date());
+>overloadResult : "final"
+>overloadInstance.overloadedMethod(new Date()) : "final"
+>overloadInstance.overloadedMethod : FinalCallable
+>overloadInstance : OverloadEligibility
+>overloadedMethod : FinalCallable
+>new Date() : Date
+>Date : DateConstructor
+
+export const stockField: number = stockInstance.field;
+>stockField : number
+>stockInstance.field : number
+>stockInstance : StockNonMethodDecorators
+>field : number
+
+export const stockAccessor: number = stockInstance.accessorValue;
+>stockAccessor : number
+>stockInstance.accessorValue : number
+>stockInstance : StockNonMethodDecorators
+>accessorValue : number
+

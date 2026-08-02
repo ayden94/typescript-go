@@ -29,6 +29,31 @@ function isolatedReplacementDecorator<This>(
 >0 : 0
 }
 
+function isolatedPreservingDecorator<This>(
+>isolatedPreservingDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => OriginalCallable
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): OriginalCallable {
+  return value;
+>value : OriginalCallable
+}
+
+function isolatedVoidDecorator<This>(
+>isolatedVoidDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => void
+
+  value: OriginalCallable,
+>value : OriginalCallable
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): void {}
+
 export class StandardMethodDecoratorCallableReturnIsolatedDeclarations {
 >StandardMethodDecoratorCallableReturnIsolatedDeclarations : StandardMethodDecoratorCallableReturnIsolatedDeclarations
 
@@ -42,18 +67,68 @@ export class StandardMethodDecoratorCallableReturnIsolatedDeclarations {
     return value;
 >value : number
   }
+
+  @isolatedPreservingDecorator
+>isolatedPreservingDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => OriginalCallable
+
+  preservingMethod(value: number): number {
+>preservingMethod : (value: number) => number
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @isolatedVoidDecorator
+>isolatedVoidDecorator : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => void
+
+  voidMethod(value: number): number {
+>voidMethod : (value: number) => number
+>value : number
+
+    return value;
+>value : number
+  }
 }
 
-export const isolatedCallable: OriginalCallable = new StandardMethodDecoratorCallableReturnIsolatedDeclarations().method;
->isolatedCallable : OriginalCallable
->new StandardMethodDecoratorCallableReturnIsolatedDeclarations().method : (value: number) => number
+const instance = new StandardMethodDecoratorCallableReturnIsolatedDeclarations();
+>instance : StandardMethodDecoratorCallableReturnIsolatedDeclarations
 >new StandardMethodDecoratorCallableReturnIsolatedDeclarations() : StandardMethodDecoratorCallableReturnIsolatedDeclarations
 >StandardMethodDecoratorCallableReturnIsolatedDeclarations : typeof StandardMethodDecoratorCallableReturnIsolatedDeclarations
+
+export const isolatedCallable: OriginalCallable = instance.method;
+>isolatedCallable : OriginalCallable
+>instance.method : (value: number) => number
+>instance : StandardMethodDecoratorCallableReturnIsolatedDeclarations
 >method : (value: number) => number
+
+export const isolatedPreservingCallable: OriginalCallable = instance.preservingMethod;
+>isolatedPreservingCallable : OriginalCallable
+>instance.preservingMethod : (value: number) => number
+>instance : StandardMethodDecoratorCallableReturnIsolatedDeclarations
+>preservingMethod : (value: number) => number
+
+export const isolatedVoidCallable: OriginalCallable = instance.voidMethod;
+>isolatedVoidCallable : OriginalCallable
+>instance.voidMethod : (value: number) => number
+>instance : StandardMethodDecoratorCallableReturnIsolatedDeclarations
+>voidMethod : (value: number) => number
 
 export const isolatedResult: number = isolatedCallable(1);
 >isolatedResult : number
 >isolatedCallable(1) : number
 >isolatedCallable : OriginalCallable
+>1 : 1
+
+export const isolatedPreservingResult: number = isolatedPreservingCallable(1);
+>isolatedPreservingResult : number
+>isolatedPreservingCallable(1) : number
+>isolatedPreservingCallable : OriginalCallable
+>1 : 1
+
+export const isolatedVoidResult: number = isolatedVoidCallable(1);
+>isolatedVoidResult : number
+>isolatedVoidCallable(1) : number
+>isolatedVoidCallable : OriginalCallable
 >1 : 1
 

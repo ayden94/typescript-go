@@ -32,6 +32,39 @@ function legacyCallableDecorator(
 >0 : 0
 }
 
+function legacyPreservingCallableDecorator(
+>legacyPreservingCallableDecorator : (target: LegacyMethodDecoratorCallableReturn, propertyKey: string, descriptor: TypedPropertyDescriptor<OriginalCallable>) => OriginalCallable
+
+  target: LegacyMethodDecoratorCallableReturn,
+>target : LegacyMethodDecoratorCallableReturn
+
+  propertyKey: string,
+>propertyKey : string
+
+  descriptor: TypedPropertyDescriptor<OriginalCallable>,
+>descriptor : TypedPropertyDescriptor<OriginalCallable>
+
+): OriginalCallable {
+  return (value) => value;
+>(value) => value : (value: number) => number
+>value : number
+>value : number
+}
+
+function legacyVoidDecorator(
+>legacyVoidDecorator : (target: LegacyMethodDecoratorCallableReturn, propertyKey: string, descriptor: TypedPropertyDescriptor<OriginalCallable>) => void
+
+  target: LegacyMethodDecoratorCallableReturn,
+>target : LegacyMethodDecoratorCallableReturn
+
+  propertyKey: string,
+>propertyKey : string
+
+  descriptor: TypedPropertyDescriptor<OriginalCallable>,
+>descriptor : TypedPropertyDescriptor<OriginalCallable>
+
+): void {}
+
 export class LegacyMethodDecoratorCallableReturn {
 >LegacyMethodDecoratorCallableReturn : LegacyMethodDecoratorCallableReturn
 
@@ -40,6 +73,28 @@ export class LegacyMethodDecoratorCallableReturn {
 
   method(value: number): number {
 >method : (value: number) => number
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @legacyPreservingCallableDecorator
+>legacyPreservingCallableDecorator : (target: LegacyMethodDecoratorCallableReturn, propertyKey: string, descriptor: TypedPropertyDescriptor<OriginalCallable>) => OriginalCallable
+
+  preservingMethod(value: number): number {
+>preservingMethod : (value: number) => number
+>value : number
+
+    return value;
+>value : number
+  }
+
+  @legacyVoidDecorator
+>legacyVoidDecorator : (target: LegacyMethodDecoratorCallableReturn, propertyKey: string, descriptor: TypedPropertyDescriptor<OriginalCallable>) => void
+
+  voidMethod(value: number): number {
+>voidMethod : (value: number) => number
 >value : number
 
     return value;
@@ -58,9 +113,33 @@ export const legacyCallable = instance.method;
 >instance : LegacyMethodDecoratorCallableReturn
 >method : (value: number) => number
 
+export const legacyPreservingCallable = instance.preservingMethod;
+>legacyPreservingCallable : (value: number) => number
+>instance.preservingMethod : (value: number) => number
+>instance : LegacyMethodDecoratorCallableReturn
+>preservingMethod : (value: number) => number
+
+export const legacyVoidCallable = instance.voidMethod;
+>legacyVoidCallable : (value: number) => number
+>instance.voidMethod : (value: number) => number
+>instance : LegacyMethodDecoratorCallableReturn
+>voidMethod : (value: number) => number
+
 export const legacyResult: number = legacyCallable(1);
 >legacyResult : number
 >legacyCallable(1) : number
 >legacyCallable : (value: number) => number
+>1 : 1
+
+export const legacyPreservingResult: number = legacyPreservingCallable(1);
+>legacyPreservingResult : number
+>legacyPreservingCallable(1) : number
+>legacyPreservingCallable : (value: number) => number
+>1 : 1
+
+export const legacyVoidResult: number = legacyVoidCallable(1);
+>legacyVoidResult : number
+>legacyVoidCallable(1) : number
+>legacyVoidCallable : (value: number) => number
 >1 : 1
 

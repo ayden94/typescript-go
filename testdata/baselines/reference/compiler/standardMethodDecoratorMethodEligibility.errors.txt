@@ -1,0 +1,155 @@
+standardMethodDecoratorMethodEligibility.ts(81,3): error TS1249: A decorator can only decorate a method implementation, not an overload.
+standardMethodDecoratorMethodEligibility.ts(86,3): error TS1249: A decorator can only decorate a method implementation, not an overload.
+standardMethodDecoratorMethodEligibility.ts(91,3): error TS1249: A decorator can only decorate a method implementation, not an overload.
+standardMethodDecoratorMethodEligibility.ts(92,3): error TS2391: Function implementation is missing or not immediately following the declaration.
+standardMethodDecoratorMethodEligibility.ts(96,3): error TS1249: A decorator can only decorate a method implementation, not an overload.
+
+
+==== standardMethodDecoratorMethodEligibility.ts (5 errors) ====
+    type OriginalCallable = (value: number) => number;
+    type ReplacementCallable = (value: string) => boolean;
+    type FinalCallable = (value: Date) => "final";
+    
+    interface OriginalOverloads {
+      (value: number): number;
+      (value: string): string;
+    }
+    
+    declare function replacementDecorator<This>(
+      value: OriginalCallable,
+      context: ClassMethodDecoratorContext<This, OriginalCallable>,
+    ): ReplacementCallable;
+    
+    declare function overloadReplacementDecorator<This>(
+      value: OriginalOverloads,
+      context: ClassMethodDecoratorContext<This, OriginalOverloads>,
+    ): ReplacementCallable;
+    
+    declare function finalDecorator<This>(
+      value: ReplacementCallable,
+      context: ClassMethodDecoratorContext<This, ReplacementCallable>,
+    ): FinalCallable;
+    
+    declare function stockClassDecorator<
+      Value extends abstract new (...args: never[]) => object,
+    >(value: Value, context: ClassDecoratorContext<Value>): void;
+    
+    declare function stockFieldDecorator<This>(
+      value: undefined,
+      context: ClassFieldDecoratorContext<This, number>,
+    ): (this: This, initialValue: number) => number;
+    
+    declare function stockAccessorDecorator<This>(
+      value: ClassAccessorDecoratorTarget<This, number>,
+      context: ClassAccessorDecoratorContext<This, number>,
+    ): ClassAccessorDecoratorResult<This, number>;
+    
+    export class EligibleMethodForms {
+      @replacementDecorator
+      instanceMethod(value: number): number {
+        return value;
+      }
+    
+      @replacementDecorator
+      static staticMethod(value: number): number {
+        return value;
+      }
+    
+      @replacementDecorator
+      protected protectedMethod(value: number): number {
+        return value;
+      }
+    
+      @replacementDecorator
+      private privateMethod(value: number): number {
+        return value;
+      }
+    
+      @replacementDecorator
+      #privateMethod(value: number): number {
+        return value;
+      }
+    
+      callPrivate(value: string): boolean {
+        return this.privateMethod(value);
+      }
+    
+      callHashPrivate(value: string): boolean {
+        return this.#privateMethod(value);
+      }
+    }
+    
+    export class ProtectedMethodEligibilityProbe extends EligibleMethodForms {
+      callProtected(value: string): boolean {
+        return this.protectedMethod(value);
+      }
+    }
+    
+    export abstract class AbstractMethodIneligibility {
+      @replacementDecorator
+      ~
+!!! error TS1249: A decorator can only decorate a method implementation, not an overload.
+      abstract abstractMethod(value: number): number;
+    }
+    
+    export declare class AmbientMethodIneligibility {
+      @replacementDecorator
+      ~
+!!! error TS1249: A decorator can only decorate a method implementation, not an overload.
+      ambientMethod(value: number): number;
+    }
+    
+    export class BodylessMethodIneligibility {
+      @replacementDecorator
+      ~
+!!! error TS1249: A decorator can only decorate a method implementation, not an overload.
+      bodylessMethod(value: number): number;
+      ~~~~~~~~~~~~~~
+!!! error TS2391: Function implementation is missing or not immediately following the declaration.
+    }
+    
+    export class OverloadEligibility {
+      @overloadReplacementDecorator
+      ~
+!!! error TS1249: A decorator can only decorate a method implementation, not an overload.
+      overloadedMethod(value: number): number;
+      overloadedMethod(value: string): string;
+      @finalDecorator
+      @overloadReplacementDecorator
+      overloadedMethod(value: number | string): number | string {
+        return value;
+      }
+    }
+    
+    @stockClassDecorator
+    export class StockNonMethodDecorators {
+      @stockFieldDecorator
+      field = 1;
+    
+      @stockAccessorDecorator
+      accessor accessorValue = 1;
+    }
+    
+    const eligibleInstance = new EligibleMethodForms();
+    const protectedInstance = new ProtectedMethodEligibilityProbe();
+    declare const abstractInstance: AbstractMethodIneligibility;
+    declare const ambientInstance: AmbientMethodIneligibility;
+    declare const bodylessInstance: BodylessMethodIneligibility;
+    const overloadInstance = new OverloadEligibility();
+    const stockInstance = new StockNonMethodDecorators();
+    
+    export const instanceCallable: ReplacementCallable = eligibleInstance.instanceMethod;
+    export const staticCallable: ReplacementCallable = EligibleMethodForms.staticMethod;
+    export const instanceResult: boolean = eligibleInstance.instanceMethod("instance");
+    export const staticResult: boolean = EligibleMethodForms.staticMethod("static");
+    export const protectedResult: boolean = protectedInstance.callProtected("protected");
+    export const privateResult: boolean = eligibleInstance.callPrivate("private");
+    export const hashPrivateResult: boolean = eligibleInstance.callHashPrivate("#private");
+    export const abstractCallable: OriginalCallable = abstractInstance.abstractMethod;
+    export const ambientCallable: OriginalCallable = ambientInstance.ambientMethod;
+    export const bodylessCallable: OriginalCallable = bodylessInstance.bodylessMethod;
+    export const overloadCallable: FinalCallable = overloadInstance.overloadedMethod;
+    export const overloadResult: "final" = overloadInstance.overloadedMethod(new Date());
+    export const stockField: number = stockInstance.field;
+    export const stockAccessor: number = stockInstance.accessorValue;
+    

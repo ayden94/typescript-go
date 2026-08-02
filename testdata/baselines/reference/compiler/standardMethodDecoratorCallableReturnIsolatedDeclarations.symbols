@@ -33,29 +33,114 @@ function isolatedReplacementDecorator<This>(
 >length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
 }
 
+function isolatedPreservingDecorator<This>(
+>isolatedPreservingDecorator : Symbol(isolatedPreservingDecorator, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 8, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 10, 37))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 10, 43))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 11, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 10, 37))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 0, 0))
+
+): OriginalCallable {
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 0, 0))
+
+  return value;
+>value : Symbol(value, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 10, 43))
+}
+
+function isolatedVoidDecorator<This>(
+>isolatedVoidDecorator : Symbol(isolatedVoidDecorator, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 15, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 17, 31))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 17, 37))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 18, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 17, 31))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 0, 0))
+
+): void {}
+
 export class StandardMethodDecoratorCallableReturnIsolatedDeclarations {
->StandardMethodDecoratorCallableReturnIsolatedDeclarations : Symbol(StandardMethodDecoratorCallableReturnIsolatedDeclarations, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 8, 1))
+>StandardMethodDecoratorCallableReturnIsolatedDeclarations : Symbol(StandardMethodDecoratorCallableReturnIsolatedDeclarations, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 20, 10))
 
   @isolatedReplacementDecorator
 >isolatedReplacementDecorator : Symbol(isolatedReplacementDecorator, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 1, 54))
 
   method(value: number): number {
->method : Symbol(StandardMethodDecoratorCallableReturnIsolatedDeclarations.method, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 10, 72))
->value : Symbol(value, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 12, 9))
+>method : Symbol(StandardMethodDecoratorCallableReturnIsolatedDeclarations.method, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 22, 72))
+>value : Symbol(value, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 24, 9))
 
     return value;
->value : Symbol(value, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 12, 9))
+>value : Symbol(value, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 24, 9))
+  }
+
+  @isolatedPreservingDecorator
+>isolatedPreservingDecorator : Symbol(isolatedPreservingDecorator, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 8, 1))
+
+  preservingMethod(value: number): number {
+>preservingMethod : Symbol(StandardMethodDecoratorCallableReturnIsolatedDeclarations.preservingMethod, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 26, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 29, 19))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 29, 19))
+  }
+
+  @isolatedVoidDecorator
+>isolatedVoidDecorator : Symbol(isolatedVoidDecorator, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 15, 1))
+
+  voidMethod(value: number): number {
+>voidMethod : Symbol(StandardMethodDecoratorCallableReturnIsolatedDeclarations.voidMethod, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 31, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 34, 13))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 34, 13))
   }
 }
 
-export const isolatedCallable: OriginalCallable = new StandardMethodDecoratorCallableReturnIsolatedDeclarations().method;
->isolatedCallable : Symbol(isolatedCallable, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 17, 12))
+const instance = new StandardMethodDecoratorCallableReturnIsolatedDeclarations();
+>instance : Symbol(instance, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 39, 5))
+>StandardMethodDecoratorCallableReturnIsolatedDeclarations : Symbol(StandardMethodDecoratorCallableReturnIsolatedDeclarations, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 20, 10))
+
+export const isolatedCallable: OriginalCallable = instance.method;
+>isolatedCallable : Symbol(isolatedCallable, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 41, 12))
 >OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 0, 0))
->new StandardMethodDecoratorCallableReturnIsolatedDeclarations().method : Symbol(StandardMethodDecoratorCallableReturnIsolatedDeclarations.method, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 10, 72))
->StandardMethodDecoratorCallableReturnIsolatedDeclarations : Symbol(StandardMethodDecoratorCallableReturnIsolatedDeclarations, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 8, 1))
->method : Symbol(StandardMethodDecoratorCallableReturnIsolatedDeclarations.method, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 10, 72))
+>instance.method : Symbol(StandardMethodDecoratorCallableReturnIsolatedDeclarations.method, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 22, 72))
+>instance : Symbol(instance, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 39, 5))
+>method : Symbol(StandardMethodDecoratorCallableReturnIsolatedDeclarations.method, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 22, 72))
+
+export const isolatedPreservingCallable: OriginalCallable = instance.preservingMethod;
+>isolatedPreservingCallable : Symbol(isolatedPreservingCallable, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 42, 12))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 0, 0))
+>instance.preservingMethod : Symbol(StandardMethodDecoratorCallableReturnIsolatedDeclarations.preservingMethod, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 26, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 39, 5))
+>preservingMethod : Symbol(StandardMethodDecoratorCallableReturnIsolatedDeclarations.preservingMethod, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 26, 3))
+
+export const isolatedVoidCallable: OriginalCallable = instance.voidMethod;
+>isolatedVoidCallable : Symbol(isolatedVoidCallable, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 43, 12))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 0, 0))
+>instance.voidMethod : Symbol(StandardMethodDecoratorCallableReturnIsolatedDeclarations.voidMethod, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 31, 3))
+>instance : Symbol(instance, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 39, 5))
+>voidMethod : Symbol(StandardMethodDecoratorCallableReturnIsolatedDeclarations.voidMethod, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 31, 3))
 
 export const isolatedResult: number = isolatedCallable(1);
->isolatedResult : Symbol(isolatedResult, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 18, 12))
->isolatedCallable : Symbol(isolatedCallable, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 17, 12))
+>isolatedResult : Symbol(isolatedResult, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 44, 12))
+>isolatedCallable : Symbol(isolatedCallable, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 41, 12))
+
+export const isolatedPreservingResult: number = isolatedPreservingCallable(1);
+>isolatedPreservingResult : Symbol(isolatedPreservingResult, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 45, 12))
+>isolatedPreservingCallable : Symbol(isolatedPreservingCallable, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 42, 12))
+
+export const isolatedVoidResult: number = isolatedVoidCallable(1);
+>isolatedVoidResult : Symbol(isolatedVoidResult, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 46, 12))
+>isolatedVoidCallable : Symbol(isolatedVoidCallable, Decl(standardMethodDecoratorCallableReturnIsolatedDeclarations.ts, 43, 12))
 

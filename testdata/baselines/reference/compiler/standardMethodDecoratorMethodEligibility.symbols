@@ -1,0 +1,422 @@
+//// [tests/cases/compiler/standardMethodDecoratorMethodEligibility.ts] ////
+
+=== standardMethodDecoratorMethodEligibility.ts ===
+type OriginalCallable = (value: number) => number;
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorMethodEligibility.ts, 0, 0))
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 0, 25))
+
+type ReplacementCallable = (value: string) => boolean;
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorMethodEligibility.ts, 0, 50))
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 1, 28))
+
+type FinalCallable = (value: Date) => "final";
+>FinalCallable : Symbol(FinalCallable, Decl(standardMethodDecoratorMethodEligibility.ts, 1, 54))
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 2, 22))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+interface OriginalOverloads {
+>OriginalOverloads : Symbol(OriginalOverloads, Decl(standardMethodDecoratorMethodEligibility.ts, 2, 46))
+
+  (value: number): number;
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 5, 3))
+
+  (value: string): string;
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 6, 3))
+}
+
+declare function replacementDecorator<This>(
+>replacementDecorator : Symbol(replacementDecorator, Decl(standardMethodDecoratorMethodEligibility.ts, 7, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorMethodEligibility.ts, 9, 38))
+
+  value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 9, 44))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorMethodEligibility.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorMethodEligibility.ts, 10, 26))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorMethodEligibility.ts, 9, 38))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorMethodEligibility.ts, 0, 0))
+
+): ReplacementCallable;
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorMethodEligibility.ts, 0, 50))
+
+declare function overloadReplacementDecorator<This>(
+>overloadReplacementDecorator : Symbol(overloadReplacementDecorator, Decl(standardMethodDecoratorMethodEligibility.ts, 12, 23))
+>This : Symbol(This, Decl(standardMethodDecoratorMethodEligibility.ts, 14, 46))
+
+  value: OriginalOverloads,
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 14, 52))
+>OriginalOverloads : Symbol(OriginalOverloads, Decl(standardMethodDecoratorMethodEligibility.ts, 2, 46))
+
+  context: ClassMethodDecoratorContext<This, OriginalOverloads>,
+>context : Symbol(context, Decl(standardMethodDecoratorMethodEligibility.ts, 15, 27))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorMethodEligibility.ts, 14, 46))
+>OriginalOverloads : Symbol(OriginalOverloads, Decl(standardMethodDecoratorMethodEligibility.ts, 2, 46))
+
+): ReplacementCallable;
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorMethodEligibility.ts, 0, 50))
+
+declare function finalDecorator<This>(
+>finalDecorator : Symbol(finalDecorator, Decl(standardMethodDecoratorMethodEligibility.ts, 17, 23))
+>This : Symbol(This, Decl(standardMethodDecoratorMethodEligibility.ts, 19, 32))
+
+  value: ReplacementCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 19, 38))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorMethodEligibility.ts, 0, 50))
+
+  context: ClassMethodDecoratorContext<This, ReplacementCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorMethodEligibility.ts, 20, 29))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorMethodEligibility.ts, 19, 32))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorMethodEligibility.ts, 0, 50))
+
+): FinalCallable;
+>FinalCallable : Symbol(FinalCallable, Decl(standardMethodDecoratorMethodEligibility.ts, 1, 54))
+
+declare function stockClassDecorator<
+>stockClassDecorator : Symbol(stockClassDecorator, Decl(standardMethodDecoratorMethodEligibility.ts, 22, 17))
+
+  Value extends abstract new (...args: never[]) => object,
+>Value : Symbol(Value, Decl(standardMethodDecoratorMethodEligibility.ts, 24, 37))
+>args : Symbol(args, Decl(standardMethodDecoratorMethodEligibility.ts, 25, 30))
+
+>(value: Value, context: ClassDecoratorContext<Value>): void;
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 26, 2))
+>Value : Symbol(Value, Decl(standardMethodDecoratorMethodEligibility.ts, 24, 37))
+>context : Symbol(context, Decl(standardMethodDecoratorMethodEligibility.ts, 26, 15))
+>ClassDecoratorContext : Symbol(ClassDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>Value : Symbol(Value, Decl(standardMethodDecoratorMethodEligibility.ts, 24, 37))
+
+declare function stockFieldDecorator<This>(
+>stockFieldDecorator : Symbol(stockFieldDecorator, Decl(standardMethodDecoratorMethodEligibility.ts, 26, 61))
+>This : Symbol(This, Decl(standardMethodDecoratorMethodEligibility.ts, 28, 37))
+
+  value: undefined,
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 28, 43))
+
+  context: ClassFieldDecoratorContext<This, number>,
+>context : Symbol(context, Decl(standardMethodDecoratorMethodEligibility.ts, 29, 19))
+>ClassFieldDecoratorContext : Symbol(ClassFieldDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorMethodEligibility.ts, 28, 37))
+
+): (this: This, initialValue: number) => number;
+>this : Symbol(this, Decl(standardMethodDecoratorMethodEligibility.ts, 31, 4))
+>This : Symbol(This, Decl(standardMethodDecoratorMethodEligibility.ts, 28, 37))
+>initialValue : Symbol(initialValue, Decl(standardMethodDecoratorMethodEligibility.ts, 31, 15))
+
+declare function stockAccessorDecorator<This>(
+>stockAccessorDecorator : Symbol(stockAccessorDecorator, Decl(standardMethodDecoratorMethodEligibility.ts, 31, 48))
+>This : Symbol(This, Decl(standardMethodDecoratorMethodEligibility.ts, 33, 40))
+
+  value: ClassAccessorDecoratorTarget<This, number>,
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 33, 46))
+>ClassAccessorDecoratorTarget : Symbol(ClassAccessorDecoratorTarget, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorMethodEligibility.ts, 33, 40))
+
+  context: ClassAccessorDecoratorContext<This, number>,
+>context : Symbol(context, Decl(standardMethodDecoratorMethodEligibility.ts, 34, 52))
+>ClassAccessorDecoratorContext : Symbol(ClassAccessorDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorMethodEligibility.ts, 33, 40))
+
+): ClassAccessorDecoratorResult<This, number>;
+>ClassAccessorDecoratorResult : Symbol(ClassAccessorDecoratorResult, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorMethodEligibility.ts, 33, 40))
+
+export class EligibleMethodForms {
+>EligibleMethodForms : Symbol(EligibleMethodForms, Decl(standardMethodDecoratorMethodEligibility.ts, 36, 46))
+
+  @replacementDecorator
+>replacementDecorator : Symbol(replacementDecorator, Decl(standardMethodDecoratorMethodEligibility.ts, 7, 1))
+
+  instanceMethod(value: number): number {
+>instanceMethod : Symbol(EligibleMethodForms.instanceMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 38, 34))
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 40, 17))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 40, 17))
+  }
+
+  @replacementDecorator
+>replacementDecorator : Symbol(replacementDecorator, Decl(standardMethodDecoratorMethodEligibility.ts, 7, 1))
+
+  static staticMethod(value: number): number {
+>staticMethod : Symbol(EligibleMethodForms.staticMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 42, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 45, 22))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 45, 22))
+  }
+
+  @replacementDecorator
+>replacementDecorator : Symbol(replacementDecorator, Decl(standardMethodDecoratorMethodEligibility.ts, 7, 1))
+
+  protected protectedMethod(value: number): number {
+>protectedMethod : Symbol(EligibleMethodForms.protectedMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 47, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 50, 28))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 50, 28))
+  }
+
+  @replacementDecorator
+>replacementDecorator : Symbol(replacementDecorator, Decl(standardMethodDecoratorMethodEligibility.ts, 7, 1))
+
+  private privateMethod(value: number): number {
+>privateMethod : Symbol(EligibleMethodForms.privateMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 52, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 55, 24))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 55, 24))
+  }
+
+  @replacementDecorator
+>replacementDecorator : Symbol(replacementDecorator, Decl(standardMethodDecoratorMethodEligibility.ts, 7, 1))
+
+  #privateMethod(value: number): number {
+>#privateMethod : Symbol(EligibleMethodForms.#privateMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 57, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 60, 17))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 60, 17))
+  }
+
+  callPrivate(value: string): boolean {
+>callPrivate : Symbol(EligibleMethodForms.callPrivate, Decl(standardMethodDecoratorMethodEligibility.ts, 62, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 64, 14))
+
+    return this.privateMethod(value);
+>this.privateMethod : Symbol(EligibleMethodForms.privateMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 52, 3))
+>this : Symbol(EligibleMethodForms, Decl(standardMethodDecoratorMethodEligibility.ts, 36, 46))
+>privateMethod : Symbol(EligibleMethodForms.privateMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 52, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 64, 14))
+  }
+
+  callHashPrivate(value: string): boolean {
+>callHashPrivate : Symbol(EligibleMethodForms.callHashPrivate, Decl(standardMethodDecoratorMethodEligibility.ts, 66, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 68, 18))
+
+    return this.#privateMethod(value);
+>this.#privateMethod : Symbol(EligibleMethodForms.#privateMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 57, 3))
+>this : Symbol(EligibleMethodForms, Decl(standardMethodDecoratorMethodEligibility.ts, 36, 46))
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 68, 18))
+  }
+}
+
+export class ProtectedMethodEligibilityProbe extends EligibleMethodForms {
+>ProtectedMethodEligibilityProbe : Symbol(ProtectedMethodEligibilityProbe, Decl(standardMethodDecoratorMethodEligibility.ts, 71, 1))
+>EligibleMethodForms : Symbol(EligibleMethodForms, Decl(standardMethodDecoratorMethodEligibility.ts, 36, 46))
+
+  callProtected(value: string): boolean {
+>callProtected : Symbol(ProtectedMethodEligibilityProbe.callProtected, Decl(standardMethodDecoratorMethodEligibility.ts, 73, 74))
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 74, 16))
+
+    return this.protectedMethod(value);
+>this.protectedMethod : Symbol(EligibleMethodForms.protectedMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 47, 3))
+>this : Symbol(ProtectedMethodEligibilityProbe, Decl(standardMethodDecoratorMethodEligibility.ts, 71, 1))
+>protectedMethod : Symbol(EligibleMethodForms.protectedMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 47, 3))
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 74, 16))
+  }
+}
+
+export abstract class AbstractMethodIneligibility {
+>AbstractMethodIneligibility : Symbol(AbstractMethodIneligibility, Decl(standardMethodDecoratorMethodEligibility.ts, 77, 1))
+
+  @replacementDecorator
+>replacementDecorator : Symbol(replacementDecorator, Decl(standardMethodDecoratorMethodEligibility.ts, 7, 1))
+
+  abstract abstractMethod(value: number): number;
+>abstractMethod : Symbol(AbstractMethodIneligibility.abstractMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 79, 51))
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 81, 26))
+}
+
+export declare class AmbientMethodIneligibility {
+>AmbientMethodIneligibility : Symbol(AmbientMethodIneligibility, Decl(standardMethodDecoratorMethodEligibility.ts, 82, 1))
+
+  @replacementDecorator
+>replacementDecorator : Symbol(replacementDecorator, Decl(standardMethodDecoratorMethodEligibility.ts, 7, 1))
+
+  ambientMethod(value: number): number;
+>ambientMethod : Symbol(AmbientMethodIneligibility.ambientMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 84, 49))
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 86, 16))
+}
+
+export class BodylessMethodIneligibility {
+>BodylessMethodIneligibility : Symbol(BodylessMethodIneligibility, Decl(standardMethodDecoratorMethodEligibility.ts, 87, 1))
+
+  @replacementDecorator
+>replacementDecorator : Symbol(replacementDecorator, Decl(standardMethodDecoratorMethodEligibility.ts, 7, 1))
+
+  bodylessMethod(value: number): number;
+>bodylessMethod : Symbol(BodylessMethodIneligibility.bodylessMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 89, 42))
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 91, 17))
+}
+
+export class OverloadEligibility {
+>OverloadEligibility : Symbol(OverloadEligibility, Decl(standardMethodDecoratorMethodEligibility.ts, 92, 1))
+
+  @overloadReplacementDecorator
+>overloadReplacementDecorator : Symbol(overloadReplacementDecorator, Decl(standardMethodDecoratorMethodEligibility.ts, 12, 23))
+
+  overloadedMethod(value: number): number;
+>overloadedMethod : Symbol(OverloadEligibility.overloadedMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 94, 34), Decl(standardMethodDecoratorMethodEligibility.ts, 96, 42), Decl(standardMethodDecoratorMethodEligibility.ts, 97, 42))
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 96, 19))
+
+  overloadedMethod(value: string): string;
+>overloadedMethod : Symbol(OverloadEligibility.overloadedMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 94, 34), Decl(standardMethodDecoratorMethodEligibility.ts, 96, 42), Decl(standardMethodDecoratorMethodEligibility.ts, 97, 42))
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 97, 19))
+
+  @finalDecorator
+>finalDecorator : Symbol(finalDecorator, Decl(standardMethodDecoratorMethodEligibility.ts, 17, 23))
+
+  @overloadReplacementDecorator
+>overloadReplacementDecorator : Symbol(overloadReplacementDecorator, Decl(standardMethodDecoratorMethodEligibility.ts, 12, 23))
+
+  overloadedMethod(value: number | string): number | string {
+>overloadedMethod : Symbol(OverloadEligibility.overloadedMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 94, 34), Decl(standardMethodDecoratorMethodEligibility.ts, 96, 42), Decl(standardMethodDecoratorMethodEligibility.ts, 97, 42))
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 100, 19))
+
+    return value;
+>value : Symbol(value, Decl(standardMethodDecoratorMethodEligibility.ts, 100, 19))
+  }
+}
+
+@stockClassDecorator
+>stockClassDecorator : Symbol(stockClassDecorator, Decl(standardMethodDecoratorMethodEligibility.ts, 22, 17))
+
+export class StockNonMethodDecorators {
+>StockNonMethodDecorators : Symbol(StockNonMethodDecorators, Decl(standardMethodDecoratorMethodEligibility.ts, 103, 1))
+
+  @stockFieldDecorator
+>stockFieldDecorator : Symbol(stockFieldDecorator, Decl(standardMethodDecoratorMethodEligibility.ts, 26, 61))
+
+  field = 1;
+>field : Symbol(StockNonMethodDecorators.field, Decl(standardMethodDecoratorMethodEligibility.ts, 106, 39))
+
+  @stockAccessorDecorator
+>stockAccessorDecorator : Symbol(stockAccessorDecorator, Decl(standardMethodDecoratorMethodEligibility.ts, 31, 48))
+
+  accessor accessorValue = 1;
+>accessorValue : Symbol(StockNonMethodDecorators.accessorValue, Decl(standardMethodDecoratorMethodEligibility.ts, 108, 12))
+}
+
+const eligibleInstance = new EligibleMethodForms();
+>eligibleInstance : Symbol(eligibleInstance, Decl(standardMethodDecoratorMethodEligibility.ts, 114, 5))
+>EligibleMethodForms : Symbol(EligibleMethodForms, Decl(standardMethodDecoratorMethodEligibility.ts, 36, 46))
+
+const protectedInstance = new ProtectedMethodEligibilityProbe();
+>protectedInstance : Symbol(protectedInstance, Decl(standardMethodDecoratorMethodEligibility.ts, 115, 5))
+>ProtectedMethodEligibilityProbe : Symbol(ProtectedMethodEligibilityProbe, Decl(standardMethodDecoratorMethodEligibility.ts, 71, 1))
+
+declare const abstractInstance: AbstractMethodIneligibility;
+>abstractInstance : Symbol(abstractInstance, Decl(standardMethodDecoratorMethodEligibility.ts, 116, 13))
+>AbstractMethodIneligibility : Symbol(AbstractMethodIneligibility, Decl(standardMethodDecoratorMethodEligibility.ts, 77, 1))
+
+declare const ambientInstance: AmbientMethodIneligibility;
+>ambientInstance : Symbol(ambientInstance, Decl(standardMethodDecoratorMethodEligibility.ts, 117, 13))
+>AmbientMethodIneligibility : Symbol(AmbientMethodIneligibility, Decl(standardMethodDecoratorMethodEligibility.ts, 82, 1))
+
+declare const bodylessInstance: BodylessMethodIneligibility;
+>bodylessInstance : Symbol(bodylessInstance, Decl(standardMethodDecoratorMethodEligibility.ts, 118, 13))
+>BodylessMethodIneligibility : Symbol(BodylessMethodIneligibility, Decl(standardMethodDecoratorMethodEligibility.ts, 87, 1))
+
+const overloadInstance = new OverloadEligibility();
+>overloadInstance : Symbol(overloadInstance, Decl(standardMethodDecoratorMethodEligibility.ts, 119, 5))
+>OverloadEligibility : Symbol(OverloadEligibility, Decl(standardMethodDecoratorMethodEligibility.ts, 92, 1))
+
+const stockInstance = new StockNonMethodDecorators();
+>stockInstance : Symbol(stockInstance, Decl(standardMethodDecoratorMethodEligibility.ts, 120, 5))
+>StockNonMethodDecorators : Symbol(StockNonMethodDecorators, Decl(standardMethodDecoratorMethodEligibility.ts, 103, 1))
+
+export const instanceCallable: ReplacementCallable = eligibleInstance.instanceMethod;
+>instanceCallable : Symbol(instanceCallable, Decl(standardMethodDecoratorMethodEligibility.ts, 122, 12))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorMethodEligibility.ts, 0, 50))
+>eligibleInstance.instanceMethod : Symbol(EligibleMethodForms.instanceMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 38, 34))
+>eligibleInstance : Symbol(eligibleInstance, Decl(standardMethodDecoratorMethodEligibility.ts, 114, 5))
+>instanceMethod : Symbol(EligibleMethodForms.instanceMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 38, 34))
+
+export const staticCallable: ReplacementCallable = EligibleMethodForms.staticMethod;
+>staticCallable : Symbol(staticCallable, Decl(standardMethodDecoratorMethodEligibility.ts, 123, 12))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorMethodEligibility.ts, 0, 50))
+>EligibleMethodForms.staticMethod : Symbol(EligibleMethodForms.staticMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 42, 3))
+>EligibleMethodForms : Symbol(EligibleMethodForms, Decl(standardMethodDecoratorMethodEligibility.ts, 36, 46))
+>staticMethod : Symbol(EligibleMethodForms.staticMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 42, 3))
+
+export const instanceResult: boolean = eligibleInstance.instanceMethod("instance");
+>instanceResult : Symbol(instanceResult, Decl(standardMethodDecoratorMethodEligibility.ts, 124, 12))
+>eligibleInstance.instanceMethod : Symbol(EligibleMethodForms.instanceMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 38, 34))
+>eligibleInstance : Symbol(eligibleInstance, Decl(standardMethodDecoratorMethodEligibility.ts, 114, 5))
+>instanceMethod : Symbol(EligibleMethodForms.instanceMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 38, 34))
+
+export const staticResult: boolean = EligibleMethodForms.staticMethod("static");
+>staticResult : Symbol(staticResult, Decl(standardMethodDecoratorMethodEligibility.ts, 125, 12))
+>EligibleMethodForms.staticMethod : Symbol(EligibleMethodForms.staticMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 42, 3))
+>EligibleMethodForms : Symbol(EligibleMethodForms, Decl(standardMethodDecoratorMethodEligibility.ts, 36, 46))
+>staticMethod : Symbol(EligibleMethodForms.staticMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 42, 3))
+
+export const protectedResult: boolean = protectedInstance.callProtected("protected");
+>protectedResult : Symbol(protectedResult, Decl(standardMethodDecoratorMethodEligibility.ts, 126, 12))
+>protectedInstance.callProtected : Symbol(ProtectedMethodEligibilityProbe.callProtected, Decl(standardMethodDecoratorMethodEligibility.ts, 73, 74))
+>protectedInstance : Symbol(protectedInstance, Decl(standardMethodDecoratorMethodEligibility.ts, 115, 5))
+>callProtected : Symbol(ProtectedMethodEligibilityProbe.callProtected, Decl(standardMethodDecoratorMethodEligibility.ts, 73, 74))
+
+export const privateResult: boolean = eligibleInstance.callPrivate("private");
+>privateResult : Symbol(privateResult, Decl(standardMethodDecoratorMethodEligibility.ts, 127, 12))
+>eligibleInstance.callPrivate : Symbol(EligibleMethodForms.callPrivate, Decl(standardMethodDecoratorMethodEligibility.ts, 62, 3))
+>eligibleInstance : Symbol(eligibleInstance, Decl(standardMethodDecoratorMethodEligibility.ts, 114, 5))
+>callPrivate : Symbol(EligibleMethodForms.callPrivate, Decl(standardMethodDecoratorMethodEligibility.ts, 62, 3))
+
+export const hashPrivateResult: boolean = eligibleInstance.callHashPrivate("#private");
+>hashPrivateResult : Symbol(hashPrivateResult, Decl(standardMethodDecoratorMethodEligibility.ts, 128, 12))
+>eligibleInstance.callHashPrivate : Symbol(EligibleMethodForms.callHashPrivate, Decl(standardMethodDecoratorMethodEligibility.ts, 66, 3))
+>eligibleInstance : Symbol(eligibleInstance, Decl(standardMethodDecoratorMethodEligibility.ts, 114, 5))
+>callHashPrivate : Symbol(EligibleMethodForms.callHashPrivate, Decl(standardMethodDecoratorMethodEligibility.ts, 66, 3))
+
+export const abstractCallable: OriginalCallable = abstractInstance.abstractMethod;
+>abstractCallable : Symbol(abstractCallable, Decl(standardMethodDecoratorMethodEligibility.ts, 129, 12))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorMethodEligibility.ts, 0, 0))
+>abstractInstance.abstractMethod : Symbol(AbstractMethodIneligibility.abstractMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 79, 51))
+>abstractInstance : Symbol(abstractInstance, Decl(standardMethodDecoratorMethodEligibility.ts, 116, 13))
+>abstractMethod : Symbol(AbstractMethodIneligibility.abstractMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 79, 51))
+
+export const ambientCallable: OriginalCallable = ambientInstance.ambientMethod;
+>ambientCallable : Symbol(ambientCallable, Decl(standardMethodDecoratorMethodEligibility.ts, 130, 12))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorMethodEligibility.ts, 0, 0))
+>ambientInstance.ambientMethod : Symbol(AmbientMethodIneligibility.ambientMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 84, 49))
+>ambientInstance : Symbol(ambientInstance, Decl(standardMethodDecoratorMethodEligibility.ts, 117, 13))
+>ambientMethod : Symbol(AmbientMethodIneligibility.ambientMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 84, 49))
+
+export const bodylessCallable: OriginalCallable = bodylessInstance.bodylessMethod;
+>bodylessCallable : Symbol(bodylessCallable, Decl(standardMethodDecoratorMethodEligibility.ts, 131, 12))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorMethodEligibility.ts, 0, 0))
+>bodylessInstance.bodylessMethod : Symbol(BodylessMethodIneligibility.bodylessMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 89, 42))
+>bodylessInstance : Symbol(bodylessInstance, Decl(standardMethodDecoratorMethodEligibility.ts, 118, 13))
+>bodylessMethod : Symbol(BodylessMethodIneligibility.bodylessMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 89, 42))
+
+export const overloadCallable: FinalCallable = overloadInstance.overloadedMethod;
+>overloadCallable : Symbol(overloadCallable, Decl(standardMethodDecoratorMethodEligibility.ts, 132, 12))
+>FinalCallable : Symbol(FinalCallable, Decl(standardMethodDecoratorMethodEligibility.ts, 1, 54))
+>overloadInstance.overloadedMethod : Symbol(OverloadEligibility.overloadedMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 94, 34), Decl(standardMethodDecoratorMethodEligibility.ts, 96, 42), Decl(standardMethodDecoratorMethodEligibility.ts, 97, 42))
+>overloadInstance : Symbol(overloadInstance, Decl(standardMethodDecoratorMethodEligibility.ts, 119, 5))
+>overloadedMethod : Symbol(OverloadEligibility.overloadedMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 94, 34), Decl(standardMethodDecoratorMethodEligibility.ts, 96, 42), Decl(standardMethodDecoratorMethodEligibility.ts, 97, 42))
+
+export const overloadResult: "final" = overloadInstance.overloadedMethod(new Date());
+>overloadResult : Symbol(overloadResult, Decl(standardMethodDecoratorMethodEligibility.ts, 133, 12))
+>overloadInstance.overloadedMethod : Symbol(OverloadEligibility.overloadedMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 94, 34), Decl(standardMethodDecoratorMethodEligibility.ts, 96, 42), Decl(standardMethodDecoratorMethodEligibility.ts, 97, 42))
+>overloadInstance : Symbol(overloadInstance, Decl(standardMethodDecoratorMethodEligibility.ts, 119, 5))
+>overloadedMethod : Symbol(OverloadEligibility.overloadedMethod, Decl(standardMethodDecoratorMethodEligibility.ts, 94, 34), Decl(standardMethodDecoratorMethodEligibility.ts, 96, 42), Decl(standardMethodDecoratorMethodEligibility.ts, 97, 42))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+export const stockField: number = stockInstance.field;
+>stockField : Symbol(stockField, Decl(standardMethodDecoratorMethodEligibility.ts, 134, 12))
+>stockInstance.field : Symbol(StockNonMethodDecorators.field, Decl(standardMethodDecoratorMethodEligibility.ts, 106, 39))
+>stockInstance : Symbol(stockInstance, Decl(standardMethodDecoratorMethodEligibility.ts, 120, 5))
+>field : Symbol(StockNonMethodDecorators.field, Decl(standardMethodDecoratorMethodEligibility.ts, 106, 39))
+
+export const stockAccessor: number = stockInstance.accessorValue;
+>stockAccessor : Symbol(stockAccessor, Decl(standardMethodDecoratorMethodEligibility.ts, 135, 12))
+>stockInstance.accessorValue : Symbol(StockNonMethodDecorators.accessorValue, Decl(standardMethodDecoratorMethodEligibility.ts, 108, 12))
+>stockInstance : Symbol(stockInstance, Decl(standardMethodDecoratorMethodEligibility.ts, 120, 5))
+>accessorValue : Symbol(StockNonMethodDecorators.accessorValue, Decl(standardMethodDecoratorMethodEligibility.ts, 108, 12))
+
