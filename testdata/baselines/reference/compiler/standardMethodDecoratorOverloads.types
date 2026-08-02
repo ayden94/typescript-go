@@ -1,0 +1,341 @@
+//// [tests/cases/compiler/standardMethodDecoratorOverloads.ts] ////
+
+=== standardMethodDecoratorOverloads.ts ===
+interface OriginalOverloads {
+  (value: string): "string";
+>value : string
+
+  (value: number): "number";
+>value : number
+}
+
+type ReplacementCallable = (value: Date) => "replacement";
+>ReplacementCallable : ReplacementCallable
+>value : Date
+
+type FinalCallable = (value: bigint) => "final";
+>FinalCallable : FinalCallable
+>value : bigint
+
+type InvalidResult = { readonly invalid: true };
+>InvalidResult : InvalidResult
+>invalid : true
+>true : true
+
+interface ReplacementOverloads {
+  (value: boolean): "boolean";
+>value : boolean
+
+  (value: RegExp): "regexp";
+>value : RegExp
+
+  readonly kind: "replacement";
+>kind : "replacement"
+}
+
+declare function voidDecorator<This>(
+>voidDecorator : <This>(value: OriginalOverloads, context: ClassMethodDecoratorContext<This, OriginalOverloads>) => void
+
+  value: OriginalOverloads,
+>value : OriginalOverloads
+
+  context: ClassMethodDecoratorContext<This, OriginalOverloads>,
+>context : ClassMethodDecoratorContext<This, OriginalOverloads>
+
+): void;
+
+declare function replacementDecorator<This>(
+>replacementDecorator : <This>(value: OriginalOverloads, context: ClassMethodDecoratorContext<This, OriginalOverloads>) => ReplacementCallable
+
+  value: OriginalOverloads,
+>value : OriginalOverloads
+
+  context: ClassMethodDecoratorContext<This, OriginalOverloads>,
+>context : ClassMethodDecoratorContext<This, OriginalOverloads>
+
+): ReplacementCallable;
+
+declare function overloadedReplacementDecorator<This>(
+>overloadedReplacementDecorator : <This>(value: OriginalOverloads, context: ClassMethodDecoratorContext<This, OriginalOverloads>) => ReplacementOverloads
+
+  value: OriginalOverloads,
+>value : OriginalOverloads
+
+  context: ClassMethodDecoratorContext<This, OriginalOverloads>,
+>context : ClassMethodDecoratorContext<This, OriginalOverloads>
+
+): ReplacementOverloads;
+
+declare function replacementOrVoidDecorator<This>(
+>replacementOrVoidDecorator : <This>(value: OriginalOverloads, context: ClassMethodDecoratorContext<This, OriginalOverloads>) => ReplacementCallable | void
+
+  value: OriginalOverloads,
+>value : OriginalOverloads
+
+  context: ClassMethodDecoratorContext<This, OriginalOverloads>,
+>context : ClassMethodDecoratorContext<This, OriginalOverloads>
+
+): ReplacementCallable | void;
+
+declare function invalidDecorator<This>(
+>invalidDecorator : <This>(value: OriginalOverloads, context: ClassMethodDecoratorContext<This, OriginalOverloads>) => InvalidResult
+
+  value: OriginalOverloads,
+>value : OriginalOverloads
+
+  context: ClassMethodDecoratorContext<This, OriginalOverloads>,
+>context : ClassMethodDecoratorContext<This, OriginalOverloads>
+
+): InvalidResult;
+
+declare function outerAfterRecoveryDecorator<This>(
+>outerAfterRecoveryDecorator : <This>(value: OriginalOverloads, context: ClassMethodDecoratorContext<This, OriginalOverloads>) => FinalCallable
+
+  value: OriginalOverloads,
+>value : OriginalOverloads
+
+  context: ClassMethodDecoratorContext<This, OriginalOverloads>,
+>context : ClassMethodDecoratorContext<This, OriginalOverloads>
+
+): FinalCallable;
+
+function originalImplementation(value: string | number): "string" | "number" {
+>originalImplementation : (value: string | number) => "string" | "number"
+>value : string | number
+
+  return typeof value === "string" ? "string" : "number";
+>typeof value === "string" ? "string" : "number" : "number" | "string"
+>typeof value === "string" : boolean
+>typeof value : "bigint" | "boolean" | "function" | "number" | "object" | "string" | "symbol" | "undefined"
+>value : string | number
+>"string" : "string"
+>"string" : "string"
+>"number" : "number"
+}
+
+export class StandardMethodDecoratorOverloads {
+>StandardMethodDecoratorOverloads : StandardMethodDecoratorOverloads
+
+  voidPreserves(value: string): "string";
+>voidPreserves : { (value: string): "string"; (value: number): "number"; }
+>value : string
+
+  voidPreserves(value: number): "number";
+>voidPreserves : { (value: string): "string"; (value: number): "number"; }
+>value : number
+
+  @voidDecorator
+>voidDecorator : <This>(value: OriginalOverloads, context: ClassMethodDecoratorContext<This, OriginalOverloads>) => void
+
+  voidPreserves(value: string | number): "string" | "number" {
+>voidPreserves : { (value: string): "string"; (value: number): "number"; }
+>value : string | number
+
+    return originalImplementation(value);
+>originalImplementation(value) : "number" | "string"
+>originalImplementation : (value: string | number) => "string" | "number"
+>value : string | number
+  }
+
+  definiteReplacement(value: string): "string";
+>definiteReplacement : ReplacementCallable
+>value : string
+
+  definiteReplacement(value: number): "number";
+>definiteReplacement : ReplacementCallable
+>value : number
+
+  @replacementDecorator
+>replacementDecorator : <This>(value: OriginalOverloads, context: ClassMethodDecoratorContext<This, OriginalOverloads>) => ReplacementCallable
+
+  definiteReplacement(value: string | number): "string" | "number" {
+>definiteReplacement : ReplacementCallable
+>value : string | number
+
+    return originalImplementation(value);
+>originalImplementation(value) : "number" | "string"
+>originalImplementation : (value: string | number) => "string" | "number"
+>value : string | number
+  }
+
+  overloadedReplacement(value: string): "string";
+>overloadedReplacement : ReplacementOverloads
+>value : string
+
+  overloadedReplacement(value: number): "number";
+>overloadedReplacement : ReplacementOverloads
+>value : number
+
+  @overloadedReplacementDecorator
+>overloadedReplacementDecorator : <This>(value: OriginalOverloads, context: ClassMethodDecoratorContext<This, OriginalOverloads>) => ReplacementOverloads
+
+  overloadedReplacement(value: string | number): "string" | "number" {
+>overloadedReplacement : ReplacementOverloads
+>value : string | number
+
+    return originalImplementation(value);
+>originalImplementation(value) : "number" | "string"
+>originalImplementation : (value: string | number) => "string" | "number"
+>value : string | number
+  }
+
+  replacementOrVoid(value: string): "string";
+>replacementOrVoid : ReplacementCallable | { (value: string): "string"; (value: number): "number"; }
+>value : string
+
+  replacementOrVoid(value: number): "number";
+>replacementOrVoid : ReplacementCallable | { (value: string): "string"; (value: number): "number"; }
+>value : number
+
+  @replacementOrVoidDecorator
+>replacementOrVoidDecorator : <This>(value: OriginalOverloads, context: ClassMethodDecoratorContext<This, OriginalOverloads>) => ReplacementCallable | void
+
+  replacementOrVoid(value: string | number): "string" | "number" {
+>replacementOrVoid : ReplacementCallable | { (value: string): "string"; (value: number): "number"; }
+>value : string | number
+
+    return originalImplementation(value);
+>originalImplementation(value) : "number" | "string"
+>originalImplementation : (value: string | number) => "string" | "number"
+>value : string | number
+  }
+
+  invalidRecovers(value: string): "string";
+>invalidRecovers : FinalCallable
+>value : string
+
+  invalidRecovers(value: number): "number";
+>invalidRecovers : FinalCallable
+>value : number
+
+  @outerAfterRecoveryDecorator
+>outerAfterRecoveryDecorator : <This>(value: OriginalOverloads, context: ClassMethodDecoratorContext<This, OriginalOverloads>) => FinalCallable
+
+  @invalidDecorator
+>invalidDecorator : <This>(value: OriginalOverloads, context: ClassMethodDecoratorContext<This, OriginalOverloads>) => InvalidResult
+
+  invalidRecovers(value: string | number): "string" | "number" {
+>invalidRecovers : FinalCallable
+>value : string | number
+
+    return originalImplementation(value);
+>originalImplementation(value) : "number" | "string"
+>originalImplementation : (value: string | number) => "string" | "number"
+>value : string | number
+  }
+
+  @voidDecorator
+>voidDecorator : <This>(value: OriginalOverloads, context: ClassMethodDecoratorContext<This, OriginalOverloads>) => void
+
+  decoratorOnOverload(value: string): "string";
+>decoratorOnOverload : ReplacementCallable
+>value : string
+
+  decoratorOnOverload(value: number): "number";
+>decoratorOnOverload : ReplacementCallable
+>value : number
+
+  @replacementDecorator
+>replacementDecorator : <This>(value: OriginalOverloads, context: ClassMethodDecoratorContext<This, OriginalOverloads>) => ReplacementCallable
+
+  decoratorOnOverload(value: string | number): "string" | "number" {
+>decoratorOnOverload : ReplacementCallable
+>value : string | number
+
+    return originalImplementation(value);
+>originalImplementation(value) : "number" | "string"
+>originalImplementation : (value: string | number) => "string" | "number"
+>value : string | number
+  }
+}
+
+const instance = new StandardMethodDecoratorOverloads();
+>instance : StandardMethodDecoratorOverloads
+>new StandardMethodDecoratorOverloads() : StandardMethodDecoratorOverloads
+>StandardMethodDecoratorOverloads : typeof StandardMethodDecoratorOverloads
+
+export const voidPreserves: OriginalOverloads = instance.voidPreserves;
+>voidPreserves : OriginalOverloads
+>instance.voidPreserves : { (value: string): "string"; (value: number): "number"; }
+>instance : StandardMethodDecoratorOverloads
+>voidPreserves : { (value: string): "string"; (value: number): "number"; }
+
+export const voidStringResult: "string" = instance.voidPreserves("value");
+>voidStringResult : "string"
+>instance.voidPreserves("value") : "string"
+>instance.voidPreserves : { (value: string): "string"; (value: number): "number"; }
+>instance : StandardMethodDecoratorOverloads
+>voidPreserves : { (value: string): "string"; (value: number): "number"; }
+>"value" : "value"
+
+export const voidNumberResult: "number" = instance.voidPreserves(1);
+>voidNumberResult : "number"
+>instance.voidPreserves(1) : "number"
+>instance.voidPreserves : { (value: string): "string"; (value: number): "number"; }
+>instance : StandardMethodDecoratorOverloads
+>voidPreserves : { (value: string): "string"; (value: number): "number"; }
+>1 : 1
+
+export const definiteReplacement: ReplacementCallable = instance.definiteReplacement;
+>definiteReplacement : ReplacementCallable
+>instance.definiteReplacement : ReplacementCallable
+>instance : StandardMethodDecoratorOverloads
+>definiteReplacement : ReplacementCallable
+
+export const definiteReplacementResult: "replacement" = instance.definiteReplacement(new Date());
+>definiteReplacementResult : "replacement"
+>instance.definiteReplacement(new Date()) : "replacement"
+>instance.definiteReplacement : ReplacementCallable
+>instance : StandardMethodDecoratorOverloads
+>definiteReplacement : ReplacementCallable
+>new Date() : Date
+>Date : DateConstructor
+
+export const overloadedReplacement: ReplacementOverloads = instance.overloadedReplacement;
+>overloadedReplacement : ReplacementOverloads
+>instance.overloadedReplacement : ReplacementOverloads
+>instance : StandardMethodDecoratorOverloads
+>overloadedReplacement : ReplacementOverloads
+
+export const overloadedBooleanResult: "boolean" = instance.overloadedReplacement(true);
+>overloadedBooleanResult : "boolean"
+>instance.overloadedReplacement(true) : "boolean"
+>instance.overloadedReplacement : ReplacementOverloads
+>instance : StandardMethodDecoratorOverloads
+>overloadedReplacement : ReplacementOverloads
+>true : true
+
+export const overloadedRegExpResult: "regexp" = instance.overloadedReplacement(/value/);
+>overloadedRegExpResult : "regexp"
+>instance.overloadedReplacement(/value/) : "regexp"
+>instance.overloadedReplacement : ReplacementOverloads
+>instance : StandardMethodDecoratorOverloads
+>overloadedReplacement : ReplacementOverloads
+>/value/ : RegExp
+
+export const overloadedKind: "replacement" = instance.overloadedReplacement.kind;
+>overloadedKind : "replacement"
+>instance.overloadedReplacement.kind : "replacement"
+>instance.overloadedReplacement : ReplacementOverloads
+>instance : StandardMethodDecoratorOverloads
+>overloadedReplacement : ReplacementOverloads
+>kind : "replacement"
+
+export const replacementOrVoid: OriginalOverloads | ReplacementCallable = instance.replacementOrVoid;
+>replacementOrVoid : OriginalOverloads | ReplacementCallable
+>instance.replacementOrVoid : ReplacementCallable | { (value: string): "string"; (value: number): "number"; }
+>instance : StandardMethodDecoratorOverloads
+>replacementOrVoid : ReplacementCallable | { (value: string): "string"; (value: number): "number"; }
+
+export const invalidRecovers: FinalCallable = instance.invalidRecovers;
+>invalidRecovers : FinalCallable
+>instance.invalidRecovers : FinalCallable
+>instance : StandardMethodDecoratorOverloads
+>invalidRecovers : FinalCallable
+
+export const decoratorOnOverload: ReplacementCallable = instance.decoratorOnOverload;
+>decoratorOnOverload : ReplacementCallable
+>instance.decoratorOnOverload : ReplacementCallable
+>instance : StandardMethodDecoratorOverloads
+>decoratorOnOverload : ReplacementCallable
+

@@ -1,0 +1,365 @@
+//// [tests/cases/compiler/standardMethodDecoratorOverloads.ts] ////
+
+=== standardMethodDecoratorOverloads.ts ===
+interface OriginalOverloads {
+>OriginalOverloads : Symbol(OriginalOverloads, Decl(standardMethodDecoratorOverloads.ts, 0, 0))
+
+  (value: string): "string";
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 1, 3))
+
+  (value: number): "number";
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 2, 3))
+}
+
+type ReplacementCallable = (value: Date) => "replacement";
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorOverloads.ts, 3, 1))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 5, 28))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+type FinalCallable = (value: bigint) => "final";
+>FinalCallable : Symbol(FinalCallable, Decl(standardMethodDecoratorOverloads.ts, 5, 58))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 6, 22))
+
+type InvalidResult = { readonly invalid: true };
+>InvalidResult : Symbol(InvalidResult, Decl(standardMethodDecoratorOverloads.ts, 6, 48))
+>invalid : Symbol(invalid, Decl(standardMethodDecoratorOverloads.ts, 7, 22))
+
+interface ReplacementOverloads {
+>ReplacementOverloads : Symbol(ReplacementOverloads, Decl(standardMethodDecoratorOverloads.ts, 7, 48))
+
+  (value: boolean): "boolean";
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 10, 3))
+
+  (value: RegExp): "regexp";
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 11, 3))
+>RegExp : Symbol(RegExp, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es2015.core.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --), Decl(lib.es2018.regexp.d.ts, --, --) ... and 2 more)
+
+  readonly kind: "replacement";
+>kind : Symbol(ReplacementOverloads.kind, Decl(standardMethodDecoratorOverloads.ts, 11, 28))
+}
+
+declare function voidDecorator<This>(
+>voidDecorator : Symbol(voidDecorator, Decl(standardMethodDecoratorOverloads.ts, 13, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorOverloads.ts, 15, 31))
+
+  value: OriginalOverloads,
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 15, 37))
+>OriginalOverloads : Symbol(OriginalOverloads, Decl(standardMethodDecoratorOverloads.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalOverloads>,
+>context : Symbol(context, Decl(standardMethodDecoratorOverloads.ts, 16, 27))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorOverloads.ts, 15, 31))
+>OriginalOverloads : Symbol(OriginalOverloads, Decl(standardMethodDecoratorOverloads.ts, 0, 0))
+
+): void;
+
+declare function replacementDecorator<This>(
+>replacementDecorator : Symbol(replacementDecorator, Decl(standardMethodDecoratorOverloads.ts, 18, 8))
+>This : Symbol(This, Decl(standardMethodDecoratorOverloads.ts, 20, 38))
+
+  value: OriginalOverloads,
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 20, 44))
+>OriginalOverloads : Symbol(OriginalOverloads, Decl(standardMethodDecoratorOverloads.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalOverloads>,
+>context : Symbol(context, Decl(standardMethodDecoratorOverloads.ts, 21, 27))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorOverloads.ts, 20, 38))
+>OriginalOverloads : Symbol(OriginalOverloads, Decl(standardMethodDecoratorOverloads.ts, 0, 0))
+
+): ReplacementCallable;
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorOverloads.ts, 3, 1))
+
+declare function overloadedReplacementDecorator<This>(
+>overloadedReplacementDecorator : Symbol(overloadedReplacementDecorator, Decl(standardMethodDecoratorOverloads.ts, 23, 23))
+>This : Symbol(This, Decl(standardMethodDecoratorOverloads.ts, 25, 48))
+
+  value: OriginalOverloads,
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 25, 54))
+>OriginalOverloads : Symbol(OriginalOverloads, Decl(standardMethodDecoratorOverloads.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalOverloads>,
+>context : Symbol(context, Decl(standardMethodDecoratorOverloads.ts, 26, 27))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorOverloads.ts, 25, 48))
+>OriginalOverloads : Symbol(OriginalOverloads, Decl(standardMethodDecoratorOverloads.ts, 0, 0))
+
+): ReplacementOverloads;
+>ReplacementOverloads : Symbol(ReplacementOverloads, Decl(standardMethodDecoratorOverloads.ts, 7, 48))
+
+declare function replacementOrVoidDecorator<This>(
+>replacementOrVoidDecorator : Symbol(replacementOrVoidDecorator, Decl(standardMethodDecoratorOverloads.ts, 28, 24))
+>This : Symbol(This, Decl(standardMethodDecoratorOverloads.ts, 30, 44))
+
+  value: OriginalOverloads,
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 30, 50))
+>OriginalOverloads : Symbol(OriginalOverloads, Decl(standardMethodDecoratorOverloads.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalOverloads>,
+>context : Symbol(context, Decl(standardMethodDecoratorOverloads.ts, 31, 27))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorOverloads.ts, 30, 44))
+>OriginalOverloads : Symbol(OriginalOverloads, Decl(standardMethodDecoratorOverloads.ts, 0, 0))
+
+): ReplacementCallable | void;
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorOverloads.ts, 3, 1))
+
+declare function invalidDecorator<This>(
+>invalidDecorator : Symbol(invalidDecorator, Decl(standardMethodDecoratorOverloads.ts, 33, 30))
+>This : Symbol(This, Decl(standardMethodDecoratorOverloads.ts, 35, 34))
+
+  value: OriginalOverloads,
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 35, 40))
+>OriginalOverloads : Symbol(OriginalOverloads, Decl(standardMethodDecoratorOverloads.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalOverloads>,
+>context : Symbol(context, Decl(standardMethodDecoratorOverloads.ts, 36, 27))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorOverloads.ts, 35, 34))
+>OriginalOverloads : Symbol(OriginalOverloads, Decl(standardMethodDecoratorOverloads.ts, 0, 0))
+
+): InvalidResult;
+>InvalidResult : Symbol(InvalidResult, Decl(standardMethodDecoratorOverloads.ts, 6, 48))
+
+declare function outerAfterRecoveryDecorator<This>(
+>outerAfterRecoveryDecorator : Symbol(outerAfterRecoveryDecorator, Decl(standardMethodDecoratorOverloads.ts, 38, 17))
+>This : Symbol(This, Decl(standardMethodDecoratorOverloads.ts, 40, 45))
+
+  value: OriginalOverloads,
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 40, 51))
+>OriginalOverloads : Symbol(OriginalOverloads, Decl(standardMethodDecoratorOverloads.ts, 0, 0))
+
+  context: ClassMethodDecoratorContext<This, OriginalOverloads>,
+>context : Symbol(context, Decl(standardMethodDecoratorOverloads.ts, 41, 27))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorOverloads.ts, 40, 45))
+>OriginalOverloads : Symbol(OriginalOverloads, Decl(standardMethodDecoratorOverloads.ts, 0, 0))
+
+): FinalCallable;
+>FinalCallable : Symbol(FinalCallable, Decl(standardMethodDecoratorOverloads.ts, 5, 58))
+
+function originalImplementation(value: string | number): "string" | "number" {
+>originalImplementation : Symbol(originalImplementation, Decl(standardMethodDecoratorOverloads.ts, 43, 17))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 45, 32))
+
+  return typeof value === "string" ? "string" : "number";
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 45, 32))
+}
+
+export class StandardMethodDecoratorOverloads {
+>StandardMethodDecoratorOverloads : Symbol(StandardMethodDecoratorOverloads, Decl(standardMethodDecoratorOverloads.ts, 47, 1))
+
+  voidPreserves(value: string): "string";
+>voidPreserves : Symbol(StandardMethodDecoratorOverloads.voidPreserves, Decl(standardMethodDecoratorOverloads.ts, 49, 47), Decl(standardMethodDecoratorOverloads.ts, 50, 41), Decl(standardMethodDecoratorOverloads.ts, 51, 41))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 50, 16))
+
+  voidPreserves(value: number): "number";
+>voidPreserves : Symbol(StandardMethodDecoratorOverloads.voidPreserves, Decl(standardMethodDecoratorOverloads.ts, 49, 47), Decl(standardMethodDecoratorOverloads.ts, 50, 41), Decl(standardMethodDecoratorOverloads.ts, 51, 41))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 51, 16))
+
+  @voidDecorator
+>voidDecorator : Symbol(voidDecorator, Decl(standardMethodDecoratorOverloads.ts, 13, 1))
+
+  voidPreserves(value: string | number): "string" | "number" {
+>voidPreserves : Symbol(StandardMethodDecoratorOverloads.voidPreserves, Decl(standardMethodDecoratorOverloads.ts, 49, 47), Decl(standardMethodDecoratorOverloads.ts, 50, 41), Decl(standardMethodDecoratorOverloads.ts, 51, 41))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 53, 16))
+
+    return originalImplementation(value);
+>originalImplementation : Symbol(originalImplementation, Decl(standardMethodDecoratorOverloads.ts, 43, 17))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 53, 16))
+  }
+
+  definiteReplacement(value: string): "string";
+>definiteReplacement : Symbol(StandardMethodDecoratorOverloads.definiteReplacement, Decl(standardMethodDecoratorOverloads.ts, 55, 3), Decl(standardMethodDecoratorOverloads.ts, 57, 47), Decl(standardMethodDecoratorOverloads.ts, 58, 47))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 57, 22))
+
+  definiteReplacement(value: number): "number";
+>definiteReplacement : Symbol(StandardMethodDecoratorOverloads.definiteReplacement, Decl(standardMethodDecoratorOverloads.ts, 55, 3), Decl(standardMethodDecoratorOverloads.ts, 57, 47), Decl(standardMethodDecoratorOverloads.ts, 58, 47))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 58, 22))
+
+  @replacementDecorator
+>replacementDecorator : Symbol(replacementDecorator, Decl(standardMethodDecoratorOverloads.ts, 18, 8))
+
+  definiteReplacement(value: string | number): "string" | "number" {
+>definiteReplacement : Symbol(StandardMethodDecoratorOverloads.definiteReplacement, Decl(standardMethodDecoratorOverloads.ts, 55, 3), Decl(standardMethodDecoratorOverloads.ts, 57, 47), Decl(standardMethodDecoratorOverloads.ts, 58, 47))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 60, 22))
+
+    return originalImplementation(value);
+>originalImplementation : Symbol(originalImplementation, Decl(standardMethodDecoratorOverloads.ts, 43, 17))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 60, 22))
+  }
+
+  overloadedReplacement(value: string): "string";
+>overloadedReplacement : Symbol(StandardMethodDecoratorOverloads.overloadedReplacement, Decl(standardMethodDecoratorOverloads.ts, 62, 3), Decl(standardMethodDecoratorOverloads.ts, 64, 49), Decl(standardMethodDecoratorOverloads.ts, 65, 49))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 64, 24))
+
+  overloadedReplacement(value: number): "number";
+>overloadedReplacement : Symbol(StandardMethodDecoratorOverloads.overloadedReplacement, Decl(standardMethodDecoratorOverloads.ts, 62, 3), Decl(standardMethodDecoratorOverloads.ts, 64, 49), Decl(standardMethodDecoratorOverloads.ts, 65, 49))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 65, 24))
+
+  @overloadedReplacementDecorator
+>overloadedReplacementDecorator : Symbol(overloadedReplacementDecorator, Decl(standardMethodDecoratorOverloads.ts, 23, 23))
+
+  overloadedReplacement(value: string | number): "string" | "number" {
+>overloadedReplacement : Symbol(StandardMethodDecoratorOverloads.overloadedReplacement, Decl(standardMethodDecoratorOverloads.ts, 62, 3), Decl(standardMethodDecoratorOverloads.ts, 64, 49), Decl(standardMethodDecoratorOverloads.ts, 65, 49))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 67, 24))
+
+    return originalImplementation(value);
+>originalImplementation : Symbol(originalImplementation, Decl(standardMethodDecoratorOverloads.ts, 43, 17))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 67, 24))
+  }
+
+  replacementOrVoid(value: string): "string";
+>replacementOrVoid : Symbol(StandardMethodDecoratorOverloads.replacementOrVoid, Decl(standardMethodDecoratorOverloads.ts, 69, 3), Decl(standardMethodDecoratorOverloads.ts, 71, 45), Decl(standardMethodDecoratorOverloads.ts, 72, 45))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 71, 20))
+
+  replacementOrVoid(value: number): "number";
+>replacementOrVoid : Symbol(StandardMethodDecoratorOverloads.replacementOrVoid, Decl(standardMethodDecoratorOverloads.ts, 69, 3), Decl(standardMethodDecoratorOverloads.ts, 71, 45), Decl(standardMethodDecoratorOverloads.ts, 72, 45))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 72, 20))
+
+  @replacementOrVoidDecorator
+>replacementOrVoidDecorator : Symbol(replacementOrVoidDecorator, Decl(standardMethodDecoratorOverloads.ts, 28, 24))
+
+  replacementOrVoid(value: string | number): "string" | "number" {
+>replacementOrVoid : Symbol(StandardMethodDecoratorOverloads.replacementOrVoid, Decl(standardMethodDecoratorOverloads.ts, 69, 3), Decl(standardMethodDecoratorOverloads.ts, 71, 45), Decl(standardMethodDecoratorOverloads.ts, 72, 45))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 74, 20))
+
+    return originalImplementation(value);
+>originalImplementation : Symbol(originalImplementation, Decl(standardMethodDecoratorOverloads.ts, 43, 17))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 74, 20))
+  }
+
+  invalidRecovers(value: string): "string";
+>invalidRecovers : Symbol(StandardMethodDecoratorOverloads.invalidRecovers, Decl(standardMethodDecoratorOverloads.ts, 76, 3), Decl(standardMethodDecoratorOverloads.ts, 78, 43), Decl(standardMethodDecoratorOverloads.ts, 79, 43))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 78, 18))
+
+  invalidRecovers(value: number): "number";
+>invalidRecovers : Symbol(StandardMethodDecoratorOverloads.invalidRecovers, Decl(standardMethodDecoratorOverloads.ts, 76, 3), Decl(standardMethodDecoratorOverloads.ts, 78, 43), Decl(standardMethodDecoratorOverloads.ts, 79, 43))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 79, 18))
+
+  @outerAfterRecoveryDecorator
+>outerAfterRecoveryDecorator : Symbol(outerAfterRecoveryDecorator, Decl(standardMethodDecoratorOverloads.ts, 38, 17))
+
+  @invalidDecorator
+>invalidDecorator : Symbol(invalidDecorator, Decl(standardMethodDecoratorOverloads.ts, 33, 30))
+
+  invalidRecovers(value: string | number): "string" | "number" {
+>invalidRecovers : Symbol(StandardMethodDecoratorOverloads.invalidRecovers, Decl(standardMethodDecoratorOverloads.ts, 76, 3), Decl(standardMethodDecoratorOverloads.ts, 78, 43), Decl(standardMethodDecoratorOverloads.ts, 79, 43))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 82, 18))
+
+    return originalImplementation(value);
+>originalImplementation : Symbol(originalImplementation, Decl(standardMethodDecoratorOverloads.ts, 43, 17))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 82, 18))
+  }
+
+  @voidDecorator
+>voidDecorator : Symbol(voidDecorator, Decl(standardMethodDecoratorOverloads.ts, 13, 1))
+
+  decoratorOnOverload(value: string): "string";
+>decoratorOnOverload : Symbol(StandardMethodDecoratorOverloads.decoratorOnOverload, Decl(standardMethodDecoratorOverloads.ts, 84, 3), Decl(standardMethodDecoratorOverloads.ts, 87, 47), Decl(standardMethodDecoratorOverloads.ts, 88, 47))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 87, 22))
+
+  decoratorOnOverload(value: number): "number";
+>decoratorOnOverload : Symbol(StandardMethodDecoratorOverloads.decoratorOnOverload, Decl(standardMethodDecoratorOverloads.ts, 84, 3), Decl(standardMethodDecoratorOverloads.ts, 87, 47), Decl(standardMethodDecoratorOverloads.ts, 88, 47))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 88, 22))
+
+  @replacementDecorator
+>replacementDecorator : Symbol(replacementDecorator, Decl(standardMethodDecoratorOverloads.ts, 18, 8))
+
+  decoratorOnOverload(value: string | number): "string" | "number" {
+>decoratorOnOverload : Symbol(StandardMethodDecoratorOverloads.decoratorOnOverload, Decl(standardMethodDecoratorOverloads.ts, 84, 3), Decl(standardMethodDecoratorOverloads.ts, 87, 47), Decl(standardMethodDecoratorOverloads.ts, 88, 47))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 90, 22))
+
+    return originalImplementation(value);
+>originalImplementation : Symbol(originalImplementation, Decl(standardMethodDecoratorOverloads.ts, 43, 17))
+>value : Symbol(value, Decl(standardMethodDecoratorOverloads.ts, 90, 22))
+  }
+}
+
+const instance = new StandardMethodDecoratorOverloads();
+>instance : Symbol(instance, Decl(standardMethodDecoratorOverloads.ts, 95, 5))
+>StandardMethodDecoratorOverloads : Symbol(StandardMethodDecoratorOverloads, Decl(standardMethodDecoratorOverloads.ts, 47, 1))
+
+export const voidPreserves: OriginalOverloads = instance.voidPreserves;
+>voidPreserves : Symbol(voidPreserves, Decl(standardMethodDecoratorOverloads.ts, 97, 12))
+>OriginalOverloads : Symbol(OriginalOverloads, Decl(standardMethodDecoratorOverloads.ts, 0, 0))
+>instance.voidPreserves : Symbol(StandardMethodDecoratorOverloads.voidPreserves, Decl(standardMethodDecoratorOverloads.ts, 49, 47), Decl(standardMethodDecoratorOverloads.ts, 50, 41), Decl(standardMethodDecoratorOverloads.ts, 51, 41))
+>instance : Symbol(instance, Decl(standardMethodDecoratorOverloads.ts, 95, 5))
+>voidPreserves : Symbol(StandardMethodDecoratorOverloads.voidPreserves, Decl(standardMethodDecoratorOverloads.ts, 49, 47), Decl(standardMethodDecoratorOverloads.ts, 50, 41), Decl(standardMethodDecoratorOverloads.ts, 51, 41))
+
+export const voidStringResult: "string" = instance.voidPreserves("value");
+>voidStringResult : Symbol(voidStringResult, Decl(standardMethodDecoratorOverloads.ts, 98, 12))
+>instance.voidPreserves : Symbol(StandardMethodDecoratorOverloads.voidPreserves, Decl(standardMethodDecoratorOverloads.ts, 49, 47), Decl(standardMethodDecoratorOverloads.ts, 50, 41), Decl(standardMethodDecoratorOverloads.ts, 51, 41))
+>instance : Symbol(instance, Decl(standardMethodDecoratorOverloads.ts, 95, 5))
+>voidPreserves : Symbol(StandardMethodDecoratorOverloads.voidPreserves, Decl(standardMethodDecoratorOverloads.ts, 49, 47), Decl(standardMethodDecoratorOverloads.ts, 50, 41), Decl(standardMethodDecoratorOverloads.ts, 51, 41))
+
+export const voidNumberResult: "number" = instance.voidPreserves(1);
+>voidNumberResult : Symbol(voidNumberResult, Decl(standardMethodDecoratorOverloads.ts, 99, 12))
+>instance.voidPreserves : Symbol(StandardMethodDecoratorOverloads.voidPreserves, Decl(standardMethodDecoratorOverloads.ts, 49, 47), Decl(standardMethodDecoratorOverloads.ts, 50, 41), Decl(standardMethodDecoratorOverloads.ts, 51, 41))
+>instance : Symbol(instance, Decl(standardMethodDecoratorOverloads.ts, 95, 5))
+>voidPreserves : Symbol(StandardMethodDecoratorOverloads.voidPreserves, Decl(standardMethodDecoratorOverloads.ts, 49, 47), Decl(standardMethodDecoratorOverloads.ts, 50, 41), Decl(standardMethodDecoratorOverloads.ts, 51, 41))
+
+export const definiteReplacement: ReplacementCallable = instance.definiteReplacement;
+>definiteReplacement : Symbol(definiteReplacement, Decl(standardMethodDecoratorOverloads.ts, 100, 12))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorOverloads.ts, 3, 1))
+>instance.definiteReplacement : Symbol(StandardMethodDecoratorOverloads.definiteReplacement, Decl(standardMethodDecoratorOverloads.ts, 55, 3), Decl(standardMethodDecoratorOverloads.ts, 57, 47), Decl(standardMethodDecoratorOverloads.ts, 58, 47))
+>instance : Symbol(instance, Decl(standardMethodDecoratorOverloads.ts, 95, 5))
+>definiteReplacement : Symbol(StandardMethodDecoratorOverloads.definiteReplacement, Decl(standardMethodDecoratorOverloads.ts, 55, 3), Decl(standardMethodDecoratorOverloads.ts, 57, 47), Decl(standardMethodDecoratorOverloads.ts, 58, 47))
+
+export const definiteReplacementResult: "replacement" = instance.definiteReplacement(new Date());
+>definiteReplacementResult : Symbol(definiteReplacementResult, Decl(standardMethodDecoratorOverloads.ts, 101, 12))
+>instance.definiteReplacement : Symbol(StandardMethodDecoratorOverloads.definiteReplacement, Decl(standardMethodDecoratorOverloads.ts, 55, 3), Decl(standardMethodDecoratorOverloads.ts, 57, 47), Decl(standardMethodDecoratorOverloads.ts, 58, 47))
+>instance : Symbol(instance, Decl(standardMethodDecoratorOverloads.ts, 95, 5))
+>definiteReplacement : Symbol(StandardMethodDecoratorOverloads.definiteReplacement, Decl(standardMethodDecoratorOverloads.ts, 55, 3), Decl(standardMethodDecoratorOverloads.ts, 57, 47), Decl(standardMethodDecoratorOverloads.ts, 58, 47))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+
+export const overloadedReplacement: ReplacementOverloads = instance.overloadedReplacement;
+>overloadedReplacement : Symbol(overloadedReplacement, Decl(standardMethodDecoratorOverloads.ts, 102, 12))
+>ReplacementOverloads : Symbol(ReplacementOverloads, Decl(standardMethodDecoratorOverloads.ts, 7, 48))
+>instance.overloadedReplacement : Symbol(StandardMethodDecoratorOverloads.overloadedReplacement, Decl(standardMethodDecoratorOverloads.ts, 62, 3), Decl(standardMethodDecoratorOverloads.ts, 64, 49), Decl(standardMethodDecoratorOverloads.ts, 65, 49))
+>instance : Symbol(instance, Decl(standardMethodDecoratorOverloads.ts, 95, 5))
+>overloadedReplacement : Symbol(StandardMethodDecoratorOverloads.overloadedReplacement, Decl(standardMethodDecoratorOverloads.ts, 62, 3), Decl(standardMethodDecoratorOverloads.ts, 64, 49), Decl(standardMethodDecoratorOverloads.ts, 65, 49))
+
+export const overloadedBooleanResult: "boolean" = instance.overloadedReplacement(true);
+>overloadedBooleanResult : Symbol(overloadedBooleanResult, Decl(standardMethodDecoratorOverloads.ts, 103, 12))
+>instance.overloadedReplacement : Symbol(StandardMethodDecoratorOverloads.overloadedReplacement, Decl(standardMethodDecoratorOverloads.ts, 62, 3), Decl(standardMethodDecoratorOverloads.ts, 64, 49), Decl(standardMethodDecoratorOverloads.ts, 65, 49))
+>instance : Symbol(instance, Decl(standardMethodDecoratorOverloads.ts, 95, 5))
+>overloadedReplacement : Symbol(StandardMethodDecoratorOverloads.overloadedReplacement, Decl(standardMethodDecoratorOverloads.ts, 62, 3), Decl(standardMethodDecoratorOverloads.ts, 64, 49), Decl(standardMethodDecoratorOverloads.ts, 65, 49))
+
+export const overloadedRegExpResult: "regexp" = instance.overloadedReplacement(/value/);
+>overloadedRegExpResult : Symbol(overloadedRegExpResult, Decl(standardMethodDecoratorOverloads.ts, 104, 12))
+>instance.overloadedReplacement : Symbol(StandardMethodDecoratorOverloads.overloadedReplacement, Decl(standardMethodDecoratorOverloads.ts, 62, 3), Decl(standardMethodDecoratorOverloads.ts, 64, 49), Decl(standardMethodDecoratorOverloads.ts, 65, 49))
+>instance : Symbol(instance, Decl(standardMethodDecoratorOverloads.ts, 95, 5))
+>overloadedReplacement : Symbol(StandardMethodDecoratorOverloads.overloadedReplacement, Decl(standardMethodDecoratorOverloads.ts, 62, 3), Decl(standardMethodDecoratorOverloads.ts, 64, 49), Decl(standardMethodDecoratorOverloads.ts, 65, 49))
+
+export const overloadedKind: "replacement" = instance.overloadedReplacement.kind;
+>overloadedKind : Symbol(overloadedKind, Decl(standardMethodDecoratorOverloads.ts, 105, 12))
+>instance.overloadedReplacement.kind : Symbol(ReplacementOverloads.kind, Decl(standardMethodDecoratorOverloads.ts, 11, 28))
+>instance.overloadedReplacement : Symbol(StandardMethodDecoratorOverloads.overloadedReplacement, Decl(standardMethodDecoratorOverloads.ts, 62, 3), Decl(standardMethodDecoratorOverloads.ts, 64, 49), Decl(standardMethodDecoratorOverloads.ts, 65, 49))
+>instance : Symbol(instance, Decl(standardMethodDecoratorOverloads.ts, 95, 5))
+>overloadedReplacement : Symbol(StandardMethodDecoratorOverloads.overloadedReplacement, Decl(standardMethodDecoratorOverloads.ts, 62, 3), Decl(standardMethodDecoratorOverloads.ts, 64, 49), Decl(standardMethodDecoratorOverloads.ts, 65, 49))
+>kind : Symbol(ReplacementOverloads.kind, Decl(standardMethodDecoratorOverloads.ts, 11, 28))
+
+export const replacementOrVoid: OriginalOverloads | ReplacementCallable = instance.replacementOrVoid;
+>replacementOrVoid : Symbol(replacementOrVoid, Decl(standardMethodDecoratorOverloads.ts, 106, 12))
+>OriginalOverloads : Symbol(OriginalOverloads, Decl(standardMethodDecoratorOverloads.ts, 0, 0))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorOverloads.ts, 3, 1))
+>instance.replacementOrVoid : Symbol(StandardMethodDecoratorOverloads.replacementOrVoid, Decl(standardMethodDecoratorOverloads.ts, 69, 3), Decl(standardMethodDecoratorOverloads.ts, 71, 45), Decl(standardMethodDecoratorOverloads.ts, 72, 45))
+>instance : Symbol(instance, Decl(standardMethodDecoratorOverloads.ts, 95, 5))
+>replacementOrVoid : Symbol(StandardMethodDecoratorOverloads.replacementOrVoid, Decl(standardMethodDecoratorOverloads.ts, 69, 3), Decl(standardMethodDecoratorOverloads.ts, 71, 45), Decl(standardMethodDecoratorOverloads.ts, 72, 45))
+
+export const invalidRecovers: FinalCallable = instance.invalidRecovers;
+>invalidRecovers : Symbol(invalidRecovers, Decl(standardMethodDecoratorOverloads.ts, 107, 12))
+>FinalCallable : Symbol(FinalCallable, Decl(standardMethodDecoratorOverloads.ts, 5, 58))
+>instance.invalidRecovers : Symbol(StandardMethodDecoratorOverloads.invalidRecovers, Decl(standardMethodDecoratorOverloads.ts, 76, 3), Decl(standardMethodDecoratorOverloads.ts, 78, 43), Decl(standardMethodDecoratorOverloads.ts, 79, 43))
+>instance : Symbol(instance, Decl(standardMethodDecoratorOverloads.ts, 95, 5))
+>invalidRecovers : Symbol(StandardMethodDecoratorOverloads.invalidRecovers, Decl(standardMethodDecoratorOverloads.ts, 76, 3), Decl(standardMethodDecoratorOverloads.ts, 78, 43), Decl(standardMethodDecoratorOverloads.ts, 79, 43))
+
+export const decoratorOnOverload: ReplacementCallable = instance.decoratorOnOverload;
+>decoratorOnOverload : Symbol(decoratorOnOverload, Decl(standardMethodDecoratorOverloads.ts, 108, 12))
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorOverloads.ts, 3, 1))
+>instance.decoratorOnOverload : Symbol(StandardMethodDecoratorOverloads.decoratorOnOverload, Decl(standardMethodDecoratorOverloads.ts, 84, 3), Decl(standardMethodDecoratorOverloads.ts, 87, 47), Decl(standardMethodDecoratorOverloads.ts, 88, 47))
+>instance : Symbol(instance, Decl(standardMethodDecoratorOverloads.ts, 95, 5))
+>decoratorOnOverload : Symbol(StandardMethodDecoratorOverloads.decoratorOnOverload, Decl(standardMethodDecoratorOverloads.ts, 84, 3), Decl(standardMethodDecoratorOverloads.ts, 87, 47), Decl(standardMethodDecoratorOverloads.ts, 88, 47))
+
