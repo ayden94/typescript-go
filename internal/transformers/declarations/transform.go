@@ -599,7 +599,7 @@ func (tx *DeclarationTransformer) visitDeclarationSubtree(input *ast.Node) *ast.
 	}
 
 	// Elide implementation signatures from overload sets
-	if ast.IsFunctionLike(input) && tx.resolver.IsImplementationOfOverload(input) {
+	if ast.IsFunctionLike(input) && !ast.IsMethodDeclaration(input) && tx.resolver.IsImplementationOfOverload(input) {
 		return nil
 	}
 
@@ -1110,10 +1110,15 @@ func (tx *DeclarationTransformer) transformMethodDeclaration(input *ast.MethodDe
 	} else if ast.IsPrivateIdentifier(input.Name()) {
 		return nil
 	} else {
-		if decoratedMember := tx.resolver.CreateDecoratedMethodDeclaration(tx.EmitContext(), input.AsNode(), tx.enclosingDeclaration, declarationEmitNodeBuilderFlags, declarationEmitInternalNodeBuilderFlags, tx.tracker); decoratedMember != nil {
+		decoratedResult := tx.resolver.CreateDecoratedMethodDeclaration(tx.EmitContext(), input.AsNode(), tx.enclosingDeclaration, declarationEmitNodeBuilderFlags, declarationEmitInternalNodeBuilderFlags, tx.tracker)
+		if decoratedResult.Handled {
+			decoratedMember := decoratedResult.Node
+			if decoratedMember == nil {
+				return nil
+			}
 			if ast.IsMethodDeclaration(decoratedMember) {
 				decorated := decoratedMember.AsMethodDeclaration()
-				return tx.Factory().UpdateMethodDeclaration(
+				result := tx.Factory().UpdateMethodDeclaration(
 					input,
 					tx.ensureModifiers(input.AsNode()),
 					nil,
@@ -1125,6 +1130,10 @@ func (tx *DeclarationTransformer) transformMethodDeclaration(input *ast.MethodDe
 					nil,
 					nil,
 				)
+				if ast.IsInJSFile(input.AsNode()) && ast.IsCheckJSEnabledForFile(ast.GetSourceFileOfNode(input.AsNode()), tx.compilerOptions) {
+					tx.removeAllComments(result)
+				}
+				return result
 			}
 			if ast.IsPropertyDeclaration(decoratedMember) {
 				result := tx.Factory().NewPropertyDeclaration(
@@ -1135,8 +1144,14 @@ func (tx *DeclarationTransformer) transformMethodDeclaration(input *ast.MethodDe
 					nil,
 				)
 				tx.preserveJsDoc(result, input.AsNode())
+				if ast.IsInJSFile(input.AsNode()) && ast.IsCheckJSEnabledForFile(ast.GetSourceFileOfNode(input.AsNode()), tx.compilerOptions) {
+					tx.removeAllComments(result)
+				}
 				return result
 			}
+		}
+		if tx.resolver.IsImplementationOfOverload(input.AsNode()) {
+			return nil
 		}
 		return tx.Factory().UpdateMethodDeclaration(
 			input,

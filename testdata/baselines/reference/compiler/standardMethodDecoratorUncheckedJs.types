@@ -1,0 +1,53 @@
+//// [tests/cases/compiler/standardMethodDecoratorUncheckedJs.ts] ////
+
+=== /standardMethodDecoratorUncheckedJs.js ===
+/** @typedef {(value: number) => number} OriginalCallable */
+/** @typedef {(value: string) => boolean} ReplacementCallable */
+
+/** @type {ReplacementCallable} */
+const replacementCallable = value => value.length > 0;
+>replacementCallable : ReplacementCallable
+>value => value.length > 0 : (value: string) => boolean
+>value : string
+>value.length > 0 : boolean
+>value.length : number
+>value : string
+>length : number
+>0 : 0
+
+/**
+ * @template This
+ * @param {OriginalCallable} value
+ * @param {ClassMethodDecoratorContext<This, OriginalCallable>} context
+ * @returns {ReplacementCallable}
+ */
+function replaceMethod(value, context) {
+>replaceMethod : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+>value : OriginalCallable
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+    return replacementCallable;
+>replacementCallable : ReplacementCallable
+}
+
+export class UncheckedDocumentedMethods {
+>UncheckedDocumentedMethods : UncheckedDocumentedMethods
+
+    /**
+     * Keeps its unchecked JavaScript declaration shape.
+     * @deprecated Use replacement instead.
+     * @param {number} value
+     * @returns {number}
+     */
+    @replaceMethod
+>replaceMethod : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+    unchanged(value) {
+>unchanged : (value: number) => number
+>value : number
+
+        return value;
+>value : number
+    }
+}
+

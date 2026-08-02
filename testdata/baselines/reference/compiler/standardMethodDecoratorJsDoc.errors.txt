@@ -1,0 +1,176 @@
+/standardMethodDecoratorJsDoc.js(121,6): error TS1270: Decorator function return type '{ invalid: boolean; }' is not assignable to type 'void | ((value: number) => number)'.
+
+
+==== /types.d.ts (0 errors) ====
+    export type OriginalCallable = (value: number) => number;
+    export type ReplacementCallable = (value: string) => boolean;
+    
+==== /standardMethodDecoratorJsDoc.js (1 errors) ====
+    /** @typedef {import("./types.js").OriginalCallable} OriginalCallable */
+    /** @typedef {import("./types.js").ReplacementCallable} ReplacementCallable */
+    
+    /** @type {ReplacementCallable} */
+    const replacementCallable = value => value.length > 0;
+    
+    /**
+     * @param {string} value
+     * @returns {boolean}
+     */
+    function taggedReplacement(value) {
+        return value.length > 0;
+    }
+    
+    /** @type {"tagged"} */
+    taggedReplacement.tag = "tagged";
+    
+    /**
+     * @template This
+     * @param {OriginalCallable} value
+     * @param {ClassMethodDecoratorContext<This, OriginalCallable>} context
+     * @returns {ReplacementCallable}
+     */
+    function replaceMethod(value, context) {
+        return replacementCallable;
+    }
+    
+    /**
+     * @template This
+     * @param {OriginalCallable} value
+     * @param {ClassMethodDecoratorContext<This, OriginalCallable>} context
+     * @returns {undefined}
+     */
+    function preserveMethod(value, context) {
+        return undefined;
+    }
+    
+    /**
+     * @template This
+     * @param {OriginalCallable} value
+     * @param {ClassMethodDecoratorContext<This, OriginalCallable>} context
+     * @returns {ReplacementCallable | undefined}
+     */
+    function replaceMethodConditionally(value, context) {
+        return context.name === "replaceConditionally" ? replacementCallable : undefined;
+    }
+    
+    /**
+     * @template This
+     * @param {OriginalCallable} value
+     * @param {ClassMethodDecoratorContext<This, OriginalCallable>} context
+     * @returns {typeof taggedReplacement}
+     */
+    function addCallableFacet(value, context) {
+        return taggedReplacement;
+    }
+    
+    /**
+     * @template This
+     * @param {OriginalCallable} value
+     * @param {ClassMethodDecoratorContext<This, OriginalCallable>} context
+     * @returns {{ invalid: boolean }}
+     */
+    function returnInvalidObject(value, context) {
+        return { invalid: true };
+    }
+    
+    /**
+     * @template This
+     * @template Value
+     * @param {(value: Value) => Value} value
+     * @param {ClassMethodDecoratorContext<This, (value: Value) => Value>} context
+     * @returns {(values: ReadonlyArray<Value>) => Value | undefined}
+     */
+    function replaceGenericMethod(value, context) {
+        return values => values[0];
+    }
+    
+    export class DeclarationForm {
+        /**
+         * @param {number} value
+         * @returns {number}
+         */
+        @replaceMethod
+        replace(value) {
+            return value;
+        }
+    
+        /**
+         * @param {number} value
+         * @returns {number}
+         */
+        @preserveMethod
+        preserve(value) {
+            return value;
+        }
+    
+        /**
+         * @param {number} value
+         * @returns {number}
+         */
+        @replaceMethodConditionally
+        replaceConditionally(value) {
+            return value;
+        }
+    
+        /**
+         * @param {number} value
+         * @returns {number}
+         */
+        @addCallableFacet
+        callableFacet(value) {
+            return value;
+        }
+    
+        /**
+         * @param {number} value
+         * @returns {number}
+         */
+        @replaceMethod
+        @returnInvalidObject
+         ~~~~~~~~~~~~~~~~~~~
+!!! error TS1270: Decorator function return type '{ invalid: boolean; }' is not assignable to type 'void | ((value: number) => number)'.
+        invalidRecovery(value) {
+            return value;
+        }
+    }
+    
+    export const ExpressionForm = class {
+        /**
+         * @param {number} value
+         * @returns {number}
+         */
+        @replaceMethod
+        replace(value) {
+            return value;
+        }
+    };
+    
+    /** @template Item */
+    export class GenericBox {
+        /**
+         * @param {Item} value
+         * @returns {Item}
+         */
+        @replaceGenericMethod
+        replace(value) {
+            return value;
+        }
+    }
+    
+    export const declarationForm = new DeclarationForm();
+    export const replacementResult = declarationForm.replace("value");
+    export const preservedResult = declarationForm.preserve(1);
+    export const conditionalMethod = declarationForm.replaceConditionally;
+    export const callableFacetResult = declarationForm.callableFacet("value");
+    export const callableFacetTag = declarationForm.callableFacet.tag;
+    export const invalidRecoveryResult = declarationForm.invalidRecovery("value");
+    export const expressionResult = new ExpressionForm().replace("value");
+    
+    /** @type {GenericBox<string>} */
+    export const stringBox = new GenericBox();
+    export const stringResult = stringBox.replace(["value"]);
+    
+    /** @type {GenericBox<Date>} */
+    export const dateBox = new GenericBox();
+    export const dateResult = dateBox.replace([new Date()]);
+    

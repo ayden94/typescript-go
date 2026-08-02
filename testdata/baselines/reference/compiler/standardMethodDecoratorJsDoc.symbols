@@ -1,0 +1,331 @@
+//// [tests/cases/compiler/standardMethodDecoratorJsDoc.ts] ////
+
+=== /types.d.ts ===
+export type OriginalCallable = (value: number) => number;
+>OriginalCallable : Symbol(OriginalCallable, Decl(types.d.ts, 0, 0))
+>value : Symbol(value, Decl(types.d.ts, 0, 32))
+
+export type ReplacementCallable = (value: string) => boolean;
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(types.d.ts, 0, 57))
+>value : Symbol(value, Decl(types.d.ts, 1, 35))
+
+=== /standardMethodDecoratorJsDoc.js ===
+/** @typedef {import("./types.js").OriginalCallable} OriginalCallable */
+/** @typedef {import("./types.js").ReplacementCallable} ReplacementCallable */
+
+/** @type {ReplacementCallable} */
+const replacementCallable = value => value.length > 0;
+>replacementCallable : Symbol(replacementCallable, Decl(standardMethodDecoratorJsDoc.js, 4, 5))
+>value : Symbol(value, Decl(standardMethodDecoratorJsDoc.js, 4, 27))
+>value.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorJsDoc.js, 4, 27))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+
+/**
+ * @param {string} value
+ * @returns {boolean}
+ */
+function taggedReplacement(value) {
+>taggedReplacement : Symbol(taggedReplacement, Decl(standardMethodDecoratorJsDoc.js, 4, 54))
+>value : Symbol(value, Decl(standardMethodDecoratorJsDoc.js, 10, 27))
+
+    return value.length > 0;
+>value.length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+>value : Symbol(value, Decl(standardMethodDecoratorJsDoc.js, 10, 27))
+>length : Symbol(String.length, Decl(lib.es5.d.ts, --, --))
+}
+
+/** @type {"tagged"} */
+taggedReplacement.tag = "tagged";
+>taggedReplacement.tag : Symbol(taggedReplacement.tag, Decl(standardMethodDecoratorJsDoc.js, 12, 1))
+>taggedReplacement : Symbol(taggedReplacement, Decl(standardMethodDecoratorJsDoc.js, 4, 54))
+>tag : Symbol(taggedReplacement.tag, Decl(standardMethodDecoratorJsDoc.js, 12, 1))
+
+/**
+ * @template This
+ * @param {OriginalCallable} value
+ * @param {ClassMethodDecoratorContext<This, OriginalCallable>} context
+ * @returns {ReplacementCallable}
+ */
+function replaceMethod(value, context) {
+>replaceMethod : Symbol(replaceMethod, Decl(standardMethodDecoratorJsDoc.js, 15, 33))
+>value : Symbol(value, Decl(standardMethodDecoratorJsDoc.js, 23, 23))
+>context : Symbol(context, Decl(standardMethodDecoratorJsDoc.js, 23, 29))
+
+    return replacementCallable;
+>replacementCallable : Symbol(replacementCallable, Decl(standardMethodDecoratorJsDoc.js, 4, 5))
+}
+
+/**
+ * @template This
+ * @param {OriginalCallable} value
+ * @param {ClassMethodDecoratorContext<This, OriginalCallable>} context
+ * @returns {undefined}
+ */
+function preserveMethod(value, context) {
+>preserveMethod : Symbol(preserveMethod, Decl(standardMethodDecoratorJsDoc.js, 25, 1))
+>value : Symbol(value, Decl(standardMethodDecoratorJsDoc.js, 33, 24))
+>context : Symbol(context, Decl(standardMethodDecoratorJsDoc.js, 33, 30))
+
+    return undefined;
+>undefined : Symbol(undefined)
+}
+
+/**
+ * @template This
+ * @param {OriginalCallable} value
+ * @param {ClassMethodDecoratorContext<This, OriginalCallable>} context
+ * @returns {ReplacementCallable | undefined}
+ */
+function replaceMethodConditionally(value, context) {
+>replaceMethodConditionally : Symbol(replaceMethodConditionally, Decl(standardMethodDecoratorJsDoc.js, 35, 1))
+>value : Symbol(value, Decl(standardMethodDecoratorJsDoc.js, 43, 36))
+>context : Symbol(context, Decl(standardMethodDecoratorJsDoc.js, 43, 42))
+
+    return context.name === "replaceConditionally" ? replacementCallable : undefined;
+>context.name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>context : Symbol(context, Decl(standardMethodDecoratorJsDoc.js, 43, 42))
+>name : Symbol(ClassMethodDecoratorContext.name, Decl(lib.decorators.d.ts, --, --))
+>replacementCallable : Symbol(replacementCallable, Decl(standardMethodDecoratorJsDoc.js, 4, 5))
+>undefined : Symbol(undefined)
+}
+
+/**
+ * @template This
+ * @param {OriginalCallable} value
+ * @param {ClassMethodDecoratorContext<This, OriginalCallable>} context
+ * @returns {typeof taggedReplacement}
+ */
+function addCallableFacet(value, context) {
+>addCallableFacet : Symbol(addCallableFacet, Decl(standardMethodDecoratorJsDoc.js, 45, 1))
+>value : Symbol(value, Decl(standardMethodDecoratorJsDoc.js, 53, 26))
+>context : Symbol(context, Decl(standardMethodDecoratorJsDoc.js, 53, 32))
+
+    return taggedReplacement;
+>taggedReplacement : Symbol(taggedReplacement, Decl(standardMethodDecoratorJsDoc.js, 4, 54))
+}
+
+/**
+ * @template This
+ * @param {OriginalCallable} value
+ * @param {ClassMethodDecoratorContext<This, OriginalCallable>} context
+ * @returns {{ invalid: boolean }}
+ */
+function returnInvalidObject(value, context) {
+>returnInvalidObject : Symbol(returnInvalidObject, Decl(standardMethodDecoratorJsDoc.js, 55, 1))
+>value : Symbol(value, Decl(standardMethodDecoratorJsDoc.js, 63, 29))
+>context : Symbol(context, Decl(standardMethodDecoratorJsDoc.js, 63, 35))
+
+    return { invalid: true };
+>invalid : Symbol(invalid, Decl(standardMethodDecoratorJsDoc.js, 64, 12))
+}
+
+/**
+ * @template This
+ * @template Value
+ * @param {(value: Value) => Value} value
+ * @param {ClassMethodDecoratorContext<This, (value: Value) => Value>} context
+ * @returns {(values: ReadonlyArray<Value>) => Value | undefined}
+ */
+function replaceGenericMethod(value, context) {
+>replaceGenericMethod : Symbol(replaceGenericMethod, Decl(standardMethodDecoratorJsDoc.js, 65, 1))
+>value : Symbol(value, Decl(standardMethodDecoratorJsDoc.js, 74, 30))
+>context : Symbol(context, Decl(standardMethodDecoratorJsDoc.js, 74, 36))
+
+    return values => values[0];
+>values : Symbol(values, Decl(standardMethodDecoratorJsDoc.js, 75, 10))
+>values : Symbol(values, Decl(standardMethodDecoratorJsDoc.js, 75, 10))
+}
+
+export class DeclarationForm {
+>DeclarationForm : Symbol(DeclarationForm, Decl(standardMethodDecoratorJsDoc.js, 76, 1))
+
+    /**
+     * @param {number} value
+     * @returns {number}
+     */
+    @replaceMethod
+>replaceMethod : Symbol(replaceMethod, Decl(standardMethodDecoratorJsDoc.js, 15, 33))
+
+    replace(value) {
+>replace : Symbol(DeclarationForm.replace, Decl(standardMethodDecoratorJsDoc.js, 78, 30))
+>value : Symbol(value, Decl(standardMethodDecoratorJsDoc.js, 84, 12))
+
+        return value;
+>value : Symbol(value, Decl(standardMethodDecoratorJsDoc.js, 84, 12))
+    }
+
+    /**
+     * @param {number} value
+     * @returns {number}
+     */
+    @preserveMethod
+>preserveMethod : Symbol(preserveMethod, Decl(standardMethodDecoratorJsDoc.js, 25, 1))
+
+    preserve(value) {
+>preserve : Symbol(DeclarationForm.preserve, Decl(standardMethodDecoratorJsDoc.js, 86, 5))
+>value : Symbol(value, Decl(standardMethodDecoratorJsDoc.js, 93, 13))
+
+        return value;
+>value : Symbol(value, Decl(standardMethodDecoratorJsDoc.js, 93, 13))
+    }
+
+    /**
+     * @param {number} value
+     * @returns {number}
+     */
+    @replaceMethodConditionally
+>replaceMethodConditionally : Symbol(replaceMethodConditionally, Decl(standardMethodDecoratorJsDoc.js, 35, 1))
+
+    replaceConditionally(value) {
+>replaceConditionally : Symbol(DeclarationForm.replaceConditionally, Decl(standardMethodDecoratorJsDoc.js, 95, 5))
+>value : Symbol(value, Decl(standardMethodDecoratorJsDoc.js, 102, 25))
+
+        return value;
+>value : Symbol(value, Decl(standardMethodDecoratorJsDoc.js, 102, 25))
+    }
+
+    /**
+     * @param {number} value
+     * @returns {number}
+     */
+    @addCallableFacet
+>addCallableFacet : Symbol(addCallableFacet, Decl(standardMethodDecoratorJsDoc.js, 45, 1))
+
+    callableFacet(value) {
+>callableFacet : Symbol(DeclarationForm.callableFacet, Decl(standardMethodDecoratorJsDoc.js, 104, 5))
+>value : Symbol(value, Decl(standardMethodDecoratorJsDoc.js, 111, 18))
+
+        return value;
+>value : Symbol(value, Decl(standardMethodDecoratorJsDoc.js, 111, 18))
+    }
+
+    /**
+     * @param {number} value
+     * @returns {number}
+     */
+    @replaceMethod
+>replaceMethod : Symbol(replaceMethod, Decl(standardMethodDecoratorJsDoc.js, 15, 33))
+
+    @returnInvalidObject
+>returnInvalidObject : Symbol(returnInvalidObject, Decl(standardMethodDecoratorJsDoc.js, 55, 1))
+
+    invalidRecovery(value) {
+>invalidRecovery : Symbol(DeclarationForm.invalidRecovery, Decl(standardMethodDecoratorJsDoc.js, 113, 5))
+>value : Symbol(value, Decl(standardMethodDecoratorJsDoc.js, 121, 20))
+
+        return value;
+>value : Symbol(value, Decl(standardMethodDecoratorJsDoc.js, 121, 20))
+    }
+}
+
+export const ExpressionForm = class {
+>ExpressionForm : Symbol(ExpressionForm, Decl(standardMethodDecoratorJsDoc.js, 126, 12))
+
+    /**
+     * @param {number} value
+     * @returns {number}
+     */
+    @replaceMethod
+>replaceMethod : Symbol(replaceMethod, Decl(standardMethodDecoratorJsDoc.js, 15, 33))
+
+    replace(value) {
+>replace : Symbol(ExpressionForm.replace, Decl(standardMethodDecoratorJsDoc.js, 126, 37))
+>value : Symbol(value, Decl(standardMethodDecoratorJsDoc.js, 132, 12))
+
+        return value;
+>value : Symbol(value, Decl(standardMethodDecoratorJsDoc.js, 132, 12))
+    }
+};
+
+/** @template Item */
+export class GenericBox {
+>GenericBox : Symbol(GenericBox, Decl(standardMethodDecoratorJsDoc.js, 135, 2))
+
+    /**
+     * @param {Item} value
+     * @returns {Item}
+     */
+    @replaceGenericMethod
+>replaceGenericMethod : Symbol(replaceGenericMethod, Decl(standardMethodDecoratorJsDoc.js, 65, 1))
+
+    replace(value) {
+>replace : Symbol(GenericBox.replace, Decl(standardMethodDecoratorJsDoc.js, 138, 25))
+>value : Symbol(value, Decl(standardMethodDecoratorJsDoc.js, 144, 12))
+
+        return value;
+>value : Symbol(value, Decl(standardMethodDecoratorJsDoc.js, 144, 12))
+    }
+}
+
+export const declarationForm = new DeclarationForm();
+>declarationForm : Symbol(declarationForm, Decl(standardMethodDecoratorJsDoc.js, 149, 12))
+>DeclarationForm : Symbol(DeclarationForm, Decl(standardMethodDecoratorJsDoc.js, 76, 1))
+
+export const replacementResult = declarationForm.replace("value");
+>replacementResult : Symbol(replacementResult, Decl(standardMethodDecoratorJsDoc.js, 150, 12))
+>declarationForm.replace : Symbol(DeclarationForm.replace, Decl(standardMethodDecoratorJsDoc.js, 78, 30))
+>declarationForm : Symbol(declarationForm, Decl(standardMethodDecoratorJsDoc.js, 149, 12))
+>replace : Symbol(DeclarationForm.replace, Decl(standardMethodDecoratorJsDoc.js, 78, 30))
+
+export const preservedResult = declarationForm.preserve(1);
+>preservedResult : Symbol(preservedResult, Decl(standardMethodDecoratorJsDoc.js, 151, 12))
+>declarationForm.preserve : Symbol(DeclarationForm.preserve, Decl(standardMethodDecoratorJsDoc.js, 86, 5))
+>declarationForm : Symbol(declarationForm, Decl(standardMethodDecoratorJsDoc.js, 149, 12))
+>preserve : Symbol(DeclarationForm.preserve, Decl(standardMethodDecoratorJsDoc.js, 86, 5))
+
+export const conditionalMethod = declarationForm.replaceConditionally;
+>conditionalMethod : Symbol(conditionalMethod, Decl(standardMethodDecoratorJsDoc.js, 152, 12))
+>declarationForm.replaceConditionally : Symbol(DeclarationForm.replaceConditionally, Decl(standardMethodDecoratorJsDoc.js, 95, 5))
+>declarationForm : Symbol(declarationForm, Decl(standardMethodDecoratorJsDoc.js, 149, 12))
+>replaceConditionally : Symbol(DeclarationForm.replaceConditionally, Decl(standardMethodDecoratorJsDoc.js, 95, 5))
+
+export const callableFacetResult = declarationForm.callableFacet("value");
+>callableFacetResult : Symbol(callableFacetResult, Decl(standardMethodDecoratorJsDoc.js, 153, 12))
+>declarationForm.callableFacet : Symbol(DeclarationForm.callableFacet, Decl(standardMethodDecoratorJsDoc.js, 104, 5))
+>declarationForm : Symbol(declarationForm, Decl(standardMethodDecoratorJsDoc.js, 149, 12))
+>callableFacet : Symbol(DeclarationForm.callableFacet, Decl(standardMethodDecoratorJsDoc.js, 104, 5))
+
+export const callableFacetTag = declarationForm.callableFacet.tag;
+>callableFacetTag : Symbol(callableFacetTag, Decl(standardMethodDecoratorJsDoc.js, 154, 12))
+>declarationForm.callableFacet.tag : Symbol(taggedReplacement.tag, Decl(standardMethodDecoratorJsDoc.js, 12, 1))
+>declarationForm.callableFacet : Symbol(DeclarationForm.callableFacet, Decl(standardMethodDecoratorJsDoc.js, 104, 5))
+>declarationForm : Symbol(declarationForm, Decl(standardMethodDecoratorJsDoc.js, 149, 12))
+>callableFacet : Symbol(DeclarationForm.callableFacet, Decl(standardMethodDecoratorJsDoc.js, 104, 5))
+>tag : Symbol(taggedReplacement.tag, Decl(standardMethodDecoratorJsDoc.js, 12, 1))
+
+export const invalidRecoveryResult = declarationForm.invalidRecovery("value");
+>invalidRecoveryResult : Symbol(invalidRecoveryResult, Decl(standardMethodDecoratorJsDoc.js, 155, 12))
+>declarationForm.invalidRecovery : Symbol(DeclarationForm.invalidRecovery, Decl(standardMethodDecoratorJsDoc.js, 113, 5))
+>declarationForm : Symbol(declarationForm, Decl(standardMethodDecoratorJsDoc.js, 149, 12))
+>invalidRecovery : Symbol(DeclarationForm.invalidRecovery, Decl(standardMethodDecoratorJsDoc.js, 113, 5))
+
+export const expressionResult = new ExpressionForm().replace("value");
+>expressionResult : Symbol(expressionResult, Decl(standardMethodDecoratorJsDoc.js, 156, 12))
+>new ExpressionForm().replace : Symbol(ExpressionForm.replace, Decl(standardMethodDecoratorJsDoc.js, 126, 37))
+>ExpressionForm : Symbol(ExpressionForm, Decl(standardMethodDecoratorJsDoc.js, 126, 12))
+>replace : Symbol(ExpressionForm.replace, Decl(standardMethodDecoratorJsDoc.js, 126, 37))
+
+/** @type {GenericBox<string>} */
+export const stringBox = new GenericBox();
+>stringBox : Symbol(stringBox, Decl(standardMethodDecoratorJsDoc.js, 159, 12))
+>GenericBox : Symbol(GenericBox, Decl(standardMethodDecoratorJsDoc.js, 135, 2))
+
+export const stringResult = stringBox.replace(["value"]);
+>stringResult : Symbol(stringResult, Decl(standardMethodDecoratorJsDoc.js, 160, 12))
+>stringBox.replace : Symbol(GenericBox.replace, Decl(standardMethodDecoratorJsDoc.js, 138, 25))
+>stringBox : Symbol(stringBox, Decl(standardMethodDecoratorJsDoc.js, 159, 12))
+>replace : Symbol(GenericBox.replace, Decl(standardMethodDecoratorJsDoc.js, 138, 25))
+
+/** @type {GenericBox<Date>} */
+export const dateBox = new GenericBox();
+>dateBox : Symbol(dateBox, Decl(standardMethodDecoratorJsDoc.js, 163, 12))
+>GenericBox : Symbol(GenericBox, Decl(standardMethodDecoratorJsDoc.js, 135, 2))
+
+export const dateResult = dateBox.replace([new Date()]);
+>dateResult : Symbol(dateResult, Decl(standardMethodDecoratorJsDoc.js, 164, 12))
+>dateBox.replace : Symbol(GenericBox.replace, Decl(standardMethodDecoratorJsDoc.js, 138, 25))
+>dateBox : Symbol(dateBox, Decl(standardMethodDecoratorJsDoc.js, 163, 12))
+>replace : Symbol(GenericBox.replace, Decl(standardMethodDecoratorJsDoc.js, 138, 25))
+>Date : Symbol(Date, Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.es5.d.ts, --, --), Decl(lib.scripthost.d.ts, --, --), Decl(lib.es2015.symbol.wellknown.d.ts, --, --) ... and 1 more)
+

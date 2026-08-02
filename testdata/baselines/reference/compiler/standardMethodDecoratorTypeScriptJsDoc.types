@@ -1,0 +1,87 @@
+//// [tests/cases/compiler/standardMethodDecoratorTypeScriptJsDoc.ts] ////
+
+=== standardMethodDecoratorTypeScriptJsDoc.ts ===
+type OriginalCallable = (value: number) => number;
+>OriginalCallable : OriginalCallable
+>value : number
+
+type ReplacementCallable = (value: string) => boolean;
+>ReplacementCallable : ReplacementCallable
+>value : string
+
+interface FacetedCallable {
+    (value: string): boolean;
+>value : string
+
+    readonly tag: "faceted";
+>tag : "faceted"
+}
+
+declare function replaceMethod<This>(
+>replaceMethod : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+    value: OriginalCallable,
+>value : OriginalCallable
+
+    context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): ReplacementCallable;
+
+declare function addFacet<This>(
+>addFacet : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => FacetedCallable
+
+    value: OriginalCallable,
+>value : OriginalCallable
+
+    context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : ClassMethodDecoratorContext<This, OriginalCallable>
+
+): FacetedCallable;
+
+export class DocumentedMethods {
+>DocumentedMethods : DocumentedMethods
+
+    /**
+     * Uses the replacement callable after decoration.
+     * @deprecated Use changedReplacement instead.
+     */
+    @replaceMethod
+>replaceMethod : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+    changed(value: number): number {
+>changed : ReplacementCallable
+>value : number
+
+        return value;
+>value : number
+    }
+
+    /**
+     * Emits as a property because decoration adds a callable facet.
+     * @deprecated Use propertyReplacement instead.
+     */
+    @addFacet
+>addFacet : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => FacetedCallable
+
+    propertyShaped(value: number): number {
+>propertyShaped : FacetedCallable
+>value : number
+
+        return value;
+>value : number
+    }
+
+    /**
+     * Keeps the original callable without decoration.
+     * @deprecated Use unchangedReplacement instead.
+     */
+    unchanged(value: number): number {
+>unchanged : (value: number) => number
+>value : number
+
+        return value;
+>value : number
+    }
+}
+

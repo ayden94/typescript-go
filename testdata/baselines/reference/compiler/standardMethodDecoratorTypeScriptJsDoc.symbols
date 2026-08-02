@@ -1,0 +1,101 @@
+//// [tests/cases/compiler/standardMethodDecoratorTypeScriptJsDoc.ts] ////
+
+=== standardMethodDecoratorTypeScriptJsDoc.ts ===
+type OriginalCallable = (value: number) => number;
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 0, 0))
+>value : Symbol(value, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 0, 25))
+
+type ReplacementCallable = (value: string) => boolean;
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 0, 50))
+>value : Symbol(value, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 1, 28))
+
+interface FacetedCallable {
+>FacetedCallable : Symbol(FacetedCallable, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 1, 54))
+
+    (value: string): boolean;
+>value : Symbol(value, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 4, 5))
+
+    readonly tag: "faceted";
+>tag : Symbol(FacetedCallable.tag, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 4, 29))
+}
+
+declare function replaceMethod<This>(
+>replaceMethod : Symbol(replaceMethod, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 6, 1))
+>This : Symbol(This, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 8, 31))
+
+    value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 8, 37))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 0, 0))
+
+    context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 9, 28))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 8, 31))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 0, 0))
+
+): ReplacementCallable;
+>ReplacementCallable : Symbol(ReplacementCallable, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 0, 50))
+
+declare function addFacet<This>(
+>addFacet : Symbol(addFacet, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 11, 23))
+>This : Symbol(This, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 13, 26))
+
+    value: OriginalCallable,
+>value : Symbol(value, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 13, 32))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 0, 0))
+
+    context: ClassMethodDecoratorContext<This, OriginalCallable>,
+>context : Symbol(context, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 14, 28))
+>ClassMethodDecoratorContext : Symbol(ClassMethodDecoratorContext, Decl(lib.decorators.d.ts, --, --))
+>This : Symbol(This, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 13, 26))
+>OriginalCallable : Symbol(OriginalCallable, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 0, 0))
+
+): FacetedCallable;
+>FacetedCallable : Symbol(FacetedCallable, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 1, 54))
+
+export class DocumentedMethods {
+>DocumentedMethods : Symbol(DocumentedMethods, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 16, 19))
+
+    /**
+     * Uses the replacement callable after decoration.
+     * @deprecated Use changedReplacement instead.
+     */
+    @replaceMethod
+>replaceMethod : Symbol(replaceMethod, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 6, 1))
+
+    changed(value: number): number {
+>changed : Symbol(DocumentedMethods.changed, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 18, 32))
+>value : Symbol(value, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 24, 12))
+
+        return value;
+>value : Symbol(value, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 24, 12))
+    }
+
+    /**
+     * Emits as a property because decoration adds a callable facet.
+     * @deprecated Use propertyReplacement instead.
+     */
+    @addFacet
+>addFacet : Symbol(addFacet, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 11, 23))
+
+    propertyShaped(value: number): number {
+>propertyShaped : Symbol(DocumentedMethods.propertyShaped, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 26, 5))
+>value : Symbol(value, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 33, 19))
+
+        return value;
+>value : Symbol(value, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 33, 19))
+    }
+
+    /**
+     * Keeps the original callable without decoration.
+     * @deprecated Use unchangedReplacement instead.
+     */
+    unchanged(value: number): number {
+>unchanged : Symbol(DocumentedMethods.unchanged, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 35, 5))
+>value : Symbol(value, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 41, 14))
+
+        return value;
+>value : Symbol(value, Decl(standardMethodDecoratorTypeScriptJsDoc.ts, 41, 14))
+    }
+}
+

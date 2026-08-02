@@ -1,0 +1,367 @@
+//// [tests/cases/compiler/standardMethodDecoratorJsDoc.ts] ////
+
+=== /types.d.ts ===
+export type OriginalCallable = (value: number) => number;
+>OriginalCallable : OriginalCallable
+>value : number
+
+export type ReplacementCallable = (value: string) => boolean;
+>ReplacementCallable : ReplacementCallable
+>value : string
+
+=== /standardMethodDecoratorJsDoc.js ===
+/** @typedef {import("./types.js").OriginalCallable} OriginalCallable */
+/** @typedef {import("./types.js").ReplacementCallable} ReplacementCallable */
+
+/** @type {ReplacementCallable} */
+const replacementCallable = value => value.length > 0;
+>replacementCallable : import("./types.js").ReplacementCallable
+>value => value.length > 0 : (value: string) => boolean
+>value : string
+>value.length > 0 : boolean
+>value.length : number
+>value : string
+>length : number
+>0 : 0
+
+/**
+ * @param {string} value
+ * @returns {boolean}
+ */
+function taggedReplacement(value) {
+>taggedReplacement : { (value: string): boolean; tag: "tagged"; }
+>value : string
+
+    return value.length > 0;
+>value.length > 0 : boolean
+>value.length : number
+>value : string
+>length : number
+>0 : 0
+}
+
+/** @type {"tagged"} */
+taggedReplacement.tag = "tagged";
+>taggedReplacement.tag = "tagged" : "tagged"
+>taggedReplacement.tag : "tagged"
+>taggedReplacement : { (value: string): boolean; tag: "tagged"; }
+>tag : "tagged"
+>"tagged" : "tagged"
+
+/**
+ * @template This
+ * @param {OriginalCallable} value
+ * @param {ClassMethodDecoratorContext<This, OriginalCallable>} context
+ * @returns {ReplacementCallable}
+ */
+function replaceMethod(value, context) {
+>replaceMethod : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+>value : import("./types.js").OriginalCallable
+>context : ClassMethodDecoratorContext<This, import("./types.js").OriginalCallable>
+
+    return replacementCallable;
+>replacementCallable : import("./types.js").ReplacementCallable
+}
+
+/**
+ * @template This
+ * @param {OriginalCallable} value
+ * @param {ClassMethodDecoratorContext<This, OriginalCallable>} context
+ * @returns {undefined}
+ */
+function preserveMethod(value, context) {
+>preserveMethod : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => undefined
+>value : import("./types.js").OriginalCallable
+>context : ClassMethodDecoratorContext<This, import("./types.js").OriginalCallable>
+
+    return undefined;
+>undefined : undefined
+}
+
+/**
+ * @template This
+ * @param {OriginalCallable} value
+ * @param {ClassMethodDecoratorContext<This, OriginalCallable>} context
+ * @returns {ReplacementCallable | undefined}
+ */
+function replaceMethodConditionally(value, context) {
+>replaceMethodConditionally : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable | undefined
+>value : import("./types.js").OriginalCallable
+>context : ClassMethodDecoratorContext<This, import("./types.js").OriginalCallable>
+
+    return context.name === "replaceConditionally" ? replacementCallable : undefined;
+>context.name === "replaceConditionally" ? replacementCallable : undefined : import("./types.js").ReplacementCallable | undefined
+>context.name === "replaceConditionally" : boolean
+>context.name : string | symbol
+>context : ClassMethodDecoratorContext<This, import("./types.js").OriginalCallable>
+>name : string | symbol
+>"replaceConditionally" : "replaceConditionally"
+>replacementCallable : import("./types.js").ReplacementCallable
+>undefined : undefined
+}
+
+/**
+ * @template This
+ * @param {OriginalCallable} value
+ * @param {ClassMethodDecoratorContext<This, OriginalCallable>} context
+ * @returns {typeof taggedReplacement}
+ */
+function addCallableFacet(value, context) {
+>addCallableFacet : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => typeof taggedReplacement
+>value : import("./types.js").OriginalCallable
+>context : ClassMethodDecoratorContext<This, import("./types.js").OriginalCallable>
+
+    return taggedReplacement;
+>taggedReplacement : { (value: string): boolean; tag: "tagged"; }
+}
+
+/**
+ * @template This
+ * @param {OriginalCallable} value
+ * @param {ClassMethodDecoratorContext<This, OriginalCallable>} context
+ * @returns {{ invalid: boolean }}
+ */
+function returnInvalidObject(value, context) {
+>returnInvalidObject : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => { invalid: boolean; }
+>value : import("./types.js").OriginalCallable
+>context : ClassMethodDecoratorContext<This, import("./types.js").OriginalCallable>
+
+    return { invalid: true };
+>{ invalid: true } : { invalid: true; }
+>invalid : true
+>true : true
+}
+
+/**
+ * @template This
+ * @template Value
+ * @param {(value: Value) => Value} value
+ * @param {ClassMethodDecoratorContext<This, (value: Value) => Value>} context
+ * @returns {(values: ReadonlyArray<Value>) => Value | undefined}
+ */
+function replaceGenericMethod(value, context) {
+>replaceGenericMethod : <This, Value>(value: (value: Value) => Value, context: ClassMethodDecoratorContext<This, (value: Value) => Value>) => (values: ReadonlyArray<Value>) => Value | undefined
+>value : (value: Value) => Value
+>context : ClassMethodDecoratorContext<This, (value: Value) => Value>
+
+    return values => values[0];
+>values => values[0] : (values: readonly Value[]) => Value
+>values : readonly Value[]
+>values[0] : Value
+>values : readonly Value[]
+>0 : 0
+}
+
+export class DeclarationForm {
+>DeclarationForm : DeclarationForm
+
+    /**
+     * @param {number} value
+     * @returns {number}
+     */
+    @replaceMethod
+>replaceMethod : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+    replace(value) {
+>replace : import("./types.js").ReplacementCallable
+>value : number
+
+        return value;
+>value : number
+    }
+
+    /**
+     * @param {number} value
+     * @returns {number}
+     */
+    @preserveMethod
+>preserveMethod : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => undefined
+
+    preserve(value) {
+>preserve : (value: number) => number
+>value : number
+
+        return value;
+>value : number
+    }
+
+    /**
+     * @param {number} value
+     * @returns {number}
+     */
+    @replaceMethodConditionally
+>replaceMethodConditionally : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable | undefined
+
+    replaceConditionally(value) {
+>replaceConditionally : import("./types.js").ReplacementCallable | ((value: number) => number)
+>value : number
+
+        return value;
+>value : number
+    }
+
+    /**
+     * @param {number} value
+     * @returns {number}
+     */
+    @addCallableFacet
+>addCallableFacet : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => typeof taggedReplacement
+
+    callableFacet(value) {
+>callableFacet : { (value: string): boolean; tag: "tagged"; }
+>value : number
+
+        return value;
+>value : number
+    }
+
+    /**
+     * @param {number} value
+     * @returns {number}
+     */
+    @replaceMethod
+>replaceMethod : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+    @returnInvalidObject
+>returnInvalidObject : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => { invalid: boolean; }
+
+    invalidRecovery(value) {
+>invalidRecovery : import("./types.js").ReplacementCallable
+>value : number
+
+        return value;
+>value : number
+    }
+}
+
+export const ExpressionForm = class {
+>ExpressionForm : typeof ExpressionForm
+>class {    /**     * @param {number} value     * @returns {number}     */    @replaceMethod    replace(value) {        return value;    }} : typeof ExpressionForm
+
+    /**
+     * @param {number} value
+     * @returns {number}
+     */
+    @replaceMethod
+>replaceMethod : <This>(value: OriginalCallable, context: ClassMethodDecoratorContext<This, OriginalCallable>) => ReplacementCallable
+
+    replace(value) {
+>replace : import("./types.js").ReplacementCallable
+>value : number
+
+        return value;
+>value : number
+    }
+};
+
+/** @template Item */
+export class GenericBox {
+>GenericBox : GenericBox<Item>
+
+    /**
+     * @param {Item} value
+     * @returns {Item}
+     */
+    @replaceGenericMethod
+>replaceGenericMethod : <This, Value>(value: (value: Value) => Value, context: ClassMethodDecoratorContext<This, (value: Value) => Value>) => (values: ReadonlyArray<Value>) => Value | undefined
+
+    replace(value) {
+>replace : (values: readonly Item[]) => Item | undefined
+>value : Item
+
+        return value;
+>value : Item
+    }
+}
+
+export const declarationForm = new DeclarationForm();
+>declarationForm : DeclarationForm
+>new DeclarationForm() : DeclarationForm
+>DeclarationForm : typeof DeclarationForm
+
+export const replacementResult = declarationForm.replace("value");
+>replacementResult : boolean
+>declarationForm.replace("value") : boolean
+>declarationForm.replace : import("./types.js").ReplacementCallable
+>declarationForm : DeclarationForm
+>replace : import("./types.js").ReplacementCallable
+>"value" : "value"
+
+export const preservedResult = declarationForm.preserve(1);
+>preservedResult : number
+>declarationForm.preserve(1) : number
+>declarationForm.preserve : (value: number) => number
+>declarationForm : DeclarationForm
+>preserve : (value: number) => number
+>1 : 1
+
+export const conditionalMethod = declarationForm.replaceConditionally;
+>conditionalMethod : import("./types.js").ReplacementCallable | ((value: number) => number)
+>declarationForm.replaceConditionally : import("./types.js").ReplacementCallable | ((value: number) => number)
+>declarationForm : DeclarationForm
+>replaceConditionally : import("./types.js").ReplacementCallable | ((value: number) => number)
+
+export const callableFacetResult = declarationForm.callableFacet("value");
+>callableFacetResult : boolean
+>declarationForm.callableFacet("value") : boolean
+>declarationForm.callableFacet : { (value: string): boolean; tag: "tagged"; }
+>declarationForm : DeclarationForm
+>callableFacet : { (value: string): boolean; tag: "tagged"; }
+>"value" : "value"
+
+export const callableFacetTag = declarationForm.callableFacet.tag;
+>callableFacetTag : "tagged"
+>declarationForm.callableFacet.tag : "tagged"
+>declarationForm.callableFacet : { (value: string): boolean; tag: "tagged"; }
+>declarationForm : DeclarationForm
+>callableFacet : { (value: string): boolean; tag: "tagged"; }
+>tag : "tagged"
+
+export const invalidRecoveryResult = declarationForm.invalidRecovery("value");
+>invalidRecoveryResult : boolean
+>declarationForm.invalidRecovery("value") : boolean
+>declarationForm.invalidRecovery : import("./types.js").ReplacementCallable
+>declarationForm : DeclarationForm
+>invalidRecovery : import("./types.js").ReplacementCallable
+>"value" : "value"
+
+export const expressionResult = new ExpressionForm().replace("value");
+>expressionResult : boolean
+>new ExpressionForm().replace("value") : boolean
+>new ExpressionForm().replace : import("./types.js").ReplacementCallable
+>new ExpressionForm() : ExpressionForm
+>ExpressionForm : typeof ExpressionForm
+>replace : import("./types.js").ReplacementCallable
+>"value" : "value"
+
+/** @type {GenericBox<string>} */
+export const stringBox = new GenericBox();
+>stringBox : GenericBox<string>
+>new GenericBox() : GenericBox<string>
+>GenericBox : typeof GenericBox
+
+export const stringResult = stringBox.replace(["value"]);
+>stringResult : string | undefined
+>stringBox.replace(["value"]) : string | undefined
+>stringBox.replace : (values: readonly string[]) => string | undefined
+>stringBox : GenericBox<string>
+>replace : (values: readonly string[]) => string | undefined
+>["value"] : string[]
+>"value" : "value"
+
+/** @type {GenericBox<Date>} */
+export const dateBox = new GenericBox();
+>dateBox : GenericBox<Date>
+>new GenericBox() : GenericBox<Date>
+>GenericBox : typeof GenericBox
+
+export const dateResult = dateBox.replace([new Date()]);
+>dateResult : Date | undefined
+>dateBox.replace([new Date()]) : Date | undefined
+>dateBox.replace : (values: readonly Date[]) => Date | undefined
+>dateBox : GenericBox<Date>
+>replace : (values: readonly Date[]) => Date | undefined
+>[new Date()] : Date[]
+>new Date() : Date
+>Date : DateConstructor
+
